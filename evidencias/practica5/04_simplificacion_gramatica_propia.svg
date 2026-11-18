@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="475" viewBox="0 0 960 475">
+  <rect width="960" height="475" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <rect width="960" height="48" rx="10" fill="#1e293b"/>
+  <text x="20" y="30" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">Práctica 5 — Ejercicio 1 (Etapas previas a Forma Normal): Simplificación de Gramática Propia (.jff)</text>
+  <rect x="20" y="64" width="450" height="190" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <rect x="20" y="64" width="450" height="28" rx="8" fill="#e2e8f0"/>
+  <text x="32" y="83" font-family="Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">G0 Original (GIC Tipo 2, con λ, unitarias e inútiles)</text>
+  <text x="32" y="114" font-family="Consolas, monospace" font-size="12.5" fill="#1e293b">S -&gt; A | D</text>
+  <text x="32" y="136" font-family="Consolas, monospace" font-size="12.5" fill="#1e293b">A -&gt; aAb | aBb</text>
+  <text x="32" y="158" font-family="Consolas, monospace" font-size="12.5" fill="#1e293b">B -&gt; C</text>
+  <text x="32" y="180" font-family="Consolas, monospace" font-size="12.5" fill="#1e293b">C -&gt; b | λ</text>
+  <text x="32" y="202" font-family="Consolas, monospace" font-size="12.5" fill="#1e293b">D -&gt; aD</text>
+  <text x="32" y="224" font-family="Consolas, monospace" font-size="12.5" fill="#1e293b">U -&gt; aU | b</text>
+  <rect x="490" y="64" width="450" height="190" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <rect x="490" y="64" width="450" height="28" rx="8" fill="#dbeafe"/>
+  <text x="502" y="83" font-family="Consolas, monospace" font-size="12.5" font-weight="bold" fill="#1e3a8a">Etapas 1→2→3: Simplificada (sin λ, unitarias ni inútiles)</text>
+  <text x="502" y="112" font-family="Consolas, monospace" font-size="12" fill="#334155">• Etapa 1 (Anulables N_λ={B,C}): agrega A -&gt; ab, quita C -&gt; λ</text>
+  <text x="502" y="133" font-family="Consolas, monospace" font-size="12" fill="#334155">• Etapa 2 (Unitarias): quita S-&gt;A, S-&gt;D, B-&gt;C; hereda reglas</text>
+  <text x="502" y="154" font-family="Consolas, monospace" font-size="12" fill="#334155">• Etapa 3 (Inútiles): quita D (no gen.) y C, U (inalcanzables)</text>
+  <text x="502" y="182" font-family="Consolas, monospace" font-size="12.5" font-weight="bold" fill="#065f46">G_simp resultante (sin paso a FNC):</text>
+  <text x="514" y="204" font-family="Consolas, monospace" font-size="12.5" font-weight="bold" fill="#065f46">S -&gt; aAb | aBb | ab</text>
+  <text x="514" y="224" font-family="Consolas, monospace" font-size="12.5" font-weight="bold" fill="#065f46">A -&gt; aAb | aBb | ab</text>
+  <text x="514" y="244" font-family="Consolas, monospace" font-size="12.5" font-weight="bold" fill="#065f46">B -&gt; b</text>
+  <rect x="20" y="270" width="920" height="186" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <rect x="20" y="270" width="920" height="28" rx="8" fill="#dcfce7"/>
+  <text x="32" y="289" font-family="Consolas, monospace" font-size="12.5" font-weight="bold" fill="#14532d">Comprobación de equivalencia G0 ≡ G_simp (5 cadenas aceptadas y 5 rechazadas — Brute Force Parse)</text>
+  <text x="32" y="319" font-family="Consolas, monospace" font-size="12" fill="#166534">✓ "ab" ∈ L: G0=True, G_simp=True  (S ⇒ ab)</text>
+  <text x="570" y="319" font-family="Consolas, monospace" font-size="12" fill="#991b1b">✗ "λ" ∉ L: G0=False, G_simp=False</text>
+  <text x="32" y="345" font-family="Consolas, monospace" font-size="12" fill="#166534">✓ "abb" ∈ L: G0=True, G_simp=True  (S ⇒ aBb ⇒ abb)</text>
+  <text x="570" y="345" font-family="Consolas, monospace" font-size="12" fill="#991b1b">✗ "a" ∉ L: G0=False, G_simp=False</text>
+  <text x="32" y="371" font-family="Consolas, monospace" font-size="12" fill="#166534">✓ "aabb" ∈ L: G0=True, G_simp=True  (S ⇒ aAb ⇒ aabb)</text>
+  <text x="570" y="371" font-family="Consolas, monospace" font-size="12" fill="#991b1b">✗ "b" ∉ L: G0=False, G_simp=False</text>
+  <text x="32" y="397" font-family="Consolas, monospace" font-size="12" fill="#166534">✓ "aabbb" ∈ L: G0=True, G_simp=True  (S ⇒ aAb ⇒ aaBbb ⇒ aabbb)</text>
+  <text x="570" y="397" font-family="Consolas, monospace" font-size="12" fill="#991b1b">✗ "ba" ∉ L: G0=False, G_simp=False</text>
+  <text x="32" y="423" font-family="Consolas, monospace" font-size="12" fill="#166534">✓ "aaabbb" ∈ L: G0=True, G_simp=True  (S ⇒ aAb ⇒ aaAbb ⇒ aaabbb)</text>
+  <text x="570" y="423" font-family="Consolas, monospace" font-size="12" fill="#991b1b">✗ "aab" ∉ L: G0=False, G_simp=False</text>
+</svg>

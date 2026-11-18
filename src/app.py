@@ -1,33 +1,25 @@
-"""Aplicación interactiva en Flet para las Prácticas 1, 2, 3 y 4:
+"""Aplicación interactiva en Flet para las Prácticas 1, 2, 3, 4 y 5:
 Simulador de Autómatas Finitos (AFD, AFND, AFND-λ), Transformaciones, Minimización,
-Conversión en Ambas Direcciones del Teorema de Kleene y Validadores de Expresiones Regulares.
+Conversión en Ambas Direcciones del Teorema de Kleene, Validadores de Expresiones Regulares
+y Visualización Gráfica Interactiva con Simulación Paso a Paso sobre `flet.canvas`.
 
-Cumple todos los requisitos acumulados de las cuatro prácticas:
+Cumple todos los requisitos acumulados de las cinco prácticas (alcance ajustado de Práctica 5:
+Ejercicio 3 completo sobre visualización de autómatas y simulación gráfica; en gramáticas se
+incluye la simplificación previa a Formas Normales en `src/gramaticas.py` omitiendo FNC/FNG):
 - Práctica 1: Operaciones sobre cadenas (`prefijos`, `sufijos`, `subcadenas`) y lenguajes (`Σ*`, `Σ+`).
 - Práctica 2: Definición interactiva de la quíntupla, importación y exportación inversa en
   `.jff`, `.json` y `.xml`, y simulación con traza y bifurcaciones.
-- Práctica 3 (Ejercicio 2):
-  * 2.1: Cálculo de la λ-clausura de cada estado y simulación directa de un AFN-λ mostrando
-    en cada paso los estados activos *antes* y *después* de aplicar la λ-clausura.
-  * 2.2: Eliminación de transiciones λ (AFN-λ -> AFN).
-  * 2.3: Construcción de subconjuntos alcanzables (AFN -> AFD).
-  * 2.4: Minimización de AFD y decisión de equivalencia entre dos AFD.
-  * 2.5: Validación de cadenas por lotes desde archivo `.txt` y guardado de reporte.
-- Práctica 4 (Ejercicios 2, 3 y 4):
-  * Ejercicio 2 (De expresión regular a autómata): Analizador sintáctico con la notación del curso
-    (`+`, concatenación, `*`, `λ`, `∅`, paréntesis) que indica la posición exacta de cualquier error;
-    construcción paso a paso del AFN-λ (Kleene Parte I / Thompson); encadenamiento con eliminación
-    de λ, subconjuntos y minimización hasta obtener el AFD mínimo; exportación a `.jff` y validación
-    de cadenas contra la expresión.
-  * Ejercicio 3 (De autómata a expresión regular): Importación de un AFD desde `.jff` verificando
-    que sea determinista (indicando qué estado y qué símbolo lo impiden en caso contrario);
-    obtención de la expresión regular por eliminación de estados mostrando el GNFA después de cada
-    estado eliminado; y comparación de equivalencia con la expresión de JFLAP de la Práctica 3
-    mediante sus AFD mínimos.
-  * Ejercicio 4 (Aplicaciones: validadores): Cuatro validadores (correo electrónico, teléfono
-    nacional, URL y fecha en distintos formatos) con su expresión en la notación del curso, su
-    traducción al módulo `re` de Python, el conteo de estados del AFD antes y después de minimizar,
-    su justificación normativa y validación interactiva de texto.
+- Práctica 3 (Ejercicio 2): Clausura λ, simulación directa de AFN-λ, eliminación de λ,
+  construcción de subconjuntos alcanzables, minimización, equivalencia y validación por lotes.
+- Práctica 4 (Ejercicios 2, 3 y 4): ER → Autómata (Kleene I), Autómata → ER (GNFA) y validadores.
+- Práctica 5 (Ejercicio 3):
+  * 3.1: Dibujo directo sobre `flet.canvas.Canvas` para AFD, AFN y AFN-λ (estados, estado
+    inicial, estados de aceptación, transiciones etiquetadas, ciclos y transiciones en ambos
+    sentidos sin encimamiento), posicionamiento inicial propio con arrastre interactivo de
+    estados y vistas comparativas (autómata original vs. obtenido) para Prácticas 3 y 4.
+  * 3.2: Simulación gráfica interactiva con avance y retroceso símbolo por símbolo, resaltado
+    del estado actual o conjunto de estados activos y las transiciones tomadas, visualización
+    de la parte ya leída de la cadena y veredicto de aceptación o rechazo al finalizar.
 """
 
 from __future__ import annotations
@@ -61,11 +53,16 @@ try:
         subcadenas,
         sufijos,
     )
+    from lienzo_flet import LienzoAutomataFlet
     from validadores import (
         DECLARACION_CLASES_CURSO,
         ESPECIFICACIONES_VALIDADORES,
         obtener_validador,
         verificar_congruencia_validador,
+    )
+    from visualizacion import (
+        ControladorSimulacionGrafica,
+        crear_controlador_simulacion,
     )
 except ImportError:  # pragma: no cover
     from src.automata import AutomataFinito, ResultadoSimulacion
@@ -93,14 +90,29 @@ except ImportError:  # pragma: no cover
         subcadenas,
         sufijos,
     )
+    from src.lienzo_flet import LienzoAutomataFlet
     from src.validadores import (
         DECLARACION_CLASES_CURSO,
         ESPECIFICACIONES_VALIDADORES,
         obtener_validador,
         verificar_congruencia_validador,
     )
+    from src.visualizacion import (
+        ControladorSimulacionGrafica,
+        crear_controlador_simulacion,
+    )
 
-DIR_EXPORT = Path("salidas")
+RAIZ_PROYECTO = Path(__file__).resolve().parent.parent
+DIR_EXPORT = RAIZ_PROYECTO / "salidas"
+
+
+def _resolver_ruta(ruta: str) -> Path:
+    """Resuelve rutas relativas tanto desde la raíz del repositorio como desde otro directorio."""
+    p = Path(ruta)
+    if p.is_absolute() or p.exists():
+        return p
+    en_raiz = RAIZ_PROYECTO / p
+    return en_raiz if en_raiz.exists() else p
 
 
 def automata_inicial_demo() -> AutomataFinito:
@@ -121,7 +133,9 @@ def automata_inicial_demo() -> AutomataFinito:
 
 
 def main(page: ft.Page) -> None:
-    page.title = "Práctica 3 - Simulador de Autómatas (AFD, AFN, AFN-λ), Subconjuntos y Minimización"
+    page.title = "Práctica 5 - Visualización Interactiva de Autómatas y Simulación Gráfica (Prácticas 1–5)"
+    page.theme_mode = ft.ThemeMode.LIGHT
+    page.bgcolor = "#f8fafc"
     page.scroll = ft.ScrollMode.AUTO
     page.padding = 20
 
@@ -129,6 +143,9 @@ def main(page: ft.Page) -> None:
         "automata": automata_inicial_demo(),
         "resultado_sim": None,
         "paso_idx": 0,
+        "ctrl_visual": None,
+        "p3_original": None,
+        "p3_obtenido": None,
     }
 
     # =========================================================================
@@ -152,7 +169,7 @@ def main(page: ft.Page) -> None:
         width=480,
     )
     dd_casos_rapidos = ft.Dropdown(
-        label="Cargar caso de prueba de la Práctica 3",
+        label="Cargar caso de prueba (Prácticas 2, 3 y 4)",
         width=360,
         options=[
             ft.dropdown.Option("automatas/practica3/casos-de-prueba/ej196_afnd_lambda.jff", "Ej. 196 (AFN-λ)"),
@@ -175,12 +192,26 @@ def main(page: ft.Page) -> None:
             ft.dropdown.Option("automatas/practica3/casos-de-prueba/ej155_minimizacion.jff", "Ej. 155 (AFD Minimización)"),
             ft.dropdown.Option("automatas/practica3/casos-de-prueba/ej156_minimizacion.jff", "Ej. 156 (AFD Minimización)"),
             ft.dropdown.Option("automatas/practica3/casos-de-prueba/ej157_minimizacion.jff", "Ej. 157 (AFD Minimización)"),
+            ft.dropdown.Option("automatas/practica4/afd-a-er/ej254_termina_en_1.jff", "Prác. 4 - Ej. 254 (AFD bidireccional + ciclos)"),
+            ft.dropdown.Option("automatas/practica4/afd-a-er/ej276_multiplo_3_a.jff", "Prác. 4 - Ej. 276 (AFD múltiplo de 3 'a')"),
+            ft.dropdown.Option("automatas/aplicacion/ej5_pacman_ampliado.jff", "Prác. 2 - Ej. 5 Pac-Man Ampliado (AFD)"),
         ],
     )
 
     txt_quintupla = ft.Text(weight=ft.FontWeight.BOLD, color=ft.Colors.BLUE_900)
-    txt_tabla_md = ft.Markdown(value="", selectable=True)
+    txt_tabla_md = ft.Markdown(
+        value="",
+        selectable=True,
+        extension_set=ft.MarkdownExtensionSet.GITHUB_WEB,
+    )
     txt_estado_io = ft.Text(color=ft.Colors.GREEN_800)
+
+    # Lienzo principal interactivo (Práctica 5 — Ejercicio 3.1 y 3.2)
+    lienzo_principal = LienzoAutomataFlet(
+        titulo="Lienzo Interactivo del Autómata Actual (AFD / AFN / AFN-λ)",
+        ancho=860,
+        alto=400,
+    )
 
     # Control de 2.1: Selector de estado para consultar su λ-clausura individual
     dd_estado_clausura = ft.Dropdown(label="Estado q para consultar Cl_λ({q})", width=220)
@@ -200,7 +231,7 @@ def main(page: ft.Page) -> None:
 
     dd_estado_clausura.on_change = actualizar_clausura_estado_ui
 
-    def sincronizar_controles_desde_automata(aut: AutomataFinito) -> None:
+    def sincronizar_controles_desde_automata(aut: AutomataFinito, conservar_pos: bool = False) -> None:
         tf_alfabeto.value = ", ".join(aut.alfabeto)
         tf_estados.value = ", ".join(aut.estados)
         tf_inicial.value = aut.inicial
@@ -214,6 +245,13 @@ def main(page: ft.Page) -> None:
         dd_estado_clausura.value = aut.inicial if aut.inicial in aut.estados else (aut.estados[0] if aut.estados else None)
         actualizar_vista_quintupla(aut)
         actualizar_clausura_estado_ui()
+        lienzo_principal.cargar_automata(
+            aut,
+            titulo=f"Lienzo Interactivo del Autómata Actual ({aut.tipo})",
+            paso_visual=None,
+            conservar_posiciones=conservar_pos,
+            actualizar_ui=True,
+        )
 
     def actualizar_vista_quintupla(aut: AutomataFinito) -> None:
         txt_quintupla.value = (
@@ -269,16 +307,18 @@ def main(page: ft.Page) -> None:
         )
         estado_actual["automata"] = aut
         sincronizar_controles_desde_automata(aut)
-        txt_estado_io.value = "Definición interactiva actualizada correctamente."
+        ejecutar_simulacion_completa(ir_al_final=False)
+        txt_estado_io.value = "Definición interactiva actualizada y dibujada en el lienzo."
         page.update()
 
     def importar_desde_ruta(e: ft.ControlEvent | None = None) -> None:
         ruta = (tf_ruta_archivo.value or "").strip()
         try:
-            aut = cargar_automata(ruta)
+            aut = cargar_automata(_resolver_ruta(ruta))
             estado_actual["automata"] = aut
             sincronizar_controles_desde_automata(aut)
-            txt_estado_io.value = f"Importado con éxito desde: {ruta} ({aut.tipo})"
+            ejecutar_simulacion_completa(ir_al_final=False)
+            txt_estado_io.value = f"Importado y dibujado con éxito desde: {ruta} ({aut.tipo})"
         except Exception as err:
             txt_estado_io.value = f"Error al importar '{ruta}': {err}"
         page.update()
@@ -300,20 +340,21 @@ def main(page: ft.Page) -> None:
         page.update()
 
     # =========================================================================
-    # 2.1 SIMULACIÓN DIRECTA DE AFN-λ PASO A PASO (ANTES Y DESPUÉS DE λ-CLAUSURA)
+    # 2.1 y PRÁCTICA 5 (3.2) SIMULACIÓN GRÁFICA INTERACTIVA PASO A PASO
     # =========================================================================
     tf_cadena_sim = ft.TextField(
-        label="Cadena a simular directamente (deje vacío para λ)",
+        label="Cadena a simular (deje vacío para λ)",
         value="01",
-        width=340,
+        width=320,
     )
     txt_resultado_sim = ft.Text(weight=ft.FontWeight.BOLD, size=16)
+    txt_cadena_progreso = ft.Text(weight=ft.FontWeight.BOLD, size=14, color=ft.Colors.TEAL_900)
     txt_paso_actual = ft.Text(weight=ft.FontWeight.BOLD, color=ft.Colors.INDIGO_900)
     tf_traza_completa = ft.TextField(
         label="Traza paso a paso (Estados activos ANTES y DESPUÉS de aplicar la λ-clausura)",
         multiline=True,
-        min_lines=7,
-        max_lines=12,
+        min_lines=6,
+        max_lines=10,
         read_only=True,
     )
 
@@ -323,6 +364,32 @@ def main(page: ft.Page) -> None:
         idx = max(0, min(idx, len(res.pasos) - 1))
         estado_actual["paso_idx"] = idx
         p = res.pasos[idx]
+        ctrl: ControladorSimulacionGrafica | None = estado_actual["ctrl_visual"]  # type: ignore[assignment]
+        if ctrl is not None:
+            pv = ctrl.ir_a(idx)
+            lienzo_principal.actualizar_paso_visual(pv, actualizar_ui=True)
+            leida_txt = "λ" if pv.cadena_leida == "" else pv.cadena_leida
+            rest_txt = pv.cadena_restante if pv.cadena_restante != "" else "(fin de cadena)"
+            sym_txt = "λ (inicio)" if pv.indice_paso == 0 else pv.simbolo_actual
+            activos_txt = "{" + ", ".join(pv.estados_activos) + "}" if pv.estados_activos else "∅"
+            txt_cadena_progreso.value = (
+                f"Cadena leída: [{leida_txt}]   |   Símbolo actual: '{sym_txt}'   |   "
+                f"Restante: [{rest_txt}]   |   Activos: {activos_txt}"
+            )
+            if pv.es_ultimo_paso:
+                veredicto = "ACEPTADA" if pv.aceptada else "RECHAZADA"
+                txt_resultado_sim.color = ft.Colors.GREEN_800 if pv.aceptada else ft.Colors.RED_800
+                txt_resultado_sim.value = (
+                    f"Fin de simulación — Cadena '{formatear_cadena(res.cadena)}': {veredicto}  |  "
+                    f"Estados de aceptación alcanzados: {res.estados_finales_alcanzados or 'Ninguno'}"
+                )
+            else:
+                txt_resultado_sim.color = ft.Colors.INDIGO_800
+                txt_resultado_sim.value = (
+                    f"Simulación en curso (Paso {pv.indice_paso} de {pv.total_pasos}) — "
+                    f"Pulse 'Avanzar ▶' para continuar o '⏭ Final' para ver el veredicto."
+                )
+
         txt_paso_actual.value = (
             f"Paso {p.indice}/{len(res.pasos) - 1}  |  Símbolo: '{p.simbolo}'  |  "
             f"Antes de λ-clausura: {{{', '.join(p.estados_antes_de_lambda)}}}  ⇒  "
@@ -330,19 +397,17 @@ def main(page: ft.Page) -> None:
             f"Reglas: {'; '.join(p.transiciones_tomadas)}"
         )
 
-    def ejecutar_simulacion_completa(e: ft.ControlEvent | None = None) -> None:
+    def ejecutar_simulacion_completa(
+        e: ft.ControlEvent | None = None,
+        ir_al_final: bool = True,
+    ) -> None:
         aut: AutomataFinito = estado_actual["automata"]  # type: ignore[assignment]
         w = tf_cadena_sim.value or ""
-        res = aut.simular_directo_afnd_lambda(w)
+        ctrl = crear_controlador_simulacion(aut, w)
+        res = ctrl.recorrido.resultado_simulador
+        estado_actual["ctrl_visual"] = ctrl
         estado_actual["resultado_sim"] = res
         estado_actual["paso_idx"] = 0
-
-        veredicto = "ACEPTADA" if res.aceptada else "RECHAZADA"
-        txt_resultado_sim.color = ft.Colors.GREEN_800 if res.aceptada else ft.Colors.RED_800
-        txt_resultado_sim.value = (
-            f"Cadena '{formatear_cadena(w)}': {veredicto}  |  "
-            f"Estados de aceptación alcanzados: {res.estados_finales_alcanzados or 'Ninguno'}"
-        )
 
         lineas: list[str] = []
         for p in res.pasos:
@@ -358,13 +423,21 @@ def main(page: ft.Page) -> None:
                 lineas.append(f"  Camino {i_c}: {' '.join(cam)}")
 
         tf_traza_completa.value = "\n".join(lineas)
-        mostrar_paso(res, len(res.pasos) - 1)
+        mostrar_paso(res, (len(res.pasos) - 1) if ir_al_final else 0)
+        page.update()
+
+    def paso_inicio(e: ft.ControlEvent) -> None:
+        res: ResultadoSimulacion | None = estado_actual["resultado_sim"]  # type: ignore[assignment]
+        if res is None:
+            ejecutar_simulacion_completa(ir_al_final=False)
+            return
+        mostrar_paso(res, 0)
         page.update()
 
     def paso_anterior(e: ft.ControlEvent) -> None:
         res: ResultadoSimulacion | None = estado_actual["resultado_sim"]  # type: ignore[assignment]
         if res is None:
-            ejecutar_simulacion_completa()
+            ejecutar_simulacion_completa(ir_al_final=False)
             res = estado_actual["resultado_sim"]  # type: ignore[assignment]
         if res is not None:
             mostrar_paso(res, int(estado_actual["paso_idx"]) - 1)  # type: ignore[arg-type]
@@ -373,21 +446,64 @@ def main(page: ft.Page) -> None:
     def paso_siguiente(e: ft.ControlEvent) -> None:
         res: ResultadoSimulacion | None = estado_actual["resultado_sim"]  # type: ignore[assignment]
         if res is None:
-            ejecutar_simulacion_completa()
+            ejecutar_simulacion_completa(ir_al_final=False)
             res = estado_actual["resultado_sim"]  # type: ignore[assignment]
         if res is not None:
             mostrar_paso(res, int(estado_actual["paso_idx"]) + 1)  # type: ignore[arg-type]
             page.update()
 
+    def paso_final(e: ft.ControlEvent) -> None:
+        res: ResultadoSimulacion | None = estado_actual["resultado_sim"]  # type: ignore[assignment]
+        if res is None:
+            ejecutar_simulacion_completa(ir_al_final=True)
+            return
+        mostrar_paso(res, len(res.pasos) - 1)
+        page.update()
+
     # =========================================================================
-    # 2.2, 2.3 y 2.4 TRANSFORMACIONES PASO A PASO Y EQUIVALENCIA DE AFD
+    # 2.2, 2.3 y 2.4 TRANSFORMACIONES PASO A PASO Y VISTA COMPARATIVA (PRÁC. 3 Y 5)
     # =========================================================================
-    md_transformacion = ft.Markdown(value="", selectable=True)
+    md_transformacion = ft.Markdown(
+        value="",
+        selectable=True,
+        extension_set=ft.MarkdownExtensionSet.GITHUB_WEB,
+    )
     tf_ruta_afd2_eq = ft.TextField(
         label="Segundo autómata (.jff/.json/.xml) para comparar Equivalencia (2.4)",
         value="automatas/practica3/casos-de-prueba/ej153_minimizacion.jff",
         width=480,
     )
+    lienzo_p3_original = LienzoAutomataFlet(
+        titulo="Práctica 3 — Autómata Original (antes de la conversión)",
+        ancho=520,
+        alto=320,
+    )
+    lienzo_p3_obtenido = LienzoAutomataFlet(
+        titulo="Práctica 3 — Autómata Obtenido por la Conversión",
+        ancho=520,
+        alto=320,
+    )
+
+    def actualizar_comparativa_p3(
+        aut_orig: AutomataFinito,
+        aut_obt: AutomataFinito,
+        titulo_orig: str,
+        titulo_obt: str,
+    ) -> None:
+        estado_actual["p3_original"] = aut_orig
+        estado_actual["p3_obtenido"] = aut_obt
+        lienzo_p3_original.cargar_automata(aut_orig, titulo=titulo_orig, actualizar_ui=True)
+        lienzo_p3_obtenido.cargar_automata(aut_obt, titulo=titulo_obt, actualizar_ui=True)
+
+    def cargar_p3_en_simulador(clave: str) -> None:
+        aut_sel: AutomataFinito | None = estado_actual.get(clave)  # type: ignore[assignment]
+        if aut_sel is None:
+            return
+        estado_actual["automata"] = aut_sel
+        sincronizar_controles_desde_automata(aut_sel)
+        ejecutar_simulacion_completa(ir_al_final=False)
+        txt_estado_io.value = f"Autómata cargado en el simulador gráfico ({aut_sel.tipo}, |Q|={len(aut_sel.estados)})."
+        page.update()
 
     def ejecutar_eliminacion_lambda_ui(e: ft.ControlEvent) -> None:
         aut: AutomataFinito = estado_actual["automata"]  # type: ignore[assignment]
@@ -412,9 +528,16 @@ def main(page: ft.Page) -> None:
             lineas.append("- **Transiciones añadidas:** Ninguna.")
 
         md_transformacion.value = "\n".join(lineas)
+        actualizar_comparativa_p3(
+            aut,
+            det.automata_sin_lambda,
+            f"Original 2.2: {aut.tipo} (|Q|={len(aut.estados)})",
+            f"Obtenido 2.2: AFN sin λ (|Q|={len(det.automata_sin_lambda.estados)})",
+        )
         estado_actual["automata"] = det.automata_sin_lambda
         sincronizar_controles_desde_automata(det.automata_sin_lambda)
-        txt_estado_io.value = "Eliminación de transiciones λ completada y cargada en el editor."
+        ejecutar_simulacion_completa(ir_al_final=False)
+        txt_estado_io.value = "Eliminación de transiciones λ completada y visualizada (original vs. obtenido)."
         page.update()
 
     def ejecutar_subconjuntos_ui(e: ft.ControlEvent) -> None:
@@ -439,8 +562,15 @@ def main(page: ft.Page) -> None:
             f"- **Total de subconjuntos alcanzables generados:** `{len(det.filas)}` (de $2^{{|Q|}} = {2**len(aut.estados)}$ posibles)\n\n"
             + enc + sep + "\n".join(filas_md)
         )
+        actualizar_comparativa_p3(
+            aut,
+            det.afd,
+            f"Original 2.3: {aut.tipo} (|Q|={len(aut.estados)})",
+            f"Obtenido 2.3: AFD por subconjuntos (|Q|={len(det.afd.estados)})",
+        )
         estado_actual["automata"] = det.afd
         sincronizar_controles_desde_automata(det.afd)
+        ejecutar_simulacion_completa(ir_al_final=False)
         txt_estado_io.value = f"Construcción de subconjuntos completada ({len(det.afd.estados)} estados alcanzables)."
         page.update()
 
@@ -474,16 +604,23 @@ def main(page: ft.Page) -> None:
         )
 
         md_transformacion.value = "\n".join(lineas)
+        actualizar_comparativa_p3(
+            aut,
+            det.afd_minimo,
+            f"Original 2.4: AFD (|Q|={len(aut.estados)})",
+            f"Obtenido 2.4: AFD Mínimo (|Q|={len(det.afd_minimo.estados)})",
+        )
         estado_actual["automata"] = det.afd_minimo
         sincronizar_controles_desde_automata(det.afd_minimo)
-        txt_estado_io.value = f"AFD minimizado a {len(det.afd_minimo.estados)} estados."
+        ejecutar_simulacion_completa(ir_al_final=False)
+        txt_estado_io.value = f"AFD minimizado a {len(det.afd_minimo.estados)} estados y comparado gráficamente."
         page.update()
 
     def comparar_equivalencia_ui(e: ft.ControlEvent) -> None:
         aut1: AutomataFinito = estado_actual["automata"]  # type: ignore[assignment]
         ruta2 = (tf_ruta_afd2_eq.value or "").strip()
         try:
-            aut2 = cargar_automata(ruta2)
+            aut2 = cargar_automata(_resolver_ruta(ruta2))
             res_eq = aut1.son_afd_equivalentes(aut2)
             icono = "✅ EQUIVALENTES" if res_eq.equivalentes else "❌ NO EQUIVALENTES"
             md_transformacion.value = (
@@ -491,6 +628,12 @@ def main(page: ft.Page) -> None:
                 f"- **AFD 1 (actual):** `|Q_min| = {len(res_eq.min_afd1.afd_minimo.estados)}` estados (`{res_eq.min_afd1.afd_minimo.estados}`)\n"
                 f"- **AFD 2 (`{ruta2}`):** `|Q_min| = {len(res_eq.min_afd2.afd_minimo.estados)}` estados (`{res_eq.min_afd2.afd_minimo.estados}`)\n"
                 f"- **Dictamen formal:** {res_eq.justificacion}"
+            )
+            actualizar_comparativa_p3(
+                res_eq.min_afd1.afd_minimo,
+                res_eq.min_afd2.afd_minimo,
+                f"AFD 1 Mínimo (|Q|={len(res_eq.min_afd1.afd_minimo.estados)})",
+                f"AFD 2 Mínimo — {Path(ruta2).stem} (|Q|={len(res_eq.min_afd2.afd_minimo.estados)})",
             )
         except Exception as err:
             md_transformacion.value = f"**Error al comparar equivalencia:** `{err}`"
@@ -522,7 +665,8 @@ def main(page: ft.Page) -> None:
         r_in = (tf_lote_entrada.value or "").strip()
         r_out = (tf_lote_salida.value or "").strip()
         try:
-            _, texto_rep = aut.validar_archivo_cadenas(r_in, r_out)
+            ruta_out = Path(r_out) if Path(r_out).is_absolute() else (RAIZ_PROYECTO / r_out)
+            _, texto_rep = aut.validar_archivo_cadenas(_resolver_ruta(r_in), ruta_out)
             tf_reporte_lote.value = texto_rep
             txt_estado_io.value = f"Reporte de lote generado y guardado en: {r_out}"
         except Exception as err:
@@ -615,7 +759,11 @@ def main(page: ft.Page) -> None:
     cb_clases_ej2 = ft.Checkbox(label="Activar clases declaradas (D, N, P, L, A, U, R, T, C)", value=False)
     txt_estado_ej2 = ft.Text(weight=ft.FontWeight.BOLD, color=ft.Colors.BLUE_900)
     txt_paso_kleene_ej2 = ft.Text(weight=ft.FontWeight.BOLD, color=ft.Colors.INDIGO_900)
-    md_detalle_ej2 = ft.Markdown(value="", selectable=True)
+    md_detalle_ej2 = ft.Markdown(
+        value="",
+        selectable=True,
+        extension_set=ft.MarkdownExtensionSet.GITHUB_WEB,
+    )
 
     tf_cadena_ej2 = ft.TextField(
         label="Cadena(s) a validar contra la expresión (separadas por coma; ej. 273: aba, ab, babb, abab)",
@@ -623,6 +771,30 @@ def main(page: ft.Page) -> None:
         width=520,
     )
     txt_validacion_ej2 = ft.Text(weight=ft.FontWeight.BOLD, color=ft.Colors.GREEN_900)
+
+    # Lienzos comparativos Práctica 5 sobre Práctica 4 (Ejercicio 2: ER -> Autómata)
+    dd_comparativa_ej2 = ft.Dropdown(
+        label="Comparación visual (Original vs. Obtenido — Ejercicio 2)",
+        width=360,
+        options=[
+            ft.dropdown.Option("lambda_vs_min", "AFN-λ (Kleene I) vs. AFD Mínimo"),
+            ft.dropdown.Option("lambda_vs_afn", "AFN-λ (Kleene I) vs. AFN sin λ"),
+            ft.dropdown.Option("afn_vs_afd", "AFN sin λ vs. AFD (Subconjuntos)"),
+            ft.dropdown.Option("afd_vs_min", "AFD (Subconjuntos) vs. AFD Mínimo"),
+            ft.dropdown.Option("pieza_vs_lambda", "Pieza parcial actual vs. AFN-λ completo"),
+        ],
+        value="lambda_vs_min",
+    )
+    lienzo_p4_ej2_izq = LienzoAutomataFlet(
+        titulo="Práctica 4 (Ej. 2) — Etapa Original / Previa",
+        ancho=520,
+        alto=320,
+    )
+    lienzo_p4_ej2_der = LienzoAutomataFlet(
+        titulo="Práctica 4 (Ej. 2) — Autómata Obtenido",
+        ancho=520,
+        alto=320,
+    )
 
     def _tabla_md_compacta(aut: AutomataFinito) -> str:
         cols = list(aut.alfabeto) + (["λ"] if aut.tiene_transiciones_lambda else [])
@@ -638,6 +810,54 @@ def main(page: ft.Page) -> None:
                 celdas.append("{" + ", ".join(d) + "}" if d else "∅")
             filas.append(f"| {pref}**{q}** | " + " | ".join(celdas) + " |")
         return enc + sep + "\n".join(filas)
+
+    def actualizar_lienzos_ej2() -> None:
+        res: ResultadoERaAutomata | None = estado_p4_ej2["resultado"]  # type: ignore[assignment]
+        if res is None:
+            return
+        modo = dd_comparativa_ej2.value or "lambda_vs_min"
+        pasos = res.kleene_uno.pasos
+        idx = max(0, min(int(estado_p4_ej2["paso_kleene_idx"]), len(pasos) - 1))  # type: ignore[arg-type]
+        pieza_actual = pasos[idx]
+        if modo == "lambda_vs_afn":
+            a_izq, t_izq = res.afn_lambda, f"AFN-λ (Kleene I, |Q|={len(res.afn_lambda.estados)})"
+            a_der, t_der = res.afn, f"AFN sin λ (|Q|={len(res.afn.estados)})"
+        elif modo == "afn_vs_afd":
+            a_izq, t_izq = res.afn, f"AFN sin λ (|Q|={len(res.afn.estados)})"
+            a_der, t_der = res.afd, f"AFD por Subconjuntos (|Q|={len(res.afd.estados)})"
+        elif modo == "afd_vs_min":
+            a_izq, t_izq = res.afd, f"AFD por Subconjuntos (|Q|={len(res.afd.estados)})"
+            a_der, t_der = res.afd_minimo, f"AFD Mínimo (|Q|={len(res.afd_minimo.estados)})"
+        elif modo == "pieza_vs_lambda":
+            a_izq = pieza_actual.automata_parcial
+            t_izq = f"Pieza {pieza_actual.numero_paso}: {pieza_actual.operacion} ({pieza_actual.subexpresion})"
+            a_der, t_der = res.afn_lambda, f"AFN-λ Completo (|Q|={len(res.afn_lambda.estados)})"
+        else:
+            a_izq, t_izq = res.afn_lambda, f"AFN-λ (Kleene I, |Q|={len(res.afn_lambda.estados)})"
+            a_der, t_der = res.afd_minimo, f"AFD Mínimo Obtenido (|Q|={len(res.afd_minimo.estados)})"
+        lienzo_p4_ej2_izq.cargar_automata(a_izq, titulo=t_izq, actualizar_ui=True)
+        lienzo_p4_ej2_der.cargar_automata(a_der, titulo=t_der, actualizar_ui=True)
+
+    def cambiar_comparativa_ej2_ui(e: ft.ControlEvent) -> None:
+        actualizar_lienzos_ej2()
+        page.update()
+
+    dd_comparativa_ej2.on_change = cambiar_comparativa_ej2_ui
+
+    def cargar_etapa_ej2_en_simulador(etapa: str) -> None:
+        res: ResultadoERaAutomata | None = estado_p4_ej2["resultado"]  # type: ignore[assignment]
+        if res is None:
+            return
+        mapa_etapas = {
+            "afn_lambda": res.afn_lambda,
+            "afd_minimo": res.afd_minimo,
+        }
+        aut_sel = mapa_etapas[etapa]
+        estado_actual["automata"] = aut_sel
+        sincronizar_controles_desde_automata(aut_sel)
+        ejecutar_simulacion_completa(ir_al_final=False)
+        txt_estado_io.value = f"Autómata de Práctica 4 (Ej. 2 — {etapa}) cargado en el simulador gráfico."
+        page.update()
 
     def actualizar_vista_paso_kleene_ej2() -> None:
         res: ResultadoERaAutomata | None = estado_p4_ej2["resultado"]  # type: ignore[assignment]
@@ -669,6 +889,7 @@ def main(page: ft.Page) -> None:
             _tabla_md_compacta(res.afd_minimo),
         ]
         md_detalle_ej2.value = "\n".join(lineas)
+        actualizar_lienzos_ej2()
 
     def construir_er_a_automata_ui(e: ft.ControlEvent | None = None) -> None:
         expr = (tf_er_ej2.value or "").strip()
@@ -801,7 +1022,21 @@ def main(page: ft.Page) -> None:
     )
     txt_verif_afd_ej3 = ft.Text(weight=ft.FontWeight.BOLD, color=ft.Colors.BLUE_900)
     txt_paso_gnfa_ej3 = ft.Text(weight=ft.FontWeight.BOLD, color=ft.Colors.INDIGO_900)
-    md_gnfa_ej3 = ft.Markdown(value="", selectable=True)
+    md_gnfa_ej3 = ft.Markdown(
+        value="",
+        selectable=True,
+        extension_set=ft.MarkdownExtensionSet.GITHUB_WEB,
+    )
+    lienzo_p4_ej3_izq = LienzoAutomataFlet(
+        titulo="Práctica 4 (Ej. 3) — AFD Original Importado (.jff)",
+        ancho=520,
+        alto=320,
+    )
+    lienzo_p4_ej3_der = LienzoAutomataFlet(
+        titulo="Práctica 4 (Ej. 3) — AFD Mínimo Reconstruido desde la ER",
+        ancho=520,
+        alto=320,
+    )
 
     def actualizar_vista_gnfa_ej3() -> None:
         res_g: ResultadoEliminacionEstados | None = estado_p4_ej3["resultado_gnfa"]  # type: ignore[assignment]
@@ -824,6 +1059,11 @@ def main(page: ft.Page) -> None:
             f"#### Matriz de transiciones generalizadas del GNFA (Paso {pg.numero_paso})",
             pg.tabla_markdown,
         ]
+        lienzo_p4_ej3_izq.cargar_automata(
+            res_g.afd_origen,
+            titulo=f"Ej. 3 — AFD Original (|Q|={len(res_g.afd_origen.estados)})",
+            actualizar_ui=True,
+        )
         er_ref = (tf_er_jflap_ej3.value or "").strip()
         if er_ref:
             try:
@@ -831,6 +1071,11 @@ def main(page: ft.Page) -> None:
                     res_g.expresion_texto,
                     er_ref,
                     alfabeto=res_g.afd_origen.alfabeto,
+                )
+                lienzo_p4_ej3_der.cargar_automata(
+                    comp.tuberia_1.afd_minimo,
+                    titulo=f"Ej. 3 — AFD Mínimo de ER obtenida (|Q|={len(comp.tuberia_1.afd_minimo.estados)})",
+                    actualizar_ui=True,
                 )
                 lineas.extend(
                     [
@@ -843,15 +1088,30 @@ def main(page: ft.Page) -> None:
                 )
             except Exception as err_eq:
                 lineas.append(f"\n- *Aviso al comparar con expresión de referencia*: {err_eq}")
+        else:
+            try:
+                reconst = er_a_automata_completo(res_g.expresion_texto, alfabeto=res_g.afd_origen.alfabeto)
+                lienzo_p4_ej3_der.cargar_automata(
+                    reconst.afd_minimo,
+                    titulo=f"Ej. 3 — AFD Mínimo de ER obtenida (|Q|={len(reconst.afd_minimo.estados)})",
+                    actualizar_ui=True,
+                )
+            except Exception:
+                pass
         md_gnfa_ej3.value = "\n".join(lineas)
 
     def ejecutar_afd_a_er_ui(e: ft.ControlEvent | None = None) -> None:
         ruta = (tf_ruta_jff_ej3.value or "").strip()
         try:
-            aut = cargar_automata(ruta)
+            aut = cargar_automata(_resolver_ruta(ruta))
             verif = aut.verificar_determinismo()
             if not verif.es_determinista:
                 estado_p4_ej3["resultado_gnfa"] = None
+                lienzo_p4_ej3_izq.cargar_automata(
+                    aut,
+                    titulo=f"Ej. 3 — Autómata Importado NO determinista ({aut.tipo})",
+                    actualizar_ui=True,
+                )
                 txt_verif_afd_ej3.color = ft.Colors.RED_800
                 txt_verif_afd_ej3.value = verif.mensaje
                 txt_paso_gnfa_ej3.value = (
@@ -921,7 +1181,21 @@ def main(page: ft.Page) -> None:
     )
     dd_ejemplos_ej4 = ft.Dropdown(label="Cargar ejemplo de prueba rápido", width=360)
     txt_resultado_ej4 = ft.Text(weight=ft.FontWeight.BOLD, size=15, color=ft.Colors.GREEN_900)
-    md_ficha_ej4 = ft.Markdown(value="", selectable=True)
+    md_ficha_ej4 = ft.Markdown(
+        value="",
+        selectable=True,
+        extension_set=ft.MarkdownExtensionSet.GITHUB_WEB,
+    )
+    lienzo_p4_ej4_izq = LienzoAutomataFlet(
+        titulo="Práctica 4 (Ej. 4) — AFD del Validador (Antes de Minimizar)",
+        ancho=560,
+        alto=420,
+    )
+    lienzo_p4_ej4_der = LienzoAutomataFlet(
+        titulo="Práctica 4 (Ej. 4) — AFD Mínimo del Validador",
+        ancho=560,
+        alto=420,
+    )
 
     def actualizar_ficha_validador_ej4(ejecutar_congruencia: bool = False) -> None:
         clave = dd_validador_ej4.value or "correo"
@@ -938,6 +1212,17 @@ def main(page: ft.Page) -> None:
         res_val = val.validar(tf_texto_ej4.value or "")
         txt_resultado_ej4.color = ft.Colors.GREEN_900 if res_val.aceptada_automata else ft.Colors.RED_800
         txt_resultado_ej4.value = res_val.detalle
+
+        lienzo_p4_ej4_izq.cargar_automata(
+            val.afd,
+            titulo=f"Validador '{clave}' — AFD sin minimizar (|Q|={val.estados_afd_antes_minimizar})",
+            actualizar_ui=True,
+        )
+        lienzo_p4_ej4_der.cargar_automata(
+            val.afd_minimo,
+            titulo=f"Validador '{clave}' — AFD Mínimo (|Q|={val.estados_afd_despues_minimizar})",
+            actualizar_ui=True,
+        )
 
         clases_doc = [
             f"  - `{c} = {DECLARACION_CLASES_CURSO[c].definicion_curso}` (`{DECLARACION_CLASES_CURSO[c].equivalente_regex_python}` — {DECLARACION_CLASES_CURSO[c].descripcion})"
@@ -995,28 +1280,36 @@ def main(page: ft.Page) -> None:
     dd_validador_ej4.on_change = cambiar_validador_ej4_ui
     dd_ejemplos_ej4.on_change = elegir_ejemplo_ej4_ui
 
-    page.title = "Práctica 4 - Expresiones Regulares, Teorema de Kleene (Ambas Direcciones) y Validadores"
+    leyenda_lienzo = ft.Text(
+        "Leyenda gráfica: [Flecha entrante] Estado inicial q0  |  [Doble círculo] Estado de aceptación  |  "
+        "[Ámbar] Estado(s) activo(s) y transición directa usada  |  [Violeta] Transición λ usada  |  "
+        "[Verde / Rojo en último paso] Cadena aceptada / rechazada  |  [Arrastrar con ratón] Reubicar estado.",
+        size=12,
+        color="#334155",
+    )
+
+    page.title = "Práctica 5 - Visualización Interactiva de Autómatas y Simulación Gráfica (Prácticas 1–5)"
 
     # Construcción visual de la interfaz
     page.add(
         ft.Text(
-            "Práctica 4: Uso de las Expresiones Regulares y Extensión de Software para Convertir Expresiones Regulares",
+            "Práctica 5: Visualización de Autómatas, Simulación Gráfica Interactiva y Suite Acumulada (Prácticas 1–5)",
             size=22,
             weight=ft.FontWeight.BOLD,
         ),
         ft.Text(
-            "Instituto Politécnico Nacional — Escuela Superior de Cómputo (ESCOM) — Teoría de la Computación (Prácticas 1, 2, 3 y 4)",
+            "Instituto Politécnico Nacional — Escuela Superior de Cómputo (ESCOM) — Teoría de la Computación (Lienzo nativo Flet Canvas)",
             size=13,
         ),
         ft.Divider(),
-        ft.Text("1. Definición, Importación/Exportación (.jff, .json, .xml) y Consulta de λ-Clausura (2.1)", size=17, weight=ft.FontWeight.BOLD),
+        ft.Text("1. Definición, Importación/Exportación (.jff, .json, .xml) y Consulta de λ-Clausura", size=17, weight=ft.FontWeight.BOLD),
         ft.Row([tf_alfabeto, tf_estados, tf_inicial, tf_aceptacion, dd_estado_clausura, txt_clausura_seleccionada], wrap=True),
         ft.Row(
             [
                 tf_transiciones,
                 ft.Column(
                     [
-                        ft.ElevatedButton("Actualizar Autómata desde Tabla", on_click=aplicar_definicion_manual),
+                        ft.ElevatedButton("Actualizar y Dibujar Autómata", on_click=aplicar_definicion_manual),
                         dd_casos_rapidos,
                         tf_ruta_archivo,
                         ft.Row(
@@ -1034,7 +1327,26 @@ def main(page: ft.Page) -> None:
         txt_quintupla,
         txt_tabla_md,
         ft.Divider(),
-        ft.Text("2. Transformaciones Paso a Paso: Eliminación de λ (2.2), Subconjuntos (2.3), Minimización y Equivalencia (2.4)", size=17, weight=ft.FontWeight.BOLD),
+        ft.Text("2. Práctica 5 — Ejercicio 3 (3.1 y 3.2): Lienzo Interactivo y Simulación Gráfica Paso a Paso", size=17, weight=ft.FontWeight.BOLD),
+        ft.Row(
+            [
+                tf_cadena_sim,
+                ft.ElevatedButton("Simular desde Inicio", on_click=lambda e: ejecutar_simulacion_completa(e, ir_al_final=False)),
+                ft.OutlinedButton("⏮ Inicio", on_click=paso_inicio),
+                ft.OutlinedButton("◀ Retroceder", on_click=paso_anterior),
+                ft.ElevatedButton("Avanzar ▶", on_click=paso_siguiente),
+                ft.OutlinedButton("⏭ Final", on_click=paso_final),
+            ],
+            wrap=True,
+        ),
+        txt_cadena_progreso,
+        txt_resultado_sim,
+        ft.Row([lienzo_principal.control], scroll=ft.ScrollMode.AUTO),
+        leyenda_lienzo,
+        txt_paso_actual,
+        tf_traza_completa,
+        ft.Divider(),
+        ft.Text("3. Práctica 3 + Práctica 5 (3.1): Transformaciones Paso a Paso y Vista Comparativa (Original vs. Obtenido)", size=17, weight=ft.FontWeight.BOLD),
         ft.Row(
             [
                 ft.ElevatedButton("2.2 Eliminar Transiciones λ (AFN-λ → AFN)", on_click=ejecutar_eliminacion_lambda_ui),
@@ -1047,24 +1359,13 @@ def main(page: ft.Page) -> None:
             [
                 tf_ruta_afd2_eq,
                 ft.OutlinedButton("2.4 Comparar Equivalencia con 2º AFD", on_click=comparar_equivalencia_ui),
+                ft.OutlinedButton("Cargar Original en Simulador", on_click=lambda e: cargar_p3_en_simulador("p3_original")),
+                ft.OutlinedButton("Cargar Obtenido en Simulador", on_click=lambda e: cargar_p3_en_simulador("p3_obtenido")),
             ],
             wrap=True,
         ),
+        ft.Row([lienzo_p3_original.control, lienzo_p3_obtenido.control], wrap=True),
         md_transformacion,
-        ft.Divider(),
-        ft.Text("3. Simulación Directa Paso a Paso mostrando Estados Antes y Después de λ-Clausura (2.1)", size=17, weight=ft.FontWeight.BOLD),
-        ft.Row(
-            [
-                tf_cadena_sim,
-                ft.ElevatedButton("Simular Directamente (Traza Completa)", on_click=ejecutar_simulacion_completa),
-                ft.OutlinedButton("◀ Paso Anterior", on_click=paso_anterior),
-                ft.OutlinedButton("Paso Siguiente ▶", on_click=paso_siguiente),
-            ],
-            wrap=True,
-        ),
-        txt_resultado_sim,
-        txt_paso_actual,
-        tf_traza_completa,
         ft.Divider(),
         ft.Text("4. Validación de Cadenas por Lotes desde Archivo .txt y Guardado de Reporte (2.5)", size=17, weight=ft.FontWeight.BOLD),
         ft.Row(
@@ -1089,7 +1390,7 @@ def main(page: ft.Page) -> None:
         ),
         tf_salida_p1,
         ft.Divider(),
-        ft.Text("6. Práctica 4 — Ejercicio 2: De Expresión Regular a Autómata (AFN-λ → AFN → AFD → AFD Mínimo)", size=17, weight=ft.FontWeight.BOLD),
+        ft.Text("6. Práctica 4 + Práctica 5 — Ejercicio 2: De Expresión Regular a Autómata (Vista Comparativa)", size=17, weight=ft.FontWeight.BOLD),
         ft.Row([dd_casos_ej2, tf_er_ej2, tf_alf_ej2, cb_clases_ej2], wrap=True),
         ft.Row(
             [
@@ -1102,6 +1403,15 @@ def main(page: ft.Page) -> None:
         ),
         ft.Row(
             [
+                dd_comparativa_ej2,
+                ft.OutlinedButton("Simular AFN-λ en Lienzo Principal", on_click=lambda e: cargar_etapa_ej2_en_simulador("afn_lambda")),
+                ft.OutlinedButton("Simular AFD Mínimo en Lienzo Principal", on_click=lambda e: cargar_etapa_ej2_en_simulador("afd_minimo")),
+            ],
+            wrap=True,
+        ),
+        ft.Row([lienzo_p4_ej2_izq.control, lienzo_p4_ej2_der.control], wrap=True),
+        ft.Row(
+            [
                 tf_cadena_ej2,
                 ft.ElevatedButton("Validar Cadena(s) con el Autómata", on_click=validar_cadenas_ej2_ui),
             ],
@@ -1112,7 +1422,7 @@ def main(page: ft.Page) -> None:
         txt_paso_kleene_ej2,
         md_detalle_ej2,
         ft.Divider(),
-        ft.Text("7. Práctica 4 — Ejercicio 3: De Autómata a Expresión Regular (Eliminación de Estados GNFA y Equivalencia)", size=17, weight=ft.FontWeight.BOLD),
+        ft.Text("7. Práctica 4 + Práctica 5 — Ejercicio 3: De Autómata a Expresión Regular (Vista Comparativa)", size=17, weight=ft.FontWeight.BOLD),
         ft.Row([dd_casos_ej3, tf_ruta_jff_ej3, tf_er_jflap_ej3], wrap=True),
         ft.Row(
             [
@@ -1122,11 +1432,12 @@ def main(page: ft.Page) -> None:
             ],
             wrap=True,
         ),
+        ft.Row([lienzo_p4_ej3_izq.control, lienzo_p4_ej3_der.control], wrap=True),
         txt_verif_afd_ej3,
         txt_paso_gnfa_ej3,
         md_gnfa_ej3,
         ft.Divider(),
-        ft.Text("8. Práctica 4 — Ejercicio 4: Aplicaciones — Validadores Basados en Expresiones Regulares", size=17, weight=ft.FontWeight.BOLD),
+        ft.Text("8. Práctica 4 + Práctica 5 — Ejercicio 4: Validadores (AFD sin Minimizar vs. AFD Mínimo)", size=17, weight=ft.FontWeight.BOLD),
         ft.Row([dd_validador_ej4, dd_ejemplos_ej4, tf_texto_ej4], wrap=True),
         ft.Row(
             [
@@ -1135,12 +1446,22 @@ def main(page: ft.Page) -> None:
             ],
             wrap=True,
         ),
+        ft.Row([lienzo_p4_ej4_izq.control, lienzo_p4_ej4_der.control], wrap=True),
         txt_resultado_ej4,
         md_ficha_ej4,
     )
 
-    sincronizar_controles_desde_automata(estado_actual["automata"])  # type: ignore[arg-type]
-    ejecutar_simulacion_completa()
+    # Inicialización coherente de todos los lienzos y vistas al arrancar
+    aut_ini: AutomataFinito = estado_actual["automata"]  # type: ignore[assignment]
+    sincronizar_controles_desde_automata(aut_ini)
+    ejecutar_simulacion_completa(ir_al_final=False)
+    det_ini_p3 = aut_ini.eliminar_transiciones_lambda_detallado()
+    actualizar_comparativa_p3(
+        aut_ini,
+        det_ini_p3.automata_sin_lambda,
+        f"Demo 2.2 Original: {aut_ini.tipo} (|Q|={len(aut_ini.estados)})",
+        f"Demo 2.2 Obtenido: AFN sin λ (|Q|={len(det_ini_p3.automata_sin_lambda.estados)})",
+    )
     calcular_operaciones_p1()
     construir_er_a_automata_ui()
     ejecutar_afd_a_er_ui()

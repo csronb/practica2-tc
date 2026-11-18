@@ -3,7 +3,7 @@
 
 ---
 
-### Práctica 4: Uso de las Expresiones Regulares y Extensión de Software para Convertir Expresiones Regulares
+### Práctica 5: Visualización Interactiva de Autómatas, Simulación Gráfica y Simplificación Previa de GIC
 
 | Campo | Información |
 | :--- | :--- |
@@ -13,10 +13,57 @@
 | **Carrera** | Ingeniería en Sistemas Computacionales (Plan 2020) |
 | **Unidad de Aprendizaje** | Teoría de la Computación |
 | **Profesor(a)** | `M. en C. Gabriel Hurtado Avilés` |
-| **Entrega actual (Práctica 4)** | Etiqueta de Git: `practica4` |
+| **Entrega actual (Práctica 5)** | Etiqueta de Git: `practica5` *(alcance ajustado: sin temas de Forma Normal ni Lista 5)* |
+| **Entrega previa (Práctica 4)** | Etiqueta de Git: `practica4` |
 | **Entrega previa (Práctica 3)** | Miércoles 4 de noviembre de 2026 (Etiqueta de Git: `practica3`) |
 | **Entrega previa (Práctica 2)** | 6 de octubre de 2026 |
 | **Versión de Flet y pytest en contenedor** | `flet[web]==0.86.5`, `pytest==8.3.4` (`python:3.12-slim-trixie`) |
+
+---
+
+## Sección de la Práctica 5
+
+### 1. Alcance Realizado vs. Temas Omitidos / Recursos Pendientes
+
+| Apartado de la Práctica 5 | Estado | Detalle |
+| :--- | :---: | :--- |
+| **Ejercicio 3 (3.1, 3.2 y 3.3): Visualización de autómatas, simulación gráfica y `pytest`** | **Completo** | Dibujo nativo sobre `flet.canvas.Canvas` ([`src/lienzo_flet.py`](src/lienzo_flet.py)) separado del cálculo puro ([`src/visualizacion.py`](src/visualizacion.py)), arrastre de estados, compresión compacta de rangos en etiquetas grandes, vistas comparativas para Prácticas 3 y 4, simulación gráfica paso a paso y 52 pruebas automatizadas ([`tests/test_practica5.py`](tests/test_practica5.py)). |
+| **Ejercicio 1 (etapas previas a Forma Normal — gramática propia)** | **Realizado** | Gramática propia con producciones $\lambda$, unitarias y símbolos inútiles en formato `.jff` ([`gramaticas/practica5/`](gramaticas/practica5/)), verificación GIC, eliminación de $\lambda$, unitarias e inútiles y equivalencia con 10 cadenas ([`src/gramaticas.py`](src/gramaticas.py)). |
+| **Ejercicio 1 (ejercicios 341 y 343 de la Lista 5)** | **Pendiente** | El profesor aún no proporciona la **Lista 5**. |
+| **Ejercicio 1 (paso a FNC, CYK Parse, $\lambda$ en FNC) y Ejercicio 2 (FNG, BNF, comparación)** | **Omitido** | Omitido conforme al avance actual de clase (aún no se cubre el tema de Formas Normales). |
+
+### 2. Índice de Documentos y Recursos de la Práctica 5
+
+1. [**Ejercicio 3. Visualización de autómatas y simulación gráfica (`docs/practica5/02-visualizacion-software.md`)**](docs/practica5/02-visualizacion-software.md)
+   * Núcleo geométrico puro en [`src/visualizacion.py`](src/visualizacion.py) y lienzo interactivo sobre `flet.canvas.Canvas` en [`src/lienzo_flet.py`](src/lienzo_flet.py), integrados en [`src/app.py`](src/app.py) sin bibliotecas externas de dibujo de autómatas.
+   * Posicionamiento inicial propio (capas BFS + serpentín adaptativo + resolución determinista de colisiones con posición única por estado) y reubicación arrastrando cada estado con el ratón.
+   * Representación de estados, estado inicial, estados de aceptación, etiquetas agrupadas, ciclos (curvas Bézier cúbicas) y aristas bidireccionales (curvas Bézier cuadráticas en lados opuestos) sin encimamiento.
+   * Vistas comparativas (autómata original vs. obtenido) aplicadas a las conversiones de las **Prácticas 3 y 4**, y simulación gráfica interactiva con avance/retroceso símbolo por símbolo, resaltado de estado actual o conjunto de estados activos y transiciones directas/$\lambda$, parte leída de la cadena y veredicto final.
+2. [**Ejercicio 1 (etapas previas a Forma Normal). Simplificación de gramática propia (`docs/practica5/01-simplificacion-gic.md`)**](docs/practica5/01-simplificacion-gic.md)
+   * Archivos `.jff` compatibles con JFLAP 7.1 en [`gramaticas/practica5/`](gramaticas/practica5/) (`gramatica_propia_original.jff`, `etapa1_sin_lambda`, `etapa2_sin_unitarias`, `gramatica_propia_simplificada.jff`).
+   * Documentación etapa por etapa (sin FNC ni CYK) y comprobación de equivalencia en 5 cadenas aceptadas y 5 rechazadas.
+3. [**Pruebas automatizadas (`tests/test_practica5.py`)**](tests/test_practica5.py), [**Evidencias vectoriales (`evidencias/practica5/`)**](evidencias/practica5/) y [**Script de comprobación (`extras/comprobar_practica5.sh`)**](extras/comprobar_practica5.sh).
+
+### 3. Instrucciones de Uso de las Nuevas Funciones (Práctica 5)
+
+#### A) Pruebas Automatizadas (`pytest`) y Contenedor Oficial
+
+```bash
+docker compose up -d --build          # 1. Construir y levantar el contenedor
+docker compose exec teoria bash       # 2. Abrir una terminal dentro del contenedor
+bash extras/comprobar_practica5.sh    # 3. Comprobación integral de la Práctica 5
+pytest -v                             # 4. Ejecutar las 135 pruebas (Prácticas 2, 3, 4 y 5)
+```
+
+#### B) Uso en la Interfaz Gráfica Flet (`python src/app.py` $\to$ `http://localhost:8550`)
+
+1. **Sección 2 — Lienzo Interactivo y Simulación Gráfica Paso a Paso (Ejercicio 3.1 y 3.2):**
+   * Defina o importe cualquier AFD, AFN o AFN-$\lambda$ en la Sección 1 para verlo dibujado al instante sobre `flet.canvas.Canvas`.
+   * **Arrastre cualquier estado con el ratón** para reubicarlo en tiempo real (todas las aristas, ciclos y etiquetas se recalculan automáticamente); pulse **`Restablecer posiciones`** para volver al layout inicial propio.
+   * Escriba una cadena en el campo de simulación (o déjelo vacío para $\lambda$) y pulse **`Simular desde Inicio`**, luego recorra paso a paso con **`⏮ Inicio`**, **`◀ Retroceder`**, **`Avanzar ▶`** y **`⏭ Final`** observando la parte leída, los estados activos resaltados, las transiciones tomadas y el veredicto final.
+2. **Secciones 3, 6, 7 y 8 — Vistas Comparativas (Original vs. Obtenido en Prácticas 3 y 4):**
+   * En **Práctica 3 (Sección 3)**, cada conversión (*2.2 Eliminación de $\lambda$*, *2.3 Subconjuntos*, *2.4 Minimización* y *Equivalencia*) muestra dos lienzos arrastrables lado a lado con botones para cargar el original o el obtenido en el simulador gráfico.
+   * En **Práctica 4 (Secciones 6, 7 y 8)**, se comparan gráficamente las etapas de *ER $\to$ Autómata* (AFN-$\lambda$, AFN, AFD, AFD mínimo y piezas parciales), *AFD $\to$ ER* (AFD original vs. AFD mínimo reconstruido) y los cuatro *Validadores* (AFD sin minimizar vs. AFD mínimo).
 
 ---
 
