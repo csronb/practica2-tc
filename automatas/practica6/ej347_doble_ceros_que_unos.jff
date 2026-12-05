@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- pda-meta: criterio=estado_final; z0=Z -->
+<structure>
+  <type>pda</type>
+  <automaton>
+    <state id="0" name="q0">
+      <x>180.0</x>
+      <y>200.0</y>
+      <initial />
+    </state>
+    <state id="1" name="q1">
+      <x>420.0</x>
+      <y>120.0</y>
+    </state>
+    <state id="2" name="qf">
+      <x>420.0</x>
+      <y>290.0</y>
+      <final />
+    </state>
+    <transition>
+      <from>0</from>
+      <to>0</to>
+      <read>0</read>
+      <pop>Z</pop>
+      <push>CZ</push>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>0</to>
+      <read>0</read>
+      <pop>C</pop>
+      <push>CC</push>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>0</to>
+      <read>0</read>
+      <pop>U</pop>
+      <push />
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>0</to>
+      <read>1</read>
+      <pop>Z</pop>
+      <push>UUZ</push>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>0</to>
+      <read>1</read>
+      <pop>U</pop>
+      <push>UUU</push>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>1</to>
+      <read>1</read>
+      <pop>C</pop>
+      <push />
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>0</to>
+      <read />
+      <pop>C</pop>
+      <push />
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>0</to>
+      <read />
+      <pop>Z</pop>
+      <push>UZ</push>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>2</to>
+      <read />
+      <pop>Z</pop>
+      <push>Z</push>
+    </transition>
+  </automaton>
+</structure>

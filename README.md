@@ -3,7 +3,7 @@
 
 ---
 
-### Práctica 5: Visualización Interactiva de Autómatas, Simulación Gráfica y Simplificación Previa de GIC
+### Práctica 6: Implementación de Autómatas de Pila en JFLAP y Simulación en el Software Interactivo
 
 | Campo | Información |
 | :--- | :--- |
@@ -13,7 +13,8 @@
 | **Carrera** | Ingeniería en Sistemas Computacionales (Plan 2020) |
 | **Unidad de Aprendizaje** | Teoría de la Computación |
 | **Profesor(a)** | `M. en C. Gabriel Hurtado Avilés` |
-| **Entrega actual (Práctica 5)** | Etiqueta de Git: `practica5` *(alcance ajustado: sin temas de Forma Normal ni Lista 5)* |
+| **Entrega actual (Práctica 6)** | Etiqueta de Git: `practica6` *(Ejercicios 1 y 2 completos)* |
+| **Entrega previa (Práctica 5)** | Etiqueta de Git: `practica5` |
 | **Entrega previa (Práctica 4)** | Etiqueta de Git: `practica4` |
 | **Entrega previa (Práctica 3)** | Miércoles 4 de noviembre de 2026 (Etiqueta de Git: `practica3`) |
 | **Entrega previa (Práctica 2)** | 6 de octubre de 2026 |
@@ -21,7 +22,40 @@
 
 ---
 
-## Sección de la Práctica 5
+## Sección de la Práctica 6
+
+### 1. Índice de Documentos, Archivos `.jff` y Evidencias de la Práctica 6
+
+1. [**Ejercicio 1. Autómatas de Pila en JFLAP — Anexo 1 y 5.ª Lista (Ejercicios 345–361) (`docs/practica6/01-automatas-pila-jflap.md`)**](docs/practica6/01-automatas-pila-jflap.md)
+   * Diseño formal $M = (Q, \Sigma, \Gamma, \delta, q_0, Z_0, F)$, criterio de aceptación (estado final o pila vacía), tabla de transiciones con $\lambda$, pruebas de pertenencia y trazas paso a paso de cadena aceptada y cadena rechazada para todos los autómatas de la sección *Autómatas con Pila* de la Lista 5 (**Ejercicios 345 a 361**) y el ejemplo del **Anexo 1**.
+   * **18 archivos `.jff` compatibles con JFLAP 7.1 (`<type>pda</type>`)** en [`automatas/practica6/`](automatas/practica6/) y la GIC del Ejercicio 361(a) en [`gramaticas/practica6/ej361a_ambn_gic.jff`](gramaticas/practica6/ej361a_ambn_gic.jff).
+   * Descripciones instantáneas completas para los **Ejercicios 352 ($\omega = 00111$), 353 ($\omega = aabbcc$), 354 ($\omega = aaabbc$), 355 ($\omega = 1011$) y 356 ($\omega = 0010001$)**, junto con los autómatas equivalentes $R$ por estado final (`ej355_R_estado_final.jff`, `ej356_R_estado_final.jff`).
+2. [**Ejercicio 2. Simulación de Autómatas de Pila en el Software Interactivo (`docs/practica6/02-simulador-pda.md`)**](docs/practica6/02-simulador-pda.md)
+   * Lógica de simulación pura en [`src/pda.py`](src/pda.py) y catálogo en [`src/pda_catalogo.py`](src/pda_catalogo.py), estrictamente separada de Flet.
+   * Reutilización del motor geométrico ([`src/visualizacion.py`](src/visualizacion.py)) y del lienzo interactivo arrastrable de la Práctica 5 ([`src/lienzo_flet.py`](src/lienzo_flet.py)) con soporte para etiquetas multilínea `lee, desapila / apila`, estado inicial y estados finales.
+   * Interfaz interactiva en [`src/pda_ui.py`](src/pda_ui.py) integrada en [`src/app.py`](src/app.py): definición de estados, transiciones, $Z_0$ y criterio de aceptación; importación/exportación `.jff` y `.json`; navegación paso a paso por transición; visor gráfico vertical de la pila en vivo; entrada pendiente, tope y contenido completo; transiciones $\lambda$ resaltadas en violeta y selector de ramas no deterministas distinguiendo configuraciones por `(estado, entrada pendiente, pila)`.
+   * **Pruebas automatizadas (`tests/test_practica6.py`)**: 31 pruebas nuevas (**166 pruebas acumuladas** en el repositorio) ejecutadas en CI con Python 3.11, 3.12 y 3.13.
+3. [**Capturas reales del simulador y evidencias vectoriales (`evidencias/practica6/`)**](evidencias/practica6/) y [**Script de comprobación (`extras/comprobar_practica6.sh`)**](extras/comprobar_practica6.sh).
+
+### 2. Instrucciones de Uso y Ejecución de Pruebas (Práctica 6)
+
+#### A) Contenedor Oficial y Pruebas Automatizadas (`pytest`)
+
+```bash
+docker compose up -d --build          # 1. Construir y levantar el contenedor
+docker compose exec teoria bash       # 2. Abrir una terminal dentro del contenedor
+bash extras/comprobar_practica6.sh    # 3. Comprobación integral de la Práctica 6
+pytest -v                             # 4. Ejecutar las 166 pruebas (Prácticas 2, 3, 4, 5 y 6)
+```
+
+#### B) Interfaz Gráfica Flet (`python src/app.py` $\to$ `http://localhost:8550`)
+
+1. En la sección superior (**Práctica 6 — Simulador Interactivo de Autómatas de Pila**), seleccione cualquiera de los 18 casos precargados (Anexo 1 y Lista 5, Ej. 345–361), importe un `.jff`/`.json` o edite manualmente `Q`, `Σ`, `Γ`, `q0`, `Z0`, el criterio de aceptación (`Por estado final` o `Por pila vacía`), `F` y las transiciones `δ`, y pulse **`Aplicar y Dibujar PDA`**.
+2. Escriba una cadena de entrada (o pulse **`Demo aceptada`** / **`Demo rechazada`**) y recorra la ejecución transición por transición con **`⏮ Inicio`**, **`◀ Retroceder`**, **`Avanzar ▶`** y **`⏭ Final`**, observando el lienzo resaltado, el panel gráfico **Pila en Vivo**, las configuraciones distintas por nivel y el selector de ramas en autómatas no deterministas.
+
+---
+
+## Sección de la Práctica 5 (Entrega previa con etiqueta `practica5`)
 
 ### 1. Alcance Realizado vs. Temas Omitidos / Recursos Pendientes
 
@@ -248,8 +282,14 @@ practica4-tc/
 ├── requirements.txt
 ├── pytest.ini
 ├── .github/workflows/
-│   └── pruebas.yml
+│   └── pruebas.yml                    # CI con pytest en Python 3.11, 3.12 y 3.13
 ├── docs/
+│   ├── practica6/
+│   │   ├── 01-automatas-pila-jflap.md # Ejercicio 1 (Anexo 1 y Lista 5: Ej. 345–361)
+│   │   └── 02-simulador-pda.md        # Ejercicio 2 (Simulador PDA, capturas y pytest)
+│   ├── practica5/
+│   │   ├── 01-simplificacion-gic.md
+│   │   └── 02-visualizacion-software.md
 │   ├── practica4/
 │   │   ├── 01-investigacion-er.md    # Ejercicio 1 (Práctica 4: 3–4 cuartillas)
 │   │   ├── 02-er-a-automata.md       # Ejercicio 2 (Práctica 4: ER -> AFN-λ -> AFD_min)
@@ -267,6 +307,7 @@ practica4-tc/
 │   ├── propuesta.md
 │   └── bibliografia.md
 ├── automatas/
+│   ├── practica6/                     # 18 .jff de Autómatas de Pila (Anexo 1 y Lista 5: 345–361)
 │   ├── practica4/
 │   │   ├── er-a-automata/            # 40 .jff de Lista 3 (241–253) y Lista 4 (272a–e, 278)
 │   │   ├── afd-a-er/                 # 7 .jff y expresiones de Lista 3 (254–258) y Lista 4 (276, 277)
@@ -279,10 +320,15 @@ practica4-tc/
 │   ├── lista3-afnd-lambda/
 │   ├── conversiones/
 │   └── aplicacion/
+├── gramaticas/
+│   ├── practica6/                     # GIC del Ejercicio 361(a) en .jff
+│   └── practica5/                     # Gramática propia simplificada en .jff
 ├── extras/
 │   ├── comprobar.sh                  # Script oficial de comprobación (ContenedorV1)
 │   ├── comprobar_practica3.sh        # Script de comprobación de la Práctica 3
 │   ├── comprobar_practica4.sh        # Script de comprobación de la Práctica 4
+│   ├── comprobar_practica5.sh        # Script de comprobación de la Práctica 5
+│   ├── comprobar_practica6.sh        # Script de comprobación de la Práctica 6
 │   └── ejemplos/
 │       ├── afd.py
 │       ├── m1_par_de_ceros.jff
@@ -292,13 +338,23 @@ practica4-tc/
 │   ├── automata.py
 │   ├── expresiones.py
 │   ├── validadores.py
+│   ├── gramaticas.py
+│   ├── pda.py                        # Núcleo puro de Autómatas de Pila (Práctica 6)
+│   ├── pda_catalogo.py               # Catálogo formal de PDAs Anexo 1 y Lista 5 (345–361)
+│   ├── visualizacion.py              # Motor geométrico puro (AF y PDA)
+│   ├── lienzo_flet.py                # Lienzo nativo Flet Canvas reutilizado (P5 y P6)
+│   ├── pda_ui.py                     # Interfaz interactiva de Autómatas de Pila (P6)
 │   ├── formatos.py
-│   └── app.py
+│   └── app.py                        # Aplicación unificada Prácticas 1–6
 ├── tests/
 │   ├── test_practica2.py
 │   ├── test_practica3.py
-│   └── test_practica4.py
+│   ├── test_practica4.py
+│   ├── test_practica5.py
+│   └── test_practica6.py             # 31 pruebas automatizadas de Práctica 6
 └── evidencias/
+    ├── practica6/                    # Capturas PNG del simulador y diagramas SVG (P6)
+    ├── practica5/                    # Evidencias vectoriales SVG de Práctica 5
     ├── practica4/                    # Capturas SVG del simulador y pruebas (Práctica 4)
     ├── practica3/                    # Capturas SVG de JFLAP y del simulador (Práctica 3)
     ├── git/

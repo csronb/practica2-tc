@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1002" height="802" viewBox="0 0 1002 802">
+  <rect width="1002" height="802" rx="10" fill="#e2e8f0"/>
+  <rect width="1002" height="42" rx="10" fill="#0f172a"/>
+  <text x="18" y="26" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">Práctica 6 — Ejercicio 2.2: No Determinismo, Transiciones λ y Pila Vacía (Ej. 353–356)</text>
+  <g transform="translate(14, 52)">
+  <rect width="480" height="358" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="480" height="40" rx="10" fill="#1e293b"/>
+  <text x="16" y="25" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">Ej. 353 (Ej. 346, aabbcc): Rama i=j -&gt; q3 ACEPTADA</text>
+  <g transform="translate(0, 44.0)">
+    <line x1="20.0" y1="141.0" x2="58.0" y2="141.0" stroke="#0f172a" stroke-width="2.2"/>
+    <polygon points="58.0,141.0 47.0,146.5 47.0,135.5" fill="#0f172a"/>
+    <line x1="105.71" y1="124.04" x2="147.28" y2="88.26" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="147.28,88.26 142.58,98.9 136.06,91.32" fill="#475569"/>
+    <path d="M 179.1 93.74 C 211.54 125.46 125.46 125.46 157.29 95.11" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="157.29,95.11 153.37,105.48 146.74,98.54" fill="#475569"/>
+    <line x1="194.5" y1="70.0" x2="223.0" y2="70.0" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="223.0,70.0 212.5,75.0 212.5,65.0" fill="#475569"/>
+    <path d="M 261.6 93.74 C 294.04 125.46 207.96 125.46 239.79 95.11" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="239.79,95.11 235.87,105.48 229.24,98.54" fill="#475569"/>
+    <line x1="277.0" y1="70.0" x2="305.5" y2="70.0" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="305.5,70.0 295.0,75.0 295.0,65.0" fill="#475569"/>
+    <path d="M 357.24 59.4 C 388.96 26.96 388.96 113.04 358.61 81.21" fill="none" stroke="#d97706" stroke-width="3.2"/>
+    <polygon points="358.61,81.21 368.98,85.13 362.04,91.76" fill="#d97706"/>
+    <line x1="105.71" y1="157.96" x2="147.28" y2="193.74" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="147.28,193.74 136.06,190.68 142.58,183.1" fill="#475569"/>
+    <path d="M 157.9 188.26 C 125.46 156.54 211.54 156.54 179.71 186.89" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="179.71,186.89 183.63,176.52 190.26,183.46" fill="#475569"/>
+    <line x1="194.5" y1="212.0" x2="223.0" y2="212.0" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="223.0,212.0 212.5,217.0 212.5,207.0" fill="#475569"/>
+    <path d="M 240.4 188.26 C 207.96 156.54 294.04 156.54 262.21 186.89" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="262.21,186.89 266.13,176.52 272.76,183.46" fill="#475569"/>
+    <line x1="277.0" y1="212.0" x2="305.5" y2="212.0" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="305.5,212.0 295.0,217.0 295.0,207.0" fill="#475569"/>
+    <path d="M 322.9 188.26 C 290.46 156.54 376.54 156.54 344.71 186.89" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="344.71,186.89 348.63,176.52 355.26,183.46" fill="#475569"/>
+    <line x1="353.21" y1="195.04" x2="394.78" y2="159.26" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="394.78,159.26 390.08,169.9 383.56,162.32" fill="#475569"/>
+    <circle cx="86.0" cy="141.0" r="26.0" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.4"/>
+    <text x="86.0" y="145.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q0</text>
+    <circle cx="168.5" cy="70.0" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <text x="168.5" y="74.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q1</text>
+    <circle cx="251.0" cy="70.0" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <text x="251.0" y="74.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q2</text>
+    <circle cx="333.5" cy="70.0" r="32.0" fill="none" stroke="#86efac" stroke-width="4"/>
+    <circle cx="333.5" cy="70.0" r="26.0" fill="#bbf7d0" stroke="#15803d" stroke-width="2.4"/>
+    <circle cx="333.5" cy="70.0" r="21.0" fill="none" stroke="#15803d" stroke-width="1.8"/>
+    <text x="333.5" y="74.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q3</text>
+    <circle cx="168.5" cy="212.0" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <text x="168.5" y="216.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q4</text>
+    <circle cx="251.0" cy="212.0" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <text x="251.0" y="216.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q5</text>
+    <circle cx="333.5" cy="212.0" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <text x="333.5" y="216.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q6</text>
+    <circle cx="416.0" cy="141.0" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <circle cx="416.0" cy="141.0" r="21.0" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="416.0" y="145.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q7</text>
+    <rect x="78.86" y="84.02" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="116.06" y="98.02" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">λ, Z / Z</text>
+    <rect x="130.47" y="122.9" width="75.9" height="36.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="168.42" y="137.45" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">a, Z / AZ</text>
+    <text x="168.42" y="151.95" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">a, A / AA</text>
+    <rect x="175.75" y="16.7" width="68.8" height="36.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="210.15" y="31.25" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">λ, Z / Z</text>
+    <text x="210.15" y="45.75" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">λ, A / A</text>
+    <rect x="213.72" y="123.7" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="250.92" y="137.7" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">b, A / λ</text>
+    <rect x="256.03" y="39.84" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="293.23" y="53.84" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">λ, Z / Z</text>
+    <rect x="360.0" y="60.08" width="74.4" height="20.0" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+    <text x="397.2" y="74.08" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#d97706">c, Z / Z</text>
+    <rect x="99.73" y="153.72" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="136.93" y="167.72" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">λ, Z / Z</text>
+    <rect x="132.52" y="177.22" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="169.72" y="191.22" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">a, Z / Z</text>
+    <rect x="173.53" y="181.84" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="210.73" y="195.84" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">λ, Z / Z</text>
+    <rect x="213.13" y="123.1" width="75.9" height="36.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="251.08" y="137.65" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">b, Z / BZ</text>
+    <text x="251.08" y="152.15" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">b, B / BB</text>
+    <rect x="258.25" y="158.7" width="68.8" height="36.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="292.65" y="173.25" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">λ, Z / Z</text>
+    <text x="292.65" y="187.75" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">λ, B / B</text>
+    <rect x="296.38" y="138.3" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="333.58" y="152.3" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">c, B / λ</text>
+    <rect x="332.29" y="172.09" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="369.49" y="186.09" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">λ, Z / Z</text>
+  </g>
+  <text x="16" y="346.0" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#166534">Paso 9/9 | Leída: [aabbcc] | Restante: [∅] | Activos: {q3} | Estado: ACEPTADA</text>
+  </g>
+  <g transform="translate(508, 52)">
+  <rect width="480" height="358" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="480" height="40" rx="10" fill="#1e293b"/>
+  <text x="16" y="25" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">Ej. 354 (Ej. 346, aaabbc): Bloqueo -&gt; RECHAZADA</text>
+  <g transform="translate(0, 44.0)">
+    <line x1="20.0" y1="141.0" x2="58.0" y2="141.0" stroke="#0f172a" stroke-width="2.2"/>
+    <polygon points="58.0,141.0 47.0,146.5 47.0,135.5" fill="#0f172a"/>
+    <line x1="105.71" y1="124.04" x2="147.28" y2="88.26" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="147.28,88.26 142.58,98.9 136.06,91.32" fill="#475569"/>
+    <path d="M 179.1 93.74 C 211.54 125.46 125.46 125.46 157.29 95.11" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="157.29,95.11 153.37,105.48 146.74,98.54" fill="#475569"/>
+    <line x1="194.5" y1="70.0" x2="223.0" y2="70.0" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="223.0,70.0 212.5,75.0 212.5,65.0" fill="#475569"/>
+    <path d="M 261.6 93.74 C 294.04 125.46 207.96 125.46 239.79 95.11" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="239.79,95.11 235.87,105.48 229.24,98.54" fill="#475569"/>
+    <line x1="277.0" y1="70.0" x2="305.5" y2="70.0" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="305.5,70.0 295.0,75.0 295.0,65.0" fill="#475569"/>
+    <path d="M 357.24 59.4 C 388.96 26.96 388.96 113.04 358.61 81.21" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="358.61,81.21 368.98,85.13 362.04,91.76" fill="#475569"/>
+    <line x1="105.71" y1="157.96" x2="147.28" y2="193.74" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="147.28,193.74 136.06,190.68 142.58,183.1" fill="#475569"/>
+    <path d="M 157.9 188.26 C 125.46 156.54 211.54 156.54 179.71 186.89" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="179.71,186.89 183.63,176.52 190.26,183.46" fill="#475569"/>
+    <line x1="194.5" y1="212.0" x2="223.0" y2="212.0" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="223.0,212.0 212.5,217.0 212.5,207.0" fill="#475569"/>
+    <path d="M 240.4 188.26 C 207.96 156.54 294.04 156.54 262.21 186.89" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="262.21,186.89 266.13,176.52 272.76,183.46" fill="#475569"/>
+    <line x1="277.0" y1="212.0" x2="305.5" y2="212.0" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="305.5,212.0 295.0,217.0 295.0,207.0" fill="#475569"/>
+    <path d="M 322.9 188.26 C 290.46 156.54 376.54 156.54 344.71 186.89" fill="none" stroke="#d97706" stroke-width="3.2"/>
+    <polygon points="344.71,186.89 348.63,176.52 355.26,183.46" fill="#d97706"/>
+    <line x1="353.21" y1="195.04" x2="394.78" y2="159.26" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="394.78,159.26 390.08,169.9 383.56,162.32" fill="#475569"/>
+    <circle cx="86.0" cy="141.0" r="26.0" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.4"/>
+    <text x="86.0" y="145.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q0</text>
+    <circle cx="168.5" cy="70.0" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <text x="168.5" y="74.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q1</text>
+    <circle cx="251.0" cy="70.0" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <text x="251.0" y="74.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q2</text>
+    <circle cx="333.5" cy="70.0" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <circle cx="333.5" cy="70.0" r="21.0" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="333.5" y="74.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q3</text>
+    <circle cx="168.5" cy="212.0" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <text x="168.5" y="216.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q4</text>
+    <circle cx="251.0" cy="212.0" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <text x="251.0" y="216.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q5</text>
+    <circle cx="333.5" cy="212.0" r="32.0" fill="none" stroke="#fca5a5" stroke-width="4"/>
+    <circle cx="333.5" cy="212.0" r="26.0" fill="#fecaca" stroke="#b91c1c" stroke-width="2.4"/>
+    <text x="333.5" y="216.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q6</text>
+    <circle cx="416.0" cy="141.0" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <circle cx="416.0" cy="141.0" r="21.0" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="416.0" y="145.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q7</text>
+    <rect x="78.86" y="84.02" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="116.06" y="98.02" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">λ, Z / Z</text>
+    <rect x="130.47" y="122.9" width="75.9" height="36.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="168.42" y="137.45" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">a, Z / AZ</text>
+    <text x="168.42" y="151.95" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">a, A / AA</text>
+    <rect x="175.75" y="16.7" width="68.8" height="36.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="210.15" y="31.25" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">λ, Z / Z</text>
+    <text x="210.15" y="45.75" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">λ, A / A</text>
+    <rect x="213.72" y="123.7" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="250.92" y="137.7" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">b, A / λ</text>
+    <rect x="256.03" y="39.84" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="293.23" y="53.84" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">λ, Z / Z</text>
+    <rect x="360.0" y="60.08" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="397.2" y="74.08" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">c, Z / Z</text>
+    <rect x="99.73" y="153.72" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="136.93" y="167.72" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">λ, Z / Z</text>
+    <rect x="132.52" y="177.22" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="169.72" y="191.22" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">a, Z / Z</text>
+    <rect x="173.53" y="181.84" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="210.73" y="195.84" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">λ, Z / Z</text>
+    <rect x="213.13" y="123.1" width="75.9" height="36.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="251.08" y="137.65" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">b, Z / BZ</text>
+    <text x="251.08" y="152.15" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">b, B / BB</text>
+    <rect x="258.25" y="158.7" width="68.8" height="36.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="292.65" y="173.25" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">λ, Z / Z</text>
+    <text x="292.65" y="187.75" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">λ, B / B</text>
+    <rect x="296.38" y="138.3" width="74.4" height="20.0" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+    <text x="333.58" y="152.3" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#d97706">c, B / λ</text>
+    <rect x="332.29" y="172.09" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="369.49" y="186.09" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">λ, Z / Z</text>
+  </g>
+  <text x="16" y="346.0" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#991b1b">Paso 9/9 | Leída: [aaabbc] | Restante: [∅] | Activos: {q6} | Estado: RECHAZADA</text>
+  </g>
+  <g transform="translate(14, 424)">
+  <rect width="480" height="358" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="480" height="40" rx="10" fill="#1e293b"/>
+  <text x="16" y="25" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">Ej. 355 (Fig. 1, ω=1011): Pila=1 ≠ λ -&gt; RECHAZADA</text>
+  <g transform="translate(0, 44.0)">
+    <line x1="174.0" y1="140.0" x2="212.0" y2="140.0" stroke="#0f172a" stroke-width="2.2"/>
+    <polygon points="212.0,140.0 201.0,145.5 201.0,134.5" fill="#0f172a"/>
+    <path d="M 263.74 129.4 C 295.46 96.96 295.46 183.04 265.11 151.21" fill="none" stroke="#d97706" stroke-width="3.2"/>
+    <polygon points="265.11,151.21 275.48,155.13 268.54,161.76" fill="#d97706"/>
+    <circle cx="240.0" cy="140.0" r="32.0" fill="none" stroke="#fca5a5" stroke-width="4"/>
+    <circle cx="240.0" cy="140.0" r="26.0" fill="#fecaca" stroke="#b91c1c" stroke-width="2.4"/>
+    <text x="240.0" y="144.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">A</text>
+    <rect x="301.75" y="93.08" width="75.9" height="94.0" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+    <text x="339.7" y="107.63" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#d97706">0, Z / 00</text>
+    <text x="339.7" y="122.13" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#d97706">1, Z / 11</text>
+    <text x="339.7" y="136.63" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#d97706">0, 0 / λ</text>
+    <text x="339.7" y="151.13" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#d97706">0, 1 / 0</text>
+    <text x="339.7" y="165.63" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#d97706">1, 0 / 1</text>
+    <text x="339.7" y="180.13" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#d97706">1, 1 / λ</text>
+  </g>
+  <text x="16" y="346.0" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#991b1b">Paso 4/4 | Leída: [1011] | Restante: [∅] | Activos: {A} | Estado: RECHAZADA</text>
+  </g>
+  <g transform="translate(508, 424)">
+  <rect width="480" height="358" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="480" height="40" rx="10" fill="#1e293b"/>
+  <text x="16" y="25" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">Ej. 356 (Fig. 2, ω=0010001): Pila=λ -&gt; ACEPTADA</text>
+  <g transform="translate(0, 44.0)">
+    <line x1="20.0" y1="141.0" x2="58.0" y2="141.0" stroke="#0f172a" stroke-width="2.2"/>
+    <polygon points="58.0,141.0 47.0,146.5 47.0,135.5" fill="#0f172a"/>
+    <path d="M 75.4 117.26 C 42.96 85.54 129.04 85.54 97.21 115.89" fill="none" stroke="#d97706" stroke-width="3.2"/>
+    <polygon points="97.21,115.89 101.13,105.52 107.76,112.46" fill="#d97706"/>
+    <path d="M 109.17 152.8 Q 251.0 225.0 391.05 153.7" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="391.05,153.7 383.96,162.92 379.42,154.01" fill="#475569"/>
+    <path d="M 405.4 117.26 C 372.96 85.54 459.04 85.54 427.21 115.89" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="427.21,115.89 431.13,105.52 437.76,112.46" fill="#475569"/>
+    <path d="M 392.83 129.2 Q 251.0 57.0 110.95 128.3" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="110.95,128.3 118.04,119.08 122.58,127.99" fill="#475569"/>
+    <circle cx="86.0" cy="141.0" r="32.0" fill="none" stroke="#86efac" stroke-width="4"/>
+    <circle cx="86.0" cy="141.0" r="26.0" fill="#bbf7d0" stroke="#15803d" stroke-width="2.4"/>
+    <text x="86.0" y="145.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">A</text>
+    <circle cx="416.0" cy="141.0" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <text x="416.0" y="145.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">B</text>
+    <rect x="48.13" y="10.25" width="75.9" height="79.5" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+    <text x="86.08" y="24.8" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#d97706">0, Z / 0</text>
+    <text x="86.08" y="39.3" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#d97706">1, Z / 1</text>
+    <text x="86.08" y="53.8" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#d97706">0, 0 / λ</text>
+    <text x="86.08" y="68.3" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#d97706">0, 0 / 11</text>
+    <text x="86.08" y="82.8" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#d97706">1, 1 / λ</text>
+    <rect x="212.61" y="193.62" width="75.9" height="36.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="250.56" y="208.17" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">1, 1 / 00</text>
+    <text x="250.56" y="222.67" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">0, 1 / λ</text>
+    <rect x="378.13" y="52.1" width="75.9" height="36.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="416.08" y="66.65" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">1, 1 / 11</text>
+    <text x="416.08" y="81.15" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">0, 0 / 1</text>
+    <rect x="213.49" y="52.38" width="75.9" height="36.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="251.44" y="66.93" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">0, 0 / 00</text>
+    <text x="251.44" y="81.43" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">0, 1 / λ</text>
+  </g>
+  <text x="16" y="346.0" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#166534">Paso 7/7 | Leída: [0010001] | Restante: [∅] | Activos: {A} | Estado: ACEPTADA</text>
+  </g>
+</svg>

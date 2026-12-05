@@ -54,6 +54,7 @@ try:
         sufijos,
     )
     from lienzo_flet import LienzoAutomataFlet
+    from pda_ui import construir_seccion_pda
     from validadores import (
         DECLARACION_CLASES_CURSO,
         ESPECIFICACIONES_VALIDADORES,
@@ -91,6 +92,7 @@ except ImportError:  # pragma: no cover
         sufijos,
     )
     from src.lienzo_flet import LienzoAutomataFlet
+    from src.pda_ui import construir_seccion_pda
     from src.validadores import (
         DECLARACION_CLASES_CURSO,
         ESPECIFICACIONES_VALIDADORES,
@@ -133,11 +135,12 @@ def automata_inicial_demo() -> AutomataFinito:
 
 
 def main(page: ft.Page) -> None:
-    page.title = "Práctica 5 - Visualización Interactiva de Autómatas y Simulación Gráfica (Prácticas 1–5)"
+    page.title = "Práctica 6 - Simulador Interactivo de Autómatas de Pila y Suite Acumulada (Prácticas 1–6)"
     page.theme_mode = ft.ThemeMode.LIGHT
     page.bgcolor = "#f8fafc"
     page.scroll = ft.ScrollMode.AUTO
-    page.padding = 20
+    es_movil = getattr(page, "platform", None) in (ft.PagePlatform.ANDROID, ft.PagePlatform.IOS)
+    page.padding = 12 if es_movil else 20
 
     estado_actual: dict[str, object] = {
         "automata": automata_inicial_demo(),
@@ -1288,19 +1291,28 @@ def main(page: ft.Page) -> None:
         color="#334155",
     )
 
-    page.title = "Práctica 5 - Visualización Interactiva de Autómatas y Simulación Gráfica (Prácticas 1–5)"
+    page.title = "Práctica 6 - Simulador Interactivo de Autómatas de Pila y Suite Acumulada (Prácticas 1–6)"
 
     # Construcción visual de la interfaz
+    seccion_pda_p6 = construir_seccion_pda(
+        page,
+        ancho_lienzo=620.0 if es_movil else 760.0,
+        alto_lienzo=340.0 if es_movil else 390.0,
+        modo_compacto=es_movil,
+    )
+
     page.add(
         ft.Text(
-            "Práctica 5: Visualización de Autómatas, Simulación Gráfica Interactiva y Suite Acumulada (Prácticas 1–5)",
-            size=22,
+            "Práctica 6: Simulador Interactivo de Autómatas de Pila (PDA) y Suite Acumulada (Prácticas 1–6)",
+            size=20 if es_movil else 22,
             weight=ft.FontWeight.BOLD,
         ),
         ft.Text(
             "Instituto Politécnico Nacional — Escuela Superior de Cómputo (ESCOM) — Teoría de la Computación (Lienzo nativo Flet Canvas)",
-            size=13,
+            size=12 if es_movil else 13,
         ),
+        ft.Divider(),
+        seccion_pda_p6,
         ft.Divider(),
         ft.Text("1. Definición, Importación/Exportación (.jff, .json, .xml) y Consulta de λ-Clausura", size=17, weight=ft.FontWeight.BOLD),
         ft.Row([tf_alfabeto, tf_estados, tf_inicial, tf_aceptacion, dd_estado_clausura, txt_clausura_seleccionada], wrap=True),

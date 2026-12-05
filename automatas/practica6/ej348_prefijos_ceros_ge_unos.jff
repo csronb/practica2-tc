@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- pda-meta: criterio=estado_final; z0=Z -->
+<structure>
+  <type>pda</type>
+  <automaton>
+    <state id="0" name="q0">
+      <x>320.0</x>
+      <y>200.0</y>
+      <initial />
+      <final />
+    </state>
+    <transition>
+      <from>0</from>
+      <to>0</to>
+      <read>0</read>
+      <pop>Z</pop>
+      <push>0Z</push>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>0</to>
+      <read>0</read>
+      <pop>0</pop>
+      <push>00</push>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>0</to>
+      <read>1</read>
+      <pop>0</pop>
+      <push />
+    </transition>
+  </automaton>
+</structure>

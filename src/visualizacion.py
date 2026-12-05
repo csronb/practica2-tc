@@ -30,8 +30,20 @@ import math
 
 try:
     from automata import AutomataFinito, ResultadoSimulacion
+    from pda import (
+        CRITERIO_PILA_VACIA,
+        AutomataPila,
+        ResultadoSimulacionPila,
+        mostrar_simbolo_pda,
+    )
 except ImportError:  # pragma: no cover
     from src.automata import AutomataFinito, ResultadoSimulacion
+    from src.pda import (
+        CRITERIO_PILA_VACIA,
+        AutomataPila,
+        ResultadoSimulacionPila,
+        mostrar_simbolo_pda,
+    )
 
 
 ANCHO_LIENZO_DEFECTO = 860.0
@@ -554,9 +566,11 @@ def _ajustar_etiqueta_sin_colision(
     etiqueta: str,
     etiquetas_previas: list[tuple[float, float]] | None = None,
 ) -> tuple[float, float]:
-    """Separa una etiqueta de círculos, de otras etiquetas ya colocadas y de los bordes."""
-    half_w = max(14.0, len(etiqueta) * 4.0 + 7.0)
-    half_h = 12.0
+    """Separa una etiqueta (simple o multilínea) de círculos, de otras etiquetas y de los bordes."""
+    lineas = etiqueta.splitlines() or [etiqueta]
+    max_chars = max(len(ln) for ln in lineas)
+    half_w = max(14.0, min(92.0, max_chars * 3.8 + 8.0))
+    half_h = max(12.0, len(lineas) * 7.8 + 5.0)
     x, y = lx, ly
     previas = etiquetas_previas or []
     for _ in range(5):
@@ -564,7 +578,7 @@ def _ajustar_etiqueta_sin_colision(
             dx = x - nodo.x
             dy = y - nodo.y
             dist = math.hypot(dx, dy)
-            min_dist = nodo.radio + 18.0
+            min_dist = nodo.radio + max(18.0, half_h + 6.0)
             if dist < min_dist:
                 if dist < 1e-3:
                     dx, dy, dist = 0.0, -1.0, 1.0
@@ -574,9 +588,10 @@ def _ajustar_etiqueta_sin_colision(
         for px, py in previas:
             dx = x - px
             dy = y - py
-            if abs(dx) < 30.0 and abs(dy) < 22.0:
+            if abs(dx) < max(30.0, half_w) and abs(dy) < max(22.0, half_h * 1.6):
                 # Desplazar verticalmente hacia el lado con más espacio libre
-                y += -22.0 if (y <= py and y > 40.0) or (y > alto - 40.0) else 22.0
+                paso_v = max(22.0, half_h * 1.6)
+                y += -paso_v if (y <= py and y > half_h + 30.0) or (y > alto - half_h - 30.0) else paso_v
         x = max(half_w + 6.0, min(x, ancho - half_w - 6.0))
         y = max(half_h + 6.0, min(y, alto - half_h - 6.0))
     return (round(x, 2), round(y, 2))
@@ -1134,10 +1149,16 @@ def exportar_escena_svg(
         etiquetas_aristas.append((ar, color, bg_etiq, borde_etiq))
 
     # Estados
+    es_pda_pila_vacia = escena.tipo_automata.endswith("(Pila vacía)")
     for q, nodo in escena.nodos.items():
         esta_activo = q in activos
         if esta_activo:
-            if paso_visual and paso_visual.es_ultimo_paso and paso_visual.aceptada and nodo.es_aceptacion:
+            if (
+                paso_visual
+                and paso_visual.es_ultimo_paso
+                and paso_visual.aceptada
+                and (nodo.es_aceptacion or es_pda_pila_vacia)
+            ):
                 relleno = "#bbf7d0"
                 borde = "#15803d"
                 halo = "#86efac"
@@ -1175,20 +1196,35 @@ def exportar_escena_svg(
             f'fill="#0f172a">{html_escape(texto_nodo)}</text>'
         )
 
-    # Pastillas de etiquetas al frente para evitar cualquier oclusión
+    # Pastillas de etiquetas al frente para evitar cualquier oclusión (soporta multilínea para PDA)
     for ar, color, bg_etiq, borde_etiq in etiquetas_aristas:
         lx, ly = ar.pos_etiqueta
-        ancho_etiq = max(24.0, len(ar.etiqueta) * 7.8 + 10.0)
+        lineas_et = ar.etiqueta.splitlines() or [ar.etiqueta]
+        tam_et = 11 if len(lineas_et) > 1 else 12
+        max_len = max(len(ln) for ln in lineas_et)
+        ancho_etiq = max(24.0, max_len * (7.1 if tam_et == 11 else 7.8) + 12.0)
+        alto_linea = 14.5
+        alto_etiq = 20.0 if len(lineas_et) == 1 else len(lineas_et) * alto_linea + 7.0
         partes.append(
-            f'    <rect x="{round(lx - ancho_etiq / 2.0, 2)}" y="{round(ly - 10.0, 2)}" '
-            f'width="{round(ancho_etiq, 2)}" height="20" rx="5" fill="{bg_etiq}" '
+            f'    <rect x="{round(lx - ancho_etiq / 2.0, 2)}" y="{round(ly - alto_etiq / 2.0, 2)}" '
+            f'width="{round(ancho_etiq, 2)}" height="{round(alto_etiq, 2)}" rx="5" fill="{bg_etiq}" '
             f'stroke="{borde_etiq}" stroke-width="1"/>'
         )
-        partes.append(
-            f'    <text x="{lx}" y="{round(ly + 4.0, 2)}" text-anchor="middle" '
-            f'font-family="Consolas, monospace" font-size="12" font-weight="bold" '
-            f'fill="{color}">{html_escape(ar.etiqueta)}</text>'
-        )
+        if len(lineas_et) == 1:
+            partes.append(
+                f'    <text x="{lx}" y="{round(ly + 4.0, 2)}" text-anchor="middle" '
+                f'font-family="Consolas, monospace" font-size="{tam_et}" font-weight="bold" '
+                f'fill="{color}">{html_escape(lineas_et[0])}</text>'
+            )
+        else:
+            y_ini = ly - (len(lineas_et) - 1) * alto_linea / 2.0 + 3.8
+            for idx_ln, ln in enumerate(lineas_et):
+                y_ln = round(y_ini + idx_ln * alto_linea, 2)
+                partes.append(
+                    f'    <text x="{lx}" y="{y_ln}" text-anchor="middle" '
+                    f'font-family="Consolas, monospace" font-size="{tam_et}" font-weight="bold" '
+                    f'fill="{color}">{html_escape(ln)}</text>'
+                )
 
     partes.append("  </g>")
 
@@ -1210,3 +1246,347 @@ def exportar_escena_svg(
 
     partes.append("</svg>")
     return "\n".join(partes) + "\n"
+
+
+# =============================================================================
+# 5. REUTILIZACIÓN DEL MOTOR DE ESCENAS PARA AUTÓMATAS DE PILA (PRÁCTICA 6)
+# =============================================================================
+
+def _pda_a_grafo_auxiliar(pda: AutomataPila) -> AutomataFinito:
+    """Proyecta la topología de un PDA sobre un grafo `AutomataFinito` para reutilizar el layout BFS."""
+    trans_grafo: dict[tuple[str, str], list[str]] = {}
+    for tr in pda.transiciones:
+        dests = trans_grafo.setdefault((tr.origen, tr.lee), [])
+        if tr.destino not in dests:
+            dests.append(tr.destino)
+    return AutomataFinito(
+        alfabeto=list(pda.alfabeto_entrada),
+        estados=list(pda.estados),
+        inicial=pda.inicial,
+        aceptacion=list(pda.aceptacion),
+        transiciones=trans_grafo,
+        coordenadas=dict(pda.coordenadas),
+    )
+
+
+def calcular_posiciones_iniciales_pda(
+    pda: AutomataPila,
+    ancho: float = ANCHO_LIENZO_DEFECTO,
+    alto: float = ALTO_LIENZO_DEFECTO,
+    radio: float = RADIO_ESTADO_DEFECTO,
+) -> dict[str, tuple[float, float]]:
+    """Calcula posiciones únicas iniciales para un PDA reutilizando el algoritmo BFS propio."""
+    return calcular_posiciones_iniciales(
+        _pda_a_grafo_auxiliar(pda),
+        ancho=ancho,
+        alto=alto,
+        radio=radio,
+    )
+
+
+def agrupar_transiciones_pda(pda: AutomataPila) -> dict[tuple[str, str], list[str]]:
+    """Agrupa las etiquetas `lee, desapila / apila` de las transiciones de un PDA por par `(u, v)`."""
+    agrupadas: dict[tuple[str, str], list[str]] = {}
+    for tr in pda.transiciones:
+        et = tr.etiqueta()
+        lista = agrupadas.setdefault((tr.origen, tr.destino), [])
+        if et not in lista:
+            lista.append(et)
+    return agrupadas
+
+
+def construir_escena_pda(
+    pda: AutomataPila,
+    posiciones: dict[str, tuple[float, float]] | None = None,
+    ancho: float = ANCHO_LIENZO_DEFECTO,
+    alto: float = ALTO_LIENZO_DEFECTO,
+    radio: float = RADIO_ESTADO_DEFECTO,
+) -> EscenaAutomata:
+    """Construye una `EscenaAutomata` para un PDA reutilizando el motor geométrico de la Práctica 5."""
+    grafo = _pda_a_grafo_auxiliar(pda)
+    radio_eff = _calcular_radio_adaptativo(len(pda.estados), ancho, alto, radio)
+    if posiciones is None:
+        pos = calcular_posiciones_iniciales(grafo, ancho=ancho, alto=alto, radio=radio_eff)
+    else:
+        pos_base = calcular_posiciones_iniciales(grafo, ancho=ancho, alto=alto, radio=radio_eff)
+        pos = {q: posiciones.get(q, pos_base[q]) for q in pda.estados}
+
+    nodos: dict[str, PosicionEstado] = {}
+    for q in pda.estados:
+        x, y = pos[q]
+        nodos[q] = PosicionEstado(
+            estado=q,
+            x=round(x, 2),
+            y=round(y, 2),
+            radio=round(radio_eff, 2),
+            es_inicial=(q == pda.inicial),
+            es_aceptacion=(q in pda.aceptacion),
+            etiqueta_corta=q if len(q) <= 6 else q[:5] + "…",
+        )
+
+    flecha_ini: FlechaInicial | None = None
+    if pda.inicial in nodos:
+        n_ini = nodos[pda.inicial]
+        fin_x = n_ini.x - n_ini.radio - 2.0
+        fin_y = n_ini.y
+        ini_x = max(12.0, fin_x - 38.0)
+        ini_y = fin_y
+        if fin_x - ini_x < 16.0:
+            ini_x = max(8.0, n_ini.x - n_ini.radio - 14.0)
+            ini_y = max(8.0, n_ini.y - n_ini.radio - 22.0)
+            dx_i = n_ini.x - ini_x
+            dy_i = n_ini.y - ini_y
+            dist_i = max(1.0, math.hypot(dx_i, dy_i))
+            fin_x = n_ini.x - (dx_i / dist_i) * (n_ini.radio + 2.0)
+            fin_y = n_ini.y - (dy_i / dist_i) * (n_ini.radio + 2.0)
+        punta_ini = _triangulo_flecha(fin_x, fin_y, fin_x - ini_x, fin_y - ini_y, largo=11.0, ancho_medio=5.5)
+        flecha_ini = FlechaInicial(
+            inicio=(round(ini_x, 2), round(ini_y, 2)),
+            fin=(round(fin_x, 2), round(fin_y, 2)),
+            punta=punta_ini,
+        )
+
+    agrupadas = agrupar_transiciones_pda(pda)
+    aristas: list[GeometriaArista] = []
+    etiquetas_colocadas: list[tuple[float, float]] = []
+
+    for (u, v), etiquetas_tr in agrupadas.items():
+        etiqueta = "\n".join(etiquetas_tr)
+        nu = nodos[u]
+        nv = nodos[v]
+
+        if u == v:
+            ang = _elegir_angulo_ciclo(u, pos, agrupadas, nu.es_inicial, ancho, alto, nu.radio)
+            ang_sal = ang - 0.42
+            ang_ent = ang + 0.42
+            r = nu.radio
+
+            p0 = (round(nu.x + r * math.cos(ang_sal), 2), round(nu.y + r * math.sin(ang_sal), 2))
+            p3 = (
+                round(nu.x + (r + 1.5) * math.cos(ang_ent), 2),
+                round(nu.y + (r + 1.5) * math.sin(ang_ent), 2),
+            )
+            alcance = r * 2.7
+            p1 = (
+                round(nu.x + alcance * math.cos(ang - 0.66), 2),
+                round(nu.y + alcance * math.sin(ang - 0.66), 2),
+            )
+            p2 = (
+                round(nu.x + alcance * math.cos(ang + 0.66), 2),
+                round(nu.y + alcance * math.sin(ang + 0.66), 2),
+            )
+            punta = _triangulo_flecha(p3[0], p3[1], p3[0] - p2[0], p3[1] - p2[1], largo=10.0, ancho_medio=4.8)
+
+            mx = 0.125 * (p0[0] + 3.0 * p1[0] + 3.0 * p2[0] + p3[0])
+            my = 0.125 * (p0[1] + 3.0 * p1[1] + 3.0 * p2[1] + p3[1])
+            margen_et = 16.0 + max(0, len(etiquetas_tr) - 1) * 7.2
+            lx, ly = _ajustar_etiqueta_sin_colision(
+                mx + margen_et * math.cos(ang),
+                my + margen_et * math.sin(ang),
+                nodos,
+                ancho,
+                alto,
+                etiqueta,
+                etiquetas_colocadas,
+            )
+            etiquetas_colocadas.append((lx, ly))
+            aristas.append(
+                GeometriaArista(
+                    origen=u,
+                    destino=v,
+                    simbolos=tuple(etiquetas_tr),
+                    etiqueta=etiqueta,
+                    tipo="ciclo",
+                    inicio=p0,
+                    fin=p3,
+                    control1=p1,
+                    control2=p2,
+                    punta_flecha=punta,
+                    pos_etiqueta=(lx, ly),
+                    es_bidireccional=False,
+                )
+            )
+            continue
+
+        dx = nv.x - nu.x
+        dy = nv.y - nu.y
+        dist = math.hypot(dx, dy)
+        if dist < 1e-6:
+            ux, uy, dist = 1.0, 0.0, 1.0
+        else:
+            ux, uy = dx / dist, dy / dist
+        nx, ny = -uy, ux
+        es_bidir = (v, u) in agrupadas
+
+        bloqueada = False
+        if not es_bidir:
+            for w, nw in nodos.items():
+                if w == u or w == v:
+                    continue
+                if _distancia_punto_segmento(nw.x, nw.y, nu.x, nu.y, nv.x, nv.y) < nw.radio * 1.45:
+                    bloqueada = True
+                    break
+
+        if es_bidir or bloqueada:
+            despl_curva = max(44.0, min(84.0, dist * 0.28)) if es_bidir else max(46.0, min(86.0, dist * 0.28))
+            mid_x = (nu.x + nv.x) * 0.5
+            mid_y = (nu.y + nv.y) * 0.5
+            cpx = mid_x + nx * despl_curva
+            cpy = mid_y + ny * despl_curva
+
+            s_dx, s_dy = cpx - nu.x, cpy - nu.y
+            s_norm = max(1e-6, math.hypot(s_dx, s_dy))
+            p0 = (round(nu.x + (s_dx / s_norm) * nu.radio, 2), round(nu.y + (s_dy / s_norm) * nu.radio, 2))
+
+            e_dx, e_dy = cpx - nv.x, cpy - nv.y
+            e_norm = max(1e-6, math.hypot(e_dx, e_dy))
+            p2 = (
+                round(nv.x + (e_dx / e_norm) * (nv.radio + 2.0), 2),
+                round(nv.y + (e_dy / e_norm) * (nv.radio + 2.0), 2),
+            )
+            punta = _triangulo_flecha(p2[0], p2[1], p2[0] - cpx, p2[1] - cpy, largo=10.5, ancho_medio=5.0)
+
+            qx = 0.25 * p0[0] + 0.5 * cpx + 0.25 * p2[0]
+            qy = 0.25 * p0[1] + 0.5 * cpy + 0.25 * p2[1]
+            margen_et = 16.0 + max(0, len(etiquetas_tr) - 1) * 6.5
+            lx, ly = _ajustar_etiqueta_sin_colision(
+                qx + nx * margen_et,
+                qy + ny * margen_et,
+                nodos,
+                ancho,
+                alto,
+                etiqueta,
+                etiquetas_colocadas,
+            )
+            etiquetas_colocadas.append((lx, ly))
+            aristas.append(
+                GeometriaArista(
+                    origen=u,
+                    destino=v,
+                    simbolos=tuple(etiquetas_tr),
+                    etiqueta=etiqueta,
+                    tipo="curva",
+                    inicio=p0,
+                    fin=p2,
+                    control1=(round(cpx, 2), round(cpy, 2)),
+                    control2=None,
+                    punta_flecha=punta,
+                    pos_etiqueta=(lx, ly),
+                    es_bidireccional=es_bidir,
+                )
+            )
+        else:
+            p0 = (round(nu.x + ux * nu.radio, 2), round(nu.y + uy * nu.radio, 2))
+            p2 = (round(nv.x - ux * (nv.radio + 2.0), 2), round(nv.y - uy * (nv.radio + 2.0), 2))
+            punta = _triangulo_flecha(p2[0], p2[1], ux, uy, largo=10.5, ancho_medio=5.0)
+            mid_x = (p0[0] + p2[0]) * 0.5
+            mid_y = (p0[1] + p2[1]) * 0.5
+            signo = 1.0 if (ny <= 0.0) else -1.0
+            margen_et = 16.0 + max(0, len(etiquetas_tr) - 1) * 6.5
+            lx, ly = _ajustar_etiqueta_sin_colision(
+                mid_x + nx * margen_et * signo,
+                mid_y + ny * margen_et * signo,
+                nodos,
+                ancho,
+                alto,
+                etiqueta,
+                etiquetas_colocadas,
+            )
+            etiquetas_colocadas.append((lx, ly))
+            aristas.append(
+                GeometriaArista(
+                    origen=u,
+                    destino=v,
+                    simbolos=tuple(etiquetas_tr),
+                    etiqueta=etiqueta,
+                    tipo="recta",
+                    inicio=p0,
+                    fin=p2,
+                    control1=(round(mid_x, 2), round(mid_y, 2)),
+                    control2=None,
+                    punta_flecha=punta,
+                    pos_etiqueta=(lx, ly),
+                    es_bidireccional=False,
+                )
+            )
+
+    return EscenaAutomata(
+        ancho=ancho,
+        alto=alto,
+        radio_estado=round(radio_eff, 2),
+        tipo_automata=pda.tipo,
+        estado_inicial=pda.inicial,
+        estados_aceptacion=tuple(pda.aceptacion),
+        nodos=nodos,
+        aristas=aristas,
+        flecha_inicial=flecha_ini,
+    )
+
+
+def paso_pda_a_estado_visual(
+    pda: AutomataPila,
+    resultado: ResultadoSimulacionPila,
+    indice_recorrido: int = 0,
+    indice_paso: int = 0,
+) -> EstadoVisualSimulacion:
+    """Adapta un paso de simulación de PDA a `EstadoVisualSimulacion` para el lienzo de la Práctica 5."""
+    recorridos = resultado.todos_los_recorridos()
+    rec = recorridos[max(0, min(indice_recorrido, len(recorridos) - 1))]
+    idx = max(0, min(indice_paso, len(rec.pasos) - 1))
+    paso = rec.pasos[idx]
+    total_tr = max(0, len(rec.pasos) - 1)
+    es_ultimo = idx == len(rec.pasos) - 1
+
+    aristas_dir: list[tuple[str, str]] = []
+    aristas_lam: list[tuple[str, str]] = []
+    triples: list[tuple[str, str, str]] = []
+    origenes: list[str] = [paso.estado]
+    simbolo_act = ""
+
+    if paso.transicion_aplicada is not None:
+        tr = paso.transicion_aplicada
+        origenes = [tr.origen]
+        simbolo_act = mostrar_simbolo_pda(tr.lee)
+        if tr.es_lambda_lectura:
+            aristas_lam.append((tr.origen, tr.destino))
+        else:
+            aristas_dir.append((tr.origen, tr.destino))
+        triples.append((tr.origen, tr.etiqueta(), tr.destino))
+
+    aceptada_paso: bool | None = rec.aceptada if es_ultimo else None
+    if es_ultimo:
+        veredicto = "ACEPTADA" if rec.aceptada else "RECHAZADA"
+    else:
+        veredicto = f"En progreso (transición {idx}/{total_tr})"
+
+    if paso.transicion_aplicada is None:
+        detalle = (
+            f"Configuración inicial: ({paso.estado}, {paso.entrada_pendiente_texto}, {paso.pila_tope_izq}) "
+            f"| Tope: {paso.tope}"
+        )
+    else:
+        detalle = (
+            f"Transición {idx}/{total_tr}: {paso.transicion_aplicada.descripcion_completa()} | "
+            f"Op: {paso.operacion} | Pendiente: {paso.entrada_pendiente_texto} | "
+            f"Tope: {paso.tope} | Pila: {paso.pila_tope_izq}"
+        )
+
+    return EstadoVisualSimulacion(
+        indice_paso=idx,
+        total_pasos=total_tr,
+        simbolo_actual=simbolo_act,
+        cadena_completa=resultado.cadena,
+        cadena_leida=paso.entrada_leida,
+        cadena_restante=paso.entrada_pendiente,
+        estados_origen=origenes,
+        estados_antes_lambda=[paso.estado],
+        estados_activos=[paso.estado],
+        aristas_activas=aristas_dir,
+        aristas_lambda_activas=aristas_lam,
+        transiciones_resaltadas=triples,
+        es_ultimo_paso=es_ultimo,
+        aceptada=aceptada_paso,
+        veredicto_texto=veredicto,
+        detalle_paso=detalle,
+    )
+

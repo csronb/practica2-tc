@@ -13,6 +13,7 @@ import flet.canvas as cv
 
 try:
     from automata import AutomataFinito
+    from pda import AutomataPila
     from visualizacion import (
         ALTO_LIENZO_DEFECTO,
         ANCHO_LIENZO_DEFECTO,
@@ -20,13 +21,16 @@ try:
         EscenaAutomata,
         EstadoVisualSimulacion,
         calcular_posiciones_iniciales,
+        calcular_posiciones_iniciales_pda,
         construir_escena_automata,
+        construir_escena_pda,
         encontrar_estado_en_punto,
         mapa_etiquetas_cortas,
         reubicar_estado,
     )
 except ImportError:  # pragma: no cover
     from src.automata import AutomataFinito
+    from src.pda import AutomataPila
     from src.visualizacion import (
         ALTO_LIENZO_DEFECTO,
         ANCHO_LIENZO_DEFECTO,
@@ -34,7 +38,9 @@ except ImportError:  # pragma: no cover
         EscenaAutomata,
         EstadoVisualSimulacion,
         calcular_posiciones_iniciales,
+        calcular_posiciones_iniciales_pda,
         construir_escena_automata,
+        construir_escena_pda,
         encontrar_estado_en_punto,
         mapa_etiquetas_cortas,
         reubicar_estado,
@@ -203,6 +209,7 @@ def construir_shapes_flet(
         etiquetas_aristas.append((ar.pos_etiqueta, ar.etiqueta, color_ar, fondo_et, borde_et))
 
     # 4. Nodos (estados), doble círculo de aceptación y resaltado de simulación/arrastre
+    es_pda_pila_vacia = escena.tipo_automata.endswith("(Pila vacía)")
     for q, nodo in escena.nodos.items():
         esta_activo = q in activos
         esta_arrastrado = q == estado_arrastrado
@@ -218,7 +225,12 @@ def construir_shapes_flet(
             )
 
         if esta_activo:
-            if paso_visual and paso_visual.es_ultimo_paso and paso_visual.aceptada and nodo.es_aceptacion:
+            if (
+                paso_visual
+                and paso_visual.es_ultimo_paso
+                and paso_visual.aceptada
+                and (nodo.es_aceptacion or es_pda_pila_vacia)
+            ):
                 relleno = "#bbf7d0"
                 borde = "#15803d"
                 halo = "#4ade80"
@@ -285,11 +297,14 @@ def construir_shapes_flet(
             )
         )
 
-    # 5. Pastillas de etiquetas al frente para evitar cualquier oclusión tras los círculos
+    # 5. Pastillas de etiquetas al frente para evitar cualquier oclusión (soporta multilínea PDA)
     for (lx, ly), etiqueta, color_ar, fondo_et, borde_et in etiquetas_aristas:
-        tam_et = 11 if len(etiqueta) > 8 else 12
-        ancho_box = max(22.0, min(148.0, len(etiqueta) * (6.6 if tam_et == 11 else 7.4) + 10.0))
-        alto_box = 19.0
+        lineas_et = etiqueta.splitlines() or [etiqueta]
+        max_len = max(len(ln) for ln in lineas_et)
+        tam_et = 10.5 if len(lineas_et) > 1 else (11 if max_len > 8 else 12)
+        ancho_box = max(22.0, min(176.0, max_len * (6.4 if tam_et <= 11 else 7.4) + 12.0))
+        alto_linea = 14.0
+        alto_box = 19.0 if len(lineas_et) == 1 else len(lineas_et) * alto_linea + 7.0
         shapes.append(
             cv.Rect(
                 x=lx - ancho_box / 2.0,
@@ -310,19 +325,36 @@ def construir_shapes_flet(
                 paint=ft.Paint(color=borde_et, stroke_width=1.0, style=ft.PaintingStyle.STROKE),
             )
         )
-        shapes.append(
-            cv.Text(
-                x=lx,
-                y=ly,
-                value=etiqueta,
-                alignment=ft.Alignment.CENTER,
-                style=ft.TextStyle(
-                    size=tam_et,
-                    weight=ft.FontWeight.BOLD,
-                    color=color_ar,
-                ),
+        if len(lineas_et) == 1:
+            shapes.append(
+                cv.Text(
+                    x=lx,
+                    y=ly,
+                    value=lineas_et[0],
+                    alignment=ft.Alignment.CENTER,
+                    style=ft.TextStyle(
+                        size=tam_et,
+                        weight=ft.FontWeight.BOLD,
+                        color=color_ar,
+                    ),
+                )
             )
-        )
+        else:
+            y_ini = ly - (len(lineas_et) - 1) * alto_linea / 2.0
+            for idx_ln, ln in enumerate(lineas_et):
+                shapes.append(
+                    cv.Text(
+                        x=lx,
+                        y=y_ini + idx_ln * alto_linea,
+                        value=ln,
+                        alignment=ft.Alignment.CENTER,
+                        style=ft.TextStyle(
+                            size=tam_et,
+                            weight=ft.FontWeight.BOLD,
+                            color=color_ar,
+                        ),
+                    )
+                )
 
     return shapes
 
@@ -343,6 +375,7 @@ class LienzoAutomataFlet:
         self.radio = radio
 
         self.automata: AutomataFinito | None = None
+        self.pda: AutomataPila | None = None
         self.posiciones: dict[str, tuple[float, float]] = {}
         self.paso_visual: EstadoVisualSimulacion | None = None
         self.estado_arrastrado: str | None = None
@@ -447,6 +480,7 @@ class LienzoAutomataFlet:
             and set(self.posiciones.keys()) == set(automata.estados)
         )
         self.automata = automata
+        self.pda = None
         self.paso_visual = paso_visual
         self.estado_arrastrado = None
         if not mismo_conjunto:
@@ -485,6 +519,52 @@ class LienzoAutomataFlet:
                 pass
         return escena
 
+    def cargar_pda(
+        self,
+        pda: AutomataPila,
+        titulo: str | None = None,
+        paso_visual: EstadoVisualSimulacion | None = None,
+        conservar_posiciones: bool = False,
+        actualizar_ui: bool = False,
+    ) -> EscenaAutomata:
+        """Carga un Autómata de Pila en el mismo lienzo de la Práctica 5 y dibuja sus transiciones."""
+        if titulo is not None:
+            self.titulo_base = titulo
+        mismo_conjunto = (
+            conservar_posiciones
+            and self.pda is not None
+            and set(self.posiciones.keys()) == set(pda.estados)
+        )
+        self.pda = pda
+        self.automata = None
+        self.paso_visual = paso_visual
+        self.estado_arrastrado = None
+        if not mismo_conjunto:
+            self.posiciones = calcular_posiciones_iniciales_pda(
+                pda,
+                ancho=self.ancho,
+                alto=self.alto,
+                radio=self.radio,
+            )
+        self.txt_titulo.value = self.titulo_base
+        escena = self.redibujar(actualizar_ui=False)
+        f_txt = "{" + ", ".join(pda.aceptacion) + "}" if pda.aceptacion else "∅"
+        self.txt_meta.value = (
+            f"Tipo: {pda.tipo} | |Q|={len(pda.estados)} | q0={pda.inicial} | "
+            f"Z0={pda.simbolo_inicial_pila or 'λ'} | F={f_txt} — Arrastra para reubicar."
+        )
+        self.txt_aliases.value = ""
+        self.box_aliases.visible = False
+        if actualizar_ui:
+            try:
+                self.canvas.update()
+                self.txt_titulo.update()
+                self.txt_meta.update()
+                self.box_aliases.update()
+            except RuntimeError:
+                pass
+        return escena
+
     def actualizar_paso_visual(
         self,
         paso_visual: EstadoVisualSimulacion | None,
@@ -492,12 +572,21 @@ class LienzoAutomataFlet:
     ) -> EscenaAutomata | None:
         """Actualiza el resaltado del paso de simulación sin perder las posiciones arrastradas."""
         self.paso_visual = paso_visual
-        if self.automata is None:
+        if self.automata is None and self.pda is None:
             return None
         return self.redibujar(actualizar_ui=actualizar_ui)
 
     def restablecer_posiciones(self, actualizar_ui: bool = True) -> EscenaAutomata | None:
         """Recalcula las posiciones iniciales con el algoritmo propio y redibuja."""
+        if self.pda is not None:
+            self.posiciones = calcular_posiciones_iniciales_pda(
+                self.pda,
+                ancho=self.ancho,
+                alto=self.alto,
+                radio=self.radio,
+            )
+            self.estado_arrastrado = None
+            return self.redibujar(actualizar_ui=actualizar_ui)
         if self.automata is None:
             return None
         self.posiciones = calcular_posiciones_iniciales(
@@ -511,14 +600,23 @@ class LienzoAutomataFlet:
 
     def redibujar(self, actualizar_ui: bool = True) -> EscenaAutomata:
         """Reconstruye las figuras de `flet.canvas.Canvas` desde la escena geométrica."""
-        assert self.automata is not None
-        escena = construir_escena_automata(
-            self.automata,
-            posiciones=self.posiciones,
-            ancho=self.ancho,
-            alto=self.alto,
-            radio=self.radio,
-        )
+        if self.pda is not None:
+            escena = construir_escena_pda(
+                self.pda,
+                posiciones=self.posiciones,
+                ancho=self.ancho,
+                alto=self.alto,
+                radio=self.radio,
+            )
+        else:
+            assert self.automata is not None
+            escena = construir_escena_automata(
+                self.automata,
+                posiciones=self.posiciones,
+                ancho=self.ancho,
+                alto=self.alto,
+                radio=self.radio,
+            )
         self.escena_actual = escena
         self.canvas.shapes = construir_shapes_flet(
             escena,
@@ -537,7 +635,7 @@ class LienzoAutomataFlet:
         self.restablecer_posiciones(actualizar_ui=True)
 
     def _on_pan_start(self, e: ft.DragStartEvent) -> None:
-        if self.automata is None or self.escena_actual is None:
+        if (self.automata is None and self.pda is None) or self.escena_actual is None:
             return
         coords = _extraer_coordenada_evento(e)
         if coords is None:
@@ -556,7 +654,7 @@ class LienzoAutomataFlet:
             self.redibujar(actualizar_ui=True)
 
     def _on_pan_update(self, e: ft.DragUpdateEvent) -> None:
-        if self.automata is None or self.estado_arrastrado is None or self.escena_actual is None:
+        if (self.automata is None and self.pda is None) or self.estado_arrastrado is None or self.escena_actual is None:
             return
         coords = _extraer_coordenada_evento(e)
         if coords is None:
@@ -576,13 +674,19 @@ class LienzoAutomataFlet:
         self.redibujar(actualizar_ui=True)
 
     def _on_pan_end(self, e: ft.DragEndEvent) -> None:
-        if self.automata is None or self.estado_arrastrado is None:
+        if (self.automata is None and self.pda is None) or self.estado_arrastrado is None:
             return
         movido = self.estado_arrastrado
         nx, ny = self.posiciones.get(movido, (0.0, 0.0))
         self.estado_arrastrado = None
-        self.txt_meta.value = (
-            f"Estado '{movido}' reubicado en ({nx:.0f}, {ny:.0f}) | "
-            f"Tipo: {self.automata.tipo} | |Q|={len(self.automata.estados)}"
-        )
+        if self.pda is not None:
+            self.txt_meta.value = (
+                f"Estado '{movido}' reubicado en ({nx:.0f}, {ny:.0f}) | "
+                f"Tipo: {self.pda.tipo} | |Q|={len(self.pda.estados)}"
+            )
+        elif self.automata is not None:
+            self.txt_meta.value = (
+                f"Estado '{movido}' reubicado en ({nx:.0f}, {ny:.0f}) | "
+                f"Tipo: {self.automata.tipo} | |Q|={len(self.automata.estados)}"
+            )
         self.redibujar(actualizar_ui=True)
