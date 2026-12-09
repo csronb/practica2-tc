@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- pda-meta: criterio=estado_final; z0=Z -->
+<structure>
+  <type>pda</type>
+  <automaton>
+    <state id="0" name="qi">
+      <x>90.0</x>
+      <y>362.0</y>
+      <initial />
+    </state>
+    <state id="1" name="A">
+      <x>169.7</x>
+      <y>169.7</y>
+    </state>
+    <state id="2" name="B">
+      <x>362.0</x>
+      <y>90.0</y>
+    </state>
+    <state id="3" name="qf">
+      <x>554.3</x>
+      <y>169.7</y>
+      <final />
+    </state>
+    <state id="4" name="qa">
+      <x>634.0</x>
+      <y>362.0</y>
+    </state>
+    <state id="5" name="qa1">
+      <x>554.3</x>
+      <y>554.3</y>
+    </state>
+    <state id="6" name="qa2">
+      <x>362.0</x>
+      <y>634.0</y>
+    </state>
+    <state id="7" name="qa3">
+      <x>169.7</x>
+      <y>554.3</y>
+    </state>
+    <transition>
+      <from>0</from>
+      <to>1</to>
+      <read />
+      <pop>Z</pop>
+      <push>XZ</push>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>4</to>
+      <read>0</read>
+      <pop>X</pop>
+      <push>D0</push>
+    </transition>
+    <transition>
+      <from>4</from>
+      <to>1</to>
+      <read />
+      <pop>D</pop>
+      <push />
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>5</to>
+      <read>1</read>
+      <pop>X</pop>
+      <push>D1</push>
+    </transition>
+    <transition>
+      <from>5</from>
+      <to>1</to>
+      <read />
+      <pop>D</pop>
+      <push />
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>1</to>
+      <read>1</read>
+      <pop>1</pop>
+      <push />
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>1</to>
+      <read>0</read>
+      <pop>0</pop>
+      <push />
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>2</to>
+      <read>1</read>
+      <pop>0</pop>
+      <push>00</push>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>2</to>
+      <read>0</read>
+      <pop>1</pop>
+      <push>11</push>
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>6</to>
+      <read>1</read>
+      <pop>0</pop>
+      <push>D1</push>
+    </transition>
+    <transition>
+      <from>6</from>
+      <to>2</to>
+      <read />
+      <pop>D</pop>
+      <push />
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>7</to>
+      <read>0</read>
+      <pop>1</pop>
+      <push>D0</push>
+    </transition>
+    <transition>
+      <from>7</from>
+      <to>2</to>
+      <read />
+      <pop>D</pop>
+      <push />
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>1</to>
+      <read>1</read>
+      <pop>1</pop>
+      <push>11</push>
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>1</to>
+      <read>0</read>
+      <pop>0</pop>
+      <push>00</push>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>3</to>
+      <read />
+      <pop>Z</pop>
+      <push />
+    </transition>
+    <transition>
+      <from>2</from>
+      <to>3</to>
+      <read />
+      <pop>Z</pop>
+      <push />
+    </transition>
+  </automaton>
+</structure>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--Created with JFLAP 7.1 compatible format.-->
+<structure>
+  <type>grammar</type>
+  <production>
+    <left>S</left>
+    <right>0A</right>
+  </production>
+  <production>
+    <left>S</left>
+    <right>1B</right>
+  </production>
+  <production>
+    <left>A</left>
+    <right>0</right>
+  </production>
+  <production>
+    <left>A</left>
+    <right>1CA</right>
+  </production>
+  <production>
+    <left>B</left>
+    <right>1</right>
+  </production>
+  <production>
+    <left>B</left>
+    <right>0DB</right>
+  </production>
+  <production>
+    <left>C</left>
+    <right>1D</right>
+  </production>
+  <production>
+    <left>C</left>
+    <right>0AA</right>
+  </production>
+  <production>
+    <left>D</left>
+    <right>0C</right>
+  </production>
+  <production>
+    <left>D</left>
+    <right>1BB</right>
+  </production>
+</structure>

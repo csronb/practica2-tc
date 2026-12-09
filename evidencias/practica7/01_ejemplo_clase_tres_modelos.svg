@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="660" viewBox="0 0 1280 660">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="660" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1280" height="68" fill="#0f172a"/>
+  <text x="24" y="30" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">Práctica 7 · Ejemplo de Clase: Equivalencia en Tres Modelos — L = {a^n b^n | n ≥ 0}</text>
+  <text x="24" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">ADP Inicial (pila vacía) ↔ GIC (S → aSb | λ) ↔ ADP Reconstruido (mismo color y número entre paso y transición)</text>
+  <rect x="20" y="84" width="420" height="305" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="36" y="108" font-family="Segoe UI, Arial" font-size="14" font-weight="bold" fill="#0f172a">Modelo 1: ADP Inicial (Pila vacía, Z0 = Z)</text>
+<line x1="63" y1="245" x2="98" y2="245" stroke="#0f172a" stroke-width="2.4" marker-end="url(#arr-dark)"/>
+<circle cx="125" cy="245" r="24" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.4"/>
+<text x="125" y="250" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">q0</text>
+<circle cx="335" cy="245" r="24" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+<text x="335" y="250" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">q1</text>
+<path d="M 110 225 C 85 160, 165 160, 140 225" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+<rect x="48" y="120" width="128" height="20" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="48" y="120" width="28" height="20" rx="4" fill="#2563eb"/>
+<text x="62" y="134" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#1</text>
+<text x="83" y="134" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">a, Z / AZ</text>
+<rect x="48" y="144" width="128" height="20" rx="5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+<rect x="48" y="144" width="28" height="20" rx="4" fill="#7c3aed"/>
+<text x="62" y="158" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#2</text>
+<text x="83" y="158" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">a, A / AA</text>
+<line x1="150" y1="245" x2="309" y2="245" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+<rect x="168" y="256" width="124" height="20" rx="5" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+<rect x="168" y="256" width="28" height="20" rx="4" fill="#db2777"/>
+<text x="182" y="270" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#3</text>
+<text x="203" y="270" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">b, A / λ</text>
+<rect x="168" y="280" width="124" height="20" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+<rect x="168" y="280" width="28" height="20" rx="4" fill="#d97706"/>
+<text x="182" y="294" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#5</text>
+<text x="203" y="294" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">λ, Z / λ</text>
+<path d="M 320 225 C 295 160, 375 160, 350 225" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+<rect x="278" y="120" width="128" height="20" rx="5" fill="#ffffff" stroke="#0891b2" stroke-width="1.8"/>
+<rect x="278" y="120" width="28" height="20" rx="4" fill="#0891b2"/>
+<text x="292" y="134" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#4</text>
+<text x="313" y="134" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">b, A / λ</text>
+<rect x="278" y="144" width="128" height="20" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+<rect x="278" y="144" width="28" height="20" rx="4" fill="#15803d"/>
+<text x="292" y="158" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#6</text>
+<text x="313" y="158" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">λ, Z / λ</text>
+<text x="36" y="340" font-family="Segoe UI, Arial" font-size="11" fill="#475569">Todas las transiciones retiran 1 símbolo y apilan 0 o 2.</text>
+<text x="36" y="358" font-family="Segoe UI, Arial" font-size="11" fill="#15803d">Acepta: λ, ab, aabb   |   Rechaza: abab, aabbab</text>
+<rect x="456" y="84" width="350" height="305" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="472" y="108" font-family="Segoe UI, Arial" font-size="14" font-weight="bold" fill="#0f172a">Modelo 2: GIC Obtenida (ADP → GIC)</text>
+<rect x="470" y="122" width="322" height="23" rx="5" fill="#f8fafc" stroke="#0f172a" stroke-width="1.4"/>
+<circle cx="482" cy="133.5" r="5" fill="#0f172a"/>
+<text x="494" y="137" font-family="Consolas, monospace" font-size="11" fill="#0f172a">Inicial: S → [q0,Z,q1]</text>
+<rect x="470" y="150" width="322" height="23" rx="5" fill="#f8fafc" stroke="#2563eb" stroke-width="1.4"/>
+<circle cx="482" cy="161.5" r="5" fill="#2563eb"/>
+<text x="494" y="165" font-family="Consolas, monospace" font-size="11" fill="#0f172a">#1 → [q0,Z,q1] → a[q0,A,q1][q1,Z,q1]</text>
+<rect x="470" y="178" width="322" height="23" rx="5" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.4"/>
+<circle cx="482" cy="189.5" r="5" fill="#7c3aed"/>
+<text x="494" y="193" font-family="Consolas, monospace" font-size="11" fill="#0f172a">#2 → [q0,A,q1] → a[q0,A,q1][q1,A,q1]</text>
+<rect x="470" y="206" width="322" height="23" rx="5" fill="#f8fafc" stroke="#db2777" stroke-width="1.4"/>
+<circle cx="482" cy="217.5" r="5" fill="#db2777"/>
+<text x="494" y="221" font-family="Consolas, monospace" font-size="11" fill="#0f172a">#3 → [q0,A,q1] → b</text>
+<rect x="470" y="234" width="322" height="23" rx="5" fill="#f8fafc" stroke="#0891b2" stroke-width="1.4"/>
+<circle cx="482" cy="245.5" r="5" fill="#0891b2"/>
+<text x="494" y="249" font-family="Consolas, monospace" font-size="11" fill="#0f172a">#4 → [q1,A,q1] → b</text>
+<rect x="470" y="262" width="322" height="23" rx="5" fill="#f8fafc" stroke="#d97706" stroke-width="1.4"/>
+<circle cx="482" cy="273.5" r="5" fill="#d97706"/>
+<text x="494" y="277" font-family="Consolas, monospace" font-size="11" fill="#0f172a">#5 → [q0,Z,q1] → λ</text>
+<rect x="470" y="290" width="322" height="23" rx="5" fill="#f8fafc" stroke="#15803d" stroke-width="1.4"/>
+<circle cx="482" cy="301.5" r="5" fill="#15803d"/>
+<text x="494" y="305" font-family="Consolas, monospace" font-size="11" fill="#0f172a">#6 → [q1,Z,q1] → λ</text>
+<rect x="470" y="324" width="322" height="50" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+<text x="482" y="344" font-family="Segoe UI, Arial" font-size="12" font-weight="bold" fill="#312e81">Gramática simplificada (conserva λ):</text>
+<text x="482" y="364" font-family="Consolas, monospace" font-size="13" font-weight="bold" fill="#1e1b4b">S → aSb | λ    (L(G) = {a^n b^n | n ≥ 0})</text>
+<rect x="822" y="84" width="438" height="305" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="838" y="108" font-family="Segoe UI, Arial" font-size="14" font-weight="bold" fill="#0f172a">Modelo 3: ADP Reconstruido (GIC → ADP)</text>
+<line x1="835" y1="255" x2="870" y2="255" stroke="#0f172a" stroke-width="2.4" marker-end="url(#arr-dark)"/>
+<circle cx="895" cy="255" r="22" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.4"/>
+<text x="895" y="260" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">q0</text>
+<circle cx="1045" cy="255" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+<text x="1045" y="260" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">q1</text>
+<circle cx="1195" cy="255" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+<text x="1195" y="260" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">q2</text>
+<line x1="918" y1="255" x2="1021" y2="255" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+<rect x="898" y="270" width="116" height="20" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="898" y="270" width="28" height="20" rx="4" fill="#2563eb"/>
+<text x="912" y="284" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#1</text>
+<text x="933" y="284" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">λ, Z / SZ</text>
+<path d="M 1030 235 C 995 170, 1095 170, 1060 235" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+<rect x="976" y="118" width="140" height="20" rx="5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+<rect x="976" y="118" width="28" height="20" rx="4" fill="#7c3aed"/>
+<text x="990" y="132" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#2</text>
+<text x="1011" y="132" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">λ, S / aSb</text>
+<rect x="976" y="142" width="140" height="20" rx="5" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+<rect x="976" y="142" width="28" height="20" rx="4" fill="#db2777"/>
+<text x="990" y="156" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#3</text>
+<text x="1011" y="156" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">λ, S / λ</text>
+<rect x="976" y="166" width="140" height="20" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+<rect x="976" y="166" width="28" height="20" rx="4" fill="#d97706"/>
+<text x="990" y="180" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#4</text>
+<text x="1011" y="180" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">a, a / λ</text>
+<rect x="976" y="190" width="140" height="20" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+<rect x="976" y="190" width="28" height="20" rx="4" fill="#d97706"/>
+<text x="990" y="204" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#5</text>
+<text x="1011" y="204" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">b, b / λ</text>
+<line x1="1068" y1="255" x2="1171" y2="255" stroke="#15803d" stroke-width="2.4" marker-end="url(#arr-green)"/>
+<rect x="1078" y="270" width="116" height="20" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+<rect x="1078" y="270" width="28" height="20" rx="4" fill="#15803d"/>
+<text x="1092" y="284" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#6</text>
+<text x="1113" y="284" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">λ, Z / λ</text>
+<text x="838" y="330" font-family="Segoe UI, Arial" font-size="11" fill="#334155">Mismo color y número entre paso y transición:</text>
+<text x="838" y="348" font-family="Consolas, monospace" font-size="10.5" fill="#1e293b">#1 Inicial · #2 S→aSb · #3 S→λ · #4 a · #5 b · #6 Salida</text>
+<text x="838" y="366" font-family="Segoe UI, Arial" font-size="11" fill="#15803d">Criterio: pila vacía (F = ∅)  |  L(M1) = L(G) = L(M3)</text>
+<rect x="20" y="406" width="1240" height="238" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="36" y="432" font-family="Segoe UI, Arial" font-size="14" font-weight="bold" fill="#0f172a">Comprobación de Equivalencia en los Tres Modelos (Ejemplo de clase: w = aabb)</text>
+<text x="36" y="456" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#4338ca">Derivación en G (Modelo 2):  S ⇒ aSb ⇒ aaSbb ⇒ aabb</text>
+<text x="36" y="480" font-family="Segoe UI, Arial" font-size="12" font-weight="bold" fill="#0f172a">Recorrido aceptador en Modelo 3 (GIC → ADP, 9 transiciones):</text>
+<text x="44" y="500" font-family="Consolas, monospace" font-size="11.5" fill="#1e293b">(q0, aabb, Z) ⊢ (q1, aabb, SZ) ⊢ (q1, aabb, aSbZ) ⊢ (q1, abb, SbZ) ⊢ (q1, abb, aSbbZ)</text>
+<text x="44" y="518" font-family="Consolas, monospace" font-size="11.5" fill="#15803d"> ⊢ (q1, bb, SbbZ) ⊢ (q1, bb, bbZ) ⊢ (q1, b, bZ) ⊢ (q1, λ, Z) ⊢ (q2, λ, λ)  ✓ ACEPTADA (pila vacía)</text>
+<rect x="36" y="558" width="230" height="72" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="48" y="580" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#0f172a">w = λ</text>
+<text x="48" y="600" font-family="Segoe UI, Arial" font-size="11" fill="#1e293b">M1: ACEPTADA · G: ACEPTADA</text>
+<text x="48" y="618" font-family="Segoe UI, Arial" font-size="11" font-weight="bold" fill="#16a34a">M3: ACEPTADA (COINCIDE)</text>
+<rect x="278" y="558" width="230" height="72" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="290" y="580" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#0f172a">w = ab</text>
+<text x="290" y="600" font-family="Segoe UI, Arial" font-size="11" fill="#1e293b">M1: ACEPTADA · G: ACEPTADA</text>
+<text x="290" y="618" font-family="Segoe UI, Arial" font-size="11" font-weight="bold" fill="#16a34a">M3: ACEPTADA (COINCIDE)</text>
+<rect x="520" y="558" width="230" height="72" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="532" y="580" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#0f172a">w = aabb</text>
+<text x="532" y="600" font-family="Segoe UI, Arial" font-size="11" fill="#1e293b">M1: ACEPTADA · G: ACEPTADA</text>
+<text x="532" y="618" font-family="Segoe UI, Arial" font-size="11" font-weight="bold" fill="#16a34a">M3: ACEPTADA (COINCIDE)</text>
+<rect x="762" y="558" width="230" height="72" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="774" y="580" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#0f172a">w = abab</text>
+<text x="774" y="600" font-family="Segoe UI, Arial" font-size="11" fill="#1e293b">M1: RECHAZADA · G: RECHAZADA</text>
+<text x="774" y="618" font-family="Segoe UI, Arial" font-size="11" font-weight="bold" fill="#dc2626">M3: RECHAZADA (COINCIDE)</text>
+<rect x="1004" y="558" width="230" height="72" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="1016" y="580" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#0f172a">w = aabbab</text>
+<text x="1016" y="600" font-family="Segoe UI, Arial" font-size="11" fill="#1e293b">M1: RECHAZADA · G: RECHAZADA</text>
+<text x="1016" y="618" font-family="Segoe UI, Arial" font-size="11" font-weight="bold" fill="#dc2626">M3: RECHAZADA (COINCIDE)</text>
+</svg>

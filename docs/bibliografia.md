@@ -6,6 +6,8 @@ Arden, D. N. (1961). Delayed-logic and finite-state machines. En *Proceedings of
 
 Association for Computing Machinery. (1976). *Michael O. Rabin and Dana S. Scott — A. M. Turing Award Laureates (Citation)* [Documentación oficial de organismo reconocido]. https://amturing.acm.org/award_winners/rabin_9681074.cfm (Consultado el 4 de noviembre de 2026).
 
+Aycock, J., & Horspool, R. N. (2002). Practical Earley parsing. *The Computer Journal*, *45*(6), 620–630. https://doi.org/10.1093/comjnl/45.6.620
+
 Berners-Lee, T., Fielding, R., & Masinter, L. (2005). *Uniform Resource Identifier (URI): Generic Syntax* (RFC 3986, STD 66). Internet Engineering Task Force (IETF). https://doi.org/10.17487/RFC3986
 
 Brookshear, J. G. (1993). *Teoría de la computación: Lenguajes formales, autómatas y complejidad* (ISBN 978-0-201-60100-8). Addison-Wesley Iberoamericana.
@@ -21,6 +23,8 @@ D'Antoni, L., & Veanes, M. (2021). Automata modulo theories. *Communications of 
 Daciuk, J., Mihov, S., Watson, B. W., & Watson, R. E. (2000). Incremental construction of minimal acyclic finite-state automata. *Computational Linguistics*, *26*(1), 3–16. https://doi.org/10.1162/089120100561601
 
 De Castro Korgi, R. (2004). *Teoría de la computación: Lenguajes, autómatas, gramáticas* (ISBN 978-958-701-429-7). Universidad Nacional de Colombia, Facultad de Ciencias.
+
+Earley, J. (1970). An efficient context-free parsing algorithm. *Communications of the ACM*, *13*(2), 94–102. https://doi.org/10.1145/362007.362035
 
 Flet Developers. (2025). *Flet Documentation and Python Package Reference (Version 0.86.5)* [Documentación oficial de la herramienta]. https://flet.dev/docs/ (Consultado el 4 de noviembre de 2026).
 

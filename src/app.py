@@ -29,6 +29,7 @@ import flet as ft
 
 try:
     from automata import AutomataFinito, ResultadoSimulacion
+    from equivalencia_ui import construir_seccion_practica7
     from expresiones import (
         CLASES_PREDEFINIDAS,
         ErrorSintaxisER,
@@ -67,6 +68,7 @@ try:
     )
 except ImportError:  # pragma: no cover
     from src.automata import AutomataFinito, ResultadoSimulacion
+    from src.equivalencia_ui import construir_seccion_practica7
     from src.expresiones import (
         CLASES_PREDEFINIDAS,
         ErrorSintaxisER,
@@ -135,7 +137,7 @@ def automata_inicial_demo() -> AutomataFinito:
 
 
 def main(page: ft.Page) -> None:
-    page.title = "Práctica 6 - Simulador Interactivo de Autómatas de Pila y Suite Acumulada (Prácticas 1–6)"
+    page.title = "Práctica 7 - Equivalencia GIC ↔ ADP y Suite Acumulada (Prácticas 1–7)"
     page.theme_mode = ft.ThemeMode.LIGHT
     page.bgcolor = "#f8fafc"
     page.scroll = ft.ScrollMode.AUTO
@@ -1291,9 +1293,15 @@ def main(page: ft.Page) -> None:
         color="#334155",
     )
 
-    page.title = "Práctica 6 - Simulador Interactivo de Autómatas de Pila y Suite Acumulada (Prácticas 1–6)"
+    page.title = "Práctica 7 - Equivalencia GIC ↔ ADP y Suite Acumulada (Prácticas 1–7)"
 
     # Construcción visual de la interfaz
+    seccion_equiv_p7 = construir_seccion_practica7(
+        page,
+        ancho_lienzo=620.0 if es_movil else 760.0,
+        alto_lienzo=340.0 if es_movil else 380.0,
+        modo_compacto=es_movil,
+    )
     seccion_pda_p6 = construir_seccion_pda(
         page,
         ancho_lienzo=620.0 if es_movil else 760.0,
@@ -1303,7 +1311,7 @@ def main(page: ft.Page) -> None:
 
     page.add(
         ft.Text(
-            "Práctica 6: Simulador Interactivo de Autómatas de Pila (PDA) y Suite Acumulada (Prácticas 1–6)",
+            "Práctica 7: Equivalencia entre Gramáticas Independientes del Contexto y Autómatas de Pila (Prácticas 1–7)",
             size=20 if es_movil else 22,
             weight=ft.FontWeight.BOLD,
         ),
@@ -1311,6 +1319,8 @@ def main(page: ft.Page) -> None:
             "Instituto Politécnico Nacional — Escuela Superior de Cómputo (ESCOM) — Teoría de la Computación (Lienzo nativo Flet Canvas)",
             size=12 if es_movil else 13,
         ),
+        ft.Divider(),
+        seccion_equiv_p7,
         ft.Divider(),
         seccion_pda_p6,
         ft.Divider(),

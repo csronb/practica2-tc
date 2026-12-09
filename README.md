@@ -3,7 +3,7 @@
 
 ---
 
-### Práctica 6: Implementación de Autómatas de Pila en JFLAP y Simulación en el Software Interactivo
+### Práctica 7: Equivalencia entre Gramáticas Independientes del Contexto y Autómatas de Pila
 
 | Campo | Información |
 | :--- | :--- |
@@ -13,7 +13,8 @@
 | **Carrera** | Ingeniería en Sistemas Computacionales (Plan 2020) |
 | **Unidad de Aprendizaje** | Teoría de la Computación |
 | **Profesor(a)** | `M. en C. Gabriel Hurtado Avilés` |
-| **Entrega actual (Práctica 6)** | Etiqueta de Git: `practica6` *(Ejercicios 1 y 2 completos)* |
+| **Entrega actual (Práctica 7)** | Etiqueta de Git: `practica7` *(Ejercicios 1, 2 y ambos puntajes adicionales completos)* |
+| **Entrega previa (Práctica 6)** | Etiqueta de Git: `practica6` *(Ejercicios 1 y 2 completos)* |
 | **Entrega previa (Práctica 5)** | Etiqueta de Git: `practica5` |
 | **Entrega previa (Práctica 4)** | Etiqueta de Git: `practica4` |
 | **Entrega previa (Práctica 3)** | Miércoles 4 de noviembre de 2026 (Etiqueta de Git: `practica3`) |
@@ -22,7 +23,44 @@
 
 ---
 
-## Sección de la Práctica 6
+## Sección de la Práctica 7
+
+### 1. Índice de Documentos, Archivos `.jff` y Evidencias de la Práctica 7
+
+1. [**Ejercicio 1. Equivalencia entre GIC y ADP en JFLAP — Ejemplo de clase, Lista 6 (368, 369, 377–380) y Puntaje Adicional (`docs/practica7/01-equivalencia-jflap.md`)**](docs/practica7/01-equivalencia-jflap.md)
+   * **Ejemplo de clase ($L = \{a^n b^n \mid n \ge 0\}$):** ciclo completo en tres modelos (ADP inicial, GIC simplificada $S \to aSb \mid \lambda$ y ADP reconstruido) con transiciones numeradas y diferenciadas por color; los tres aceptan $\lambda, ab, aabb$ y rechazan $abab, aabbab$, con derivación y recorrido paso a paso de `aabb`.
+   * **ADP → GIC (Lista 6, Reactivos 368 y 369):** transiciones numeradas y coloreadas, producciones aportadas por cada transición (Teorema 6.14), identificación del símbolo inicial, simplificación sin alterar el lenguaje, comprobación explícita de `00` (aceptada) y `01` (rechazada) en el Ej. 369, y **copias normalizadas para *Convert to Grammar* de JFLAP 7.1** (fondo nuevo `Z`, único estado final `qf`, `pop = 1`, `push ∈ {0, 2}`, distinguiendo transiciones originales y auxiliares).
+   * **GIC → ADP (Lista 6, Reactivos 377, 378, 379 y 380):** separación explícita por color y número de transición inicial, producciones (FNG directa en 377 y transiciones $\lambda$ en 378–380), lectura de terminales y salida por pila vacía.
+   * **Puntaje adicional (Ej. 1):** conversión manual **ADP → GIC** del autómata original $L = \{a^n b^{n+1} \mid n \ge 0\}$ (distinto del ejemplo de clase), simplificado a $S \to aSb \mid b$ y verificado en los cuatro modelos.
+   * **Archivos `.jff` compatibles con JFLAP 7.1:** 18 archivos de ADP en [`automatas/practica7/`](automatas/practica7/) y 8 gramáticas en [`gramaticas/practica7/`](gramaticas/practica7/).
+2. [**Ejercicio 2. Extensión del Software Interactivo y Conversión Inversa ADP → GIC (`docs/practica7/02-software-equivalencia.md`)**](docs/practica7/02-software-equivalencia.md)
+   * **Lógica pura desacoplada:** [`src/equivalencia_gic_pda.py`](src/equivalencia_gic_pda.py) y [`src/practica7_catalogo.py`](src/practica7_catalogo.py) (sin dependencias de Flet ni librerías externas de grafos).
+   * **2.1 Definición y conversión GIC → ADP:** editor de GIC (notación estándar y BNF, validando una única variable en el lado izquierdo), modos `estandar`, `un_estado` y `greibach`, criterios `pila_vacia` y `estado_final`, con insignias numeradas y coloreadas.
+   * **2.2 Simulación comparativa y reporte:** analizador general **Earley** (con derivación izquierda verificada incluso con $\lambda$, ciclos unitarios y recursión izquierda) ejecutado junto al simulador de pila de la Práctica 6 sobre el lienzo arrastrable de la Práctica 5 (`src/equivalencia_ui.py`), con panel **Pila en Vivo**, avance/retroceso por transición y reporte comparativo distinguiendo **`ACEPTADA`**, **`RECHAZADA`**, **`INCONCLUSO`** y **`DISCREPANCIA`**.
+   * **Puntaje adicional (Ej. 2):** conversión inversa **ADP → GIC** integrada en el software, con tratamiento explícito del criterio de aceptación (conversión automática `estado_final` → `pila_vacia` con fondo protegido y estado vaciador + normalización de transiciones con `desapila = λ`).
+   * **2.3 Pruebas automatizadas (`tests/test_practica7.py`):** 24 pruebas nuevas (**190 pruebas acumuladas** en el repositorio) ejecutadas en CI con Python 3.11, 3.12 y 3.13.
+3. [**Evidencias vectoriales numeradas/coloreadas y capturas reales de Flet (`evidencias/practica7/`)**](evidencias/practica7/), [**Bibliografía APA 7.ª Ed. (`docs/bibliografia.md`)**](docs/bibliografia.md) y [**Script de comprobación (`extras/comprobar_practica7.sh`)**](extras/comprobar_practica7.sh).
+
+### 2. Instrucciones de Uso y Ejecución de Pruebas (Práctica 7)
+
+#### A) Contenedor Oficial y Pruebas Automatizadas (`pytest`)
+
+```bash
+docker compose up -d --build          # 1. Construir y levantar el contenedor
+docker compose exec teoria bash       # 2. Abrir una terminal dentro del contenedor
+bash extras/comprobar_practica7.sh    # 3. Comprobación integral de la Práctica 7
+pytest -v                             # 4. Ejecutar las 190 pruebas (Prácticas 2 a 7)
+```
+
+#### B) Interfaz Gráfica Flet (`python src/app.py` $\to$ `http://localhost:8550`)
+
+1. En la sección superior (**Práctica 7 — Equivalencia entre GIC y ADP**), seleccione cualquiera de los 8 casos precargados (Ejemplo de clase, Lista 6: Ej. 368, 369, 377–380 y Autómata original), importe un archivo `.jff` (de GIC o de ADP) o capture una gramática manual (`S -> aSb | λ` o BNF `<S> ::= ...`).
+2. Pulse **`Convertir GIC → ADP y Dibujar`** para visualizar el autómata equivalente sobre el lienzo de la Práctica 5 junto con la tabla coloreada/numerada (`#1` Inicial, producciones $\lambda$, terminales y salida). También puede usar **`Convertir ADP → GIC (Inversa Extra)`** o **`Normalizar ADP para JFLAP`**.
+3. Escriba una cadena en **2.2 Simulación Comparativa** y pulse **`Simular y Comparar`** para ver la derivación izquierda de la GIC y recorrer el ADP transición por transición (`⏮ Inicio`, `◀ Retroceder`, `Avanzar ▶`, `⏭ Final`) con el visor **Pila en Vivo**, o pulse **`Generar Reporte Comparativo`** para evaluar un lote completo distinguiendo `ACEPTADA`, `RECHAZADA`, `INCONCLUSO` y `DISCREPANCIA`.
+
+---
+
+## Sección de la Práctica 6 (Entrega previa con etiqueta `practica6`)
 
 ### 1. Índice de Documentos, Archivos `.jff` y Evidencias de la Práctica 6
 

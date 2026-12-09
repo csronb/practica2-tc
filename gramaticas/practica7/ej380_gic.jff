@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--Created with JFLAP 7.1 compatible format.-->
+<structure>
+  <type>grammar</type>
+  <production>
+    <left>S</left>
+    <right>E1</right>
+  </production>
+  <production>
+    <left>S</left>
+    <right>S0</right>
+  </production>
+  <production>
+    <left>S</left>
+    <right>1S0</right>
+  </production>
+  <production>
+    <left>E</left>
+    <right>0F0</right>
+  </production>
+  <production>
+    <left>E</left>
+    <right>1E</right>
+  </production>
+  <production>
+    <left>E</left>
+    <right>1</right>
+  </production>
+  <production>
+    <left>F</left>
+    <right>1</right>
+  </production>
+  <production>
+    <left>F</left>
+    <right>0</right>
+  </production>
+  <production>
+    <left>F</left>
+    <right>SE</right>
+  </production>
+</structure>

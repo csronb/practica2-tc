@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="640" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1280" height="68" fill="#0f172a"/>
+  <text x="24" y="30" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">Práctica 7 · Ejercicio 1 (ADP → GIC): Lista 6, Reactivos 368 y 369</text>
+  <text x="24" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">Transiciones numeradas y diferenciadas por color, normalización para Convert to Grammar (JFLAP 7.1) y GIC equivalentes</text>
+  <rect x="20" y="84" width="610" height="535" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="38" y="110" font-family="Segoe UI, Arial" font-size="15" font-weight="bold" fill="#0f172a">Reactivo 368 (Figura 1) · 9 transiciones · Aceptación por pila vacía</text>
+<line x1="133" y1="299" x2="168" y2="299" stroke="#0f172a" stroke-width="2.4" marker-end="url(#arr-dark)"/>
+<circle cx="195" cy="299" r="24" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.4"/>
+<text x="195" y="304" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">A</text>
+<circle cx="455" cy="299" r="24" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+<text x="455" y="304" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">B</text>
+<path d="M 180 279 C 150 214, 240 214, 210 279" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+<rect x="46" y="128" width="146" height="20" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="46" y="128" width="28" height="20" rx="4" fill="#2563eb"/>
+<text x="60" y="142" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#1</text>
+<text x="81" y="142" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">0, α0 / 0</text>
+<rect x="46" y="152" width="146" height="20" rx="5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+<rect x="46" y="152" width="28" height="20" rx="4" fill="#7c3aed"/>
+<text x="60" y="166" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#2</text>
+<text x="81" y="166" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">1, α0 / 1</text>
+<rect x="46" y="176" width="146" height="20" rx="5" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+<rect x="46" y="176" width="28" height="20" rx="4" fill="#db2777"/>
+<text x="60" y="190" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#3</text>
+<text x="81" y="190" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">0, 1 / λ</text>
+<path d="M 440 279 C 410 214, 500 214, 470 279" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+<rect x="464" y="128" width="146" height="20" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+<rect x="464" y="128" width="28" height="20" rx="4" fill="#15803d"/>
+<text x="478" y="142" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#6</text>
+<text x="499" y="142" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">0, 0 / λ</text>
+<rect x="464" y="152" width="146" height="20" rx="5" fill="#ffffff" stroke="#e11d48" stroke-width="1.8"/>
+<rect x="464" y="152" width="28" height="20" rx="4" fill="#e11d48"/>
+<text x="478" y="166" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#7</text>
+<text x="499" y="166" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">1, 1 / λ</text>
+<path d="M 217 287 Q 325.0 237, 433 287" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+<rect x="254" y="196" width="142" height="20" rx="5" fill="#ffffff" stroke="#0891b2" stroke-width="1.8"/>
+<rect x="254" y="196" width="28" height="20" rx="4" fill="#0891b2"/>
+<text x="268" y="210" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#4</text>
+<text x="289" y="210" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">1, 0 / 00</text>
+<rect x="254" y="220" width="142" height="20" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+<rect x="254" y="220" width="28" height="20" rx="4" fill="#d97706"/>
+<text x="268" y="234" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#5</text>
+<text x="289" y="234" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">0, 1 / λ</text>
+<path d="M 433 311 Q 325.0 361, 217 311" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+<rect x="254" y="342" width="142" height="20" rx="5" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+<rect x="254" y="342" width="28" height="20" rx="4" fill="#4f46e5"/>
+<text x="268" y="356" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#8</text>
+<text x="289" y="356" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">0, 1 / 10</text>
+<rect x="254" y="366" width="142" height="20" rx="5" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+<rect x="254" y="366" width="28" height="20" rx="4" fill="#0d9488"/>
+<text x="268" y="380" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#9</text>
+<text x="289" y="380" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">1, 0 / 01</text>
+<rect x="38" y="406" width="574" height="196" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="50" y="428" font-family="Segoe UI, Arial" font-size="12" font-weight="bold" fill="#1e3a8a">GIC Simplificada Equivalente (conservando lenguaje N(M)):</text>
+<text x="50" y="449" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">S -&gt; A | B</text>
+<text x="50" y="468" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">A -&gt; 1D</text>
+<text x="50" y="487" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">B -&gt; 0C | 1E</text>
+<text x="50" y="506" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">C -&gt; 1FF</text>
+<text x="50" y="525" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">D -&gt; 0</text>
+<text x="335" y="449" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">E -&gt; 0</text>
+<text x="335" y="468" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">F -&gt; 0 | 1CG</text>
+<text x="335" y="487" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">G -&gt; 1 | 0DC | 0EF</text>
+<text x="50" y="558" font-family="Segoe UI, Arial" font-size="11" fill="#334155">Copia JFLAP (6 estados, 14 trans.): fondo Z, X≡α0, único final qf; #1 y #2 desdobladas (push 1 → D0/D1 + pop D).</text>
+<text x="50" y="582" font-family="Segoe UI, Arial" font-size="11.5" font-weight="bold" fill="#15803d">Verificado en 127 cadenas (|w|≤6): 0 discrepancias · Acepta: 10, 0100 · Rechaza: λ, 01, 00</text>
+<rect x="650" y="84" width="610" height="535" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="668" y="110" font-family="Segoe UI, Arial" font-size="15" font-weight="bold" fill="#0f172a">Reactivo 369 (Figura 2) · 10 transiciones · Aceptación por pila vacía</text>
+<line x1="763" y1="299" x2="798" y2="299" stroke="#0f172a" stroke-width="2.4" marker-end="url(#arr-dark)"/>
+<circle cx="825" cy="299" r="24" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.4"/>
+<text x="825" y="304" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">A</text>
+<circle cx="1085" cy="299" r="24" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+<text x="1085" y="304" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">B</text>
+<path d="M 810 279 C 780 214, 870 214, 840 279" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+<rect x="676" y="128" width="146" height="20" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="676" y="128" width="28" height="20" rx="4" fill="#2563eb"/>
+<text x="690" y="142" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#1</text>
+<text x="711" y="142" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">0, α0 / 0</text>
+<rect x="676" y="152" width="146" height="20" rx="5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+<rect x="676" y="152" width="28" height="20" rx="4" fill="#7c3aed"/>
+<text x="690" y="166" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#2</text>
+<text x="711" y="166" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">1, α0 / 1</text>
+<rect x="676" y="176" width="146" height="20" rx="5" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+<rect x="676" y="176" width="28" height="20" rx="4" fill="#db2777"/>
+<text x="690" y="190" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#3</text>
+<text x="711" y="190" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">1, 1 / λ</text>
+<rect x="676" y="200" width="146" height="20" rx="5" fill="#ffffff" stroke="#0891b2" stroke-width="1.8"/>
+<rect x="676" y="200" width="28" height="20" rx="4" fill="#0891b2"/>
+<text x="690" y="214" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#4</text>
+<text x="711" y="214" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">0, 0 / λ</text>
+<path d="M 1070 279 C 1040 214, 1130 214, 1100 279" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+<rect x="1094" y="128" width="146" height="20" rx="5" fill="#ffffff" stroke="#e11d48" stroke-width="1.8"/>
+<rect x="1094" y="128" width="28" height="20" rx="4" fill="#e11d48"/>
+<text x="1108" y="142" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#7</text>
+<text x="1129" y="142" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">1, 0 / 1</text>
+<rect x="1094" y="152" width="146" height="20" rx="5" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+<rect x="1094" y="152" width="28" height="20" rx="4" fill="#4f46e5"/>
+<text x="1108" y="166" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#8</text>
+<text x="1129" y="166" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">0, 1 / 0</text>
+<path d="M 847 287 Q 955.0 237, 1063 287" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+<rect x="884" y="196" width="142" height="20" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+<rect x="884" y="196" width="28" height="20" rx="4" fill="#d97706"/>
+<text x="898" y="210" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#5</text>
+<text x="919" y="210" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">1, 0 / 00</text>
+<rect x="884" y="220" width="142" height="20" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+<rect x="884" y="220" width="28" height="20" rx="4" fill="#15803d"/>
+<text x="898" y="234" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#6</text>
+<text x="919" y="234" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">0, 1 / 11</text>
+<path d="M 1063 311 Q 955.0 361, 847 311" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+<rect x="884" y="342" width="142" height="20" rx="5" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+<rect x="884" y="342" width="28" height="20" rx="4" fill="#0d9488"/>
+<text x="898" y="356" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#9</text>
+<text x="919" y="356" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">1, 1 / 11</text>
+<rect x="884" y="366" width="142" height="20" rx="5" fill="#ffffff" stroke="#9333ea" stroke-width="1.8"/>
+<rect x="884" y="366" width="28" height="20" rx="4" fill="#9333ea"/>
+<text x="898" y="380" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#ffffff">#10</text>
+<text x="919" y="380" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">0, 0 / 00</text>
+<rect x="668" y="406" width="574" height="196" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="680" y="428" font-family="Segoe UI, Arial" font-size="12" font-weight="bold" fill="#1e3a8a">GIC Simplificada Equivalente (conservando lenguaje N(M)):</text>
+<text x="680" y="449" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">S -&gt; 0A | 1B</text>
+<text x="680" y="468" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">A -&gt; 0 | 1CA</text>
+<text x="680" y="487" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">B -&gt; 1 | 0DB</text>
+<text x="680" y="506" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">C -&gt; 1D | 0AA</text>
+<text x="680" y="525" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">D -&gt; 0C | 1BB</text>
+<text x="680" y="558" font-family="Segoe UI, Arial" font-size="11" fill="#334155">Copia JFLAP (8 estados, 17 trans.): fondo Z, X≡α0, único final qf; #1, #2, #7 y #8 desdobladas a push ∈ {0, 2}.</text>
+<text x="680" y="582" font-family="Segoe UI, Arial" font-size="11.5" font-weight="bold" fill="#15803d">Comprobación obligatoria: 00 ✓ ACEPTADA · 01 ✗ RECHAZADA (0 discrepancias en 127 cadenas)</text>
+</svg>
