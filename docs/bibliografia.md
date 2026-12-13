@@ -16,6 +16,8 @@ Chacon, S., & Straub, B. (2014). *Pro Git* (2.ª ed., ISBN 978-1-4842-0077-3). A
 
 Chomsky, N. (1956). Three models for the description of language. *IRE Transactions on Information Theory*, *2*(3), 113–124. https://doi.org/10.1109/TIT.1956.1056813
 
+Copstein, R., & Melo, V. (2016). *Universal Turing Machine (Trabalho 3: Linguagens Formais e Autômatos)* [Repositorio de software e informe técnico en JFLAP]. GitHub. https://github.com/rcopstein/universal-turing-machine
+
 Cox, R. (2007). Regular expression matching can be simple and fast (but is slow in Java, Perl, PHP, Python, Ruby, ...). https://swtch.com/~rsc/regexp/regexp1.html (Consultado el 6 de noviembre de 2026).
 
 D'Antoni, L., & Veanes, M. (2021). Automata modulo theories. *Communications of the ACM*, *64*(5), 86–95. https://doi.org/10.1145/3419404
@@ -34,6 +36,8 @@ GitHub. (2025). *GitHub Actions Documentation: Building and testing Python* [Doc
 
 Gribkoff, E. (2013). *Applications of deterministic finite automata* [Documento de curso asignado en Práctica 1, ECS 120]. University of California, Davis. https://www.cs.ucdavis.edu/~rogaway/classes/120/spring13/eric-dfa.pdf
 
+HaiTrieuNg. (2020). *Turing-Machine-TM-that-simulates-DFA* [Repositorio de software en JFLAP]. GitHub. https://github.com/HaiTrieuNg/Turing-Machine-TM-that-simulates-DFA
+
 Hopcroft, J. E. (1971). An $n \log n$ algorithm for minimizing states in a finite automaton. En Z. Kohavi & A. Paz (Eds.), *Theory of machines and computations* (pp. 189–196, ISBN 978-0-12-417750-5). Academic Press. https://doi.org/10.1016/B978-0-12-417750-5.50022-1
 
 Hopcroft, J. E., Motwani, R., & Ullman, J. D. (2007). *Introducción a la teoría de autómatas, lenguajes y computación* (3.ª ed., ISBN 978-84-7829-088-8). Pearson Educación.
@@ -42,13 +46,19 @@ Instituto Federal de Telecomunicaciones. (2018). *Acuerdo mediante el cual el Pl
 
 International Organization for Standardization. (2019). *Date and time — Representations for information interchange — Part 1: Basic rules* (Norma ISO 8601-1:2019). ISO. https://www.iso.org/standard/70907.html
 
+Kelley, D. (1995). *Teoría de autómatas y lenguajes formales* (ISBN 978-0-13-497777-5). Prentice Hall.
+
 Kleene, S. C. (1956). Representation of events in nerve nets and finite automata. En C. E. Shannon & J. McCarthy (Eds.), *Automata studies* (pp. 3–41). Princeton University Press. https://doi.org/10.1515/9781400882618-002
 
 Klensin, J. (2008). *Simple Mail Transfer Protocol* (RFC 5321). Internet Engineering Task Force (IETF). https://doi.org/10.17487/RFC5321
 
+Kolesnikov, D. (2017). *DFAtoTuringMachine: Turing Machine that simulates a Deterministic Finite Automaton* [Repositorio de software en JFLAP, CS 154, San José State University]. GitHub. https://github.com/dankolesnikov/DFAtoTuringMachine
+
 Linz, P. (2017). *An introduction to formal languages and automata* (6.ª ed., ISBN 978-1-284-07724-7). Jones & Bartlett Learning.
 
 Luna-Benoso, B., Martínez-Perales, J. C., Cortés-Galicia, J., Flores-Carapia, R., & Silva-García, V. M. (2022). Melanoma detection in dermoscopic images using a cellular automata classifier. *Computers*, *11*(1), Artículo 8. https://doi.org/10.3390/computers11010008
+
+Lyhng. (2018). *universal-tm: Implementation of a universal Turing machine using JFLAP* [Repositorio de software en JFLAP]. GitHub. https://github.com/lyhng/universal-tm
 
 McNaughton, R., & Yamada, H. (1960). Regular expressions and state graphs for automata. *IRE Transactions on Electronic Computers*, *EC-9*(1), 39–47. https://doi.org/10.1109/TEC.1960.5221603
 
@@ -75,3 +85,5 @@ Turonová, L., Lukáš, H., Lengál, O., & Vojnar, T. (2020). Regex matching wit
 Wang, X., Hong, Y., Chang, H., Park, K., Langdale, G., Hu, J., & Zhu, H. (2019). Hyperscan: A fast multi-pattern regex matcher for modern CPUs. En *Proceedings of the 16th USENIX Symposium on Networked Systems Design and Implementation (NSDI '19)* (pp. 631–648, ISBN 978-1-931971-49-2). USENIX Association.
 
 Weiss, G., Goldberg, Y., & Yahav, E. (2018). Extracting automata from recurrent neural networks using queries and counterexamples. En *Proceedings of the 35th International Conference on Machine Learning (ICML 2018)* (Vol. 80, pp. 5247–5256). PMLR. https://doi.org/10.48550/arXiv.1711.09576
+
+Yazdankhah, A. (2018). *Term Project: Universal Turing Machine (UTM)* [Especificación de proyecto, CS 154: Formal Languages and Computability]. Department of Computer Science, San José State University.

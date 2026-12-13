@@ -57,6 +57,7 @@ try:
     from lienzo_flet import LienzoAutomataFlet
     from pda_ui import construir_seccion_pda
     from turing_ui import construir_seccion_practica8
+    from utm_ui import construir_seccion_practica9
     from validadores import (
         DECLARACION_CLASES_CURSO,
         ESPECIFICACIONES_VALIDADORES,
@@ -97,6 +98,7 @@ except ImportError:  # pragma: no cover
     from src.lienzo_flet import LienzoAutomataFlet
     from src.pda_ui import construir_seccion_pda
     from src.turing_ui import construir_seccion_practica8
+    from src.utm_ui import construir_seccion_practica9
     from src.validadores import (
         DECLARACION_CLASES_CURSO,
         ESPECIFICACIONES_VALIDADORES,
@@ -139,7 +141,7 @@ def automata_inicial_demo() -> AutomataFinito:
 
 
 def main(page: ft.Page) -> None:
-    page.title = "Práctica 7 - Equivalencia GIC ↔ ADP y Suite Acumulada (Prácticas 1–7)"
+    page.title = "Práctica 9 - Máquina de Turing Universal y Suite Acumulada (Prácticas 1–9)"
     page.theme_mode = ft.ThemeMode.LIGHT
     page.bgcolor = "#f8fafc"
     page.scroll = ft.ScrollMode.AUTO
@@ -1298,6 +1300,12 @@ def main(page: ft.Page) -> None:
     page.title = "Práctica 8 - Máquinas de Turing, MTU y Suite Acumulada (Prácticas 1–8)"
 
     # Construcción visual de la interfaz
+    seccion_mtu_p9 = construir_seccion_practica9(
+        page,
+        ancho_lienzo=620.0 if es_movil else 740.0,
+        alto_lienzo=340.0 if es_movil else 370.0,
+        modo_compacto=es_movil,
+    )
     seccion_mt_p8 = construir_seccion_practica8(
         page,
         ancho_lienzo=620.0 if es_movil else 760.0,
@@ -1319,7 +1327,7 @@ def main(page: ft.Page) -> None:
 
     page.add(
         ft.Text(
-            "Práctica 8: Máquinas de Turing, Simulador Paso a Paso y MTU (Prácticas 1–8)",
+            "Práctica 9: Máquina de Turing Universal en JFLAP y Software Interactivo (Prácticas 1–9)",
             size=20 if es_movil else 22,
             weight=ft.FontWeight.BOLD,
         ),
@@ -1327,6 +1335,8 @@ def main(page: ft.Page) -> None:
             "Instituto Politécnico Nacional — Escuela Superior de Cómputo (ESCOM) — Teoría de la Computación (Lienzo nativo Flet Canvas)",
             size=12 if es_movil else 13,
         ),
+        ft.Divider(),
+        seccion_mtu_p9,
         ft.Divider(),
         seccion_mt_p8,
         ft.Divider(),
