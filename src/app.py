@@ -56,6 +56,7 @@ try:
     )
     from lienzo_flet import LienzoAutomataFlet
     from pda_ui import construir_seccion_pda
+    from turing_ui import construir_seccion_practica8
     from validadores import (
         DECLARACION_CLASES_CURSO,
         ESPECIFICACIONES_VALIDADORES,
@@ -95,6 +96,7 @@ except ImportError:  # pragma: no cover
     )
     from src.lienzo_flet import LienzoAutomataFlet
     from src.pda_ui import construir_seccion_pda
+    from src.turing_ui import construir_seccion_practica8
     from src.validadores import (
         DECLARACION_CLASES_CURSO,
         ESPECIFICACIONES_VALIDADORES,
@@ -1293,9 +1295,15 @@ def main(page: ft.Page) -> None:
         color="#334155",
     )
 
-    page.title = "Práctica 7 - Equivalencia GIC ↔ ADP y Suite Acumulada (Prácticas 1–7)"
+    page.title = "Práctica 8 - Máquinas de Turing, MTU y Suite Acumulada (Prácticas 1–8)"
 
     # Construcción visual de la interfaz
+    seccion_mt_p8 = construir_seccion_practica8(
+        page,
+        ancho_lienzo=620.0 if es_movil else 760.0,
+        alto_lienzo=340.0 if es_movil else 390.0,
+        modo_compacto=es_movil,
+    )
     seccion_equiv_p7 = construir_seccion_practica7(
         page,
         ancho_lienzo=620.0 if es_movil else 760.0,
@@ -1311,7 +1319,7 @@ def main(page: ft.Page) -> None:
 
     page.add(
         ft.Text(
-            "Práctica 7: Equivalencia entre Gramáticas Independientes del Contexto y Autómatas de Pila (Prácticas 1–7)",
+            "Práctica 8: Máquinas de Turing, Simulador Paso a Paso y MTU (Prácticas 1–8)",
             size=20 if es_movil else 22,
             weight=ft.FontWeight.BOLD,
         ),
@@ -1319,6 +1327,8 @@ def main(page: ft.Page) -> None:
             "Instituto Politécnico Nacional — Escuela Superior de Cómputo (ESCOM) — Teoría de la Computación (Lienzo nativo Flet Canvas)",
             size=12 if es_movil else 13,
         ),
+        ft.Divider(),
+        seccion_mt_p8,
         ft.Divider(),
         seccion_equiv_p7,
         ft.Divider(),

@@ -68,6 +68,8 @@ Sipser, M. (2012). *Introduction to the theory of computation* (3.ª ed., ISBN 9
 
 Thompson, K. (1968). Programming techniques: Regular expression search algorithm. *Communications of the ACM*, *11*(6), 419–422. https://doi.org/10.1145/363347.363387
 
+Turing, A. M. (1936). On computable numbers, with an application to the Entscheidungsproblem. *Proceedings of the London Mathematical Society*, *s2-42*(1), 230–265. https://doi.org/10.1112/plms/s2-42.1.230
+
 Turonová, L., Lukáš, H., Lengál, O., & Vojnar, T. (2020). Regex matching with counting-set automata. *Proceedings of the ACM on Programming Languages*, *4*(OOPSLA), Artículo 218, 1–30. https://doi.org/10.1145/3428286
 
 Wang, X., Hong, Y., Chang, H., Park, K., Langdale, G., Hu, J., & Zhu, H. (2019). Hyperscan: A fast multi-pattern regex matcher for modern CPUs. En *Proceedings of the 16th USENIX Symposium on Networked Systems Design and Implementation (NSDI '19)* (pp. 631–648, ISBN 978-1-931971-49-2). USENIX Association.

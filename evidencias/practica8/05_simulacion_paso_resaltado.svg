@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1608" height="512" viewBox="0 0 1608 512">
+<rect width="1608" height="512" fill="#f1f5f9"/>
+<g transform="translate(16,16)">
+  <rect width="780" height="510" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="780" height="40" rx="10" fill="#1e293b"/>
+  <text x="16" y="25" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">Ej. 393 — Paso 1 sobre &#x27;0110&#x27; (estado q1 y transición 0;X,R resaltados)</text>
+  <g transform="translate(0, 44.0)">
+    <line x1="20.0" y1="188.59" x2="58.0" y2="188.59" stroke="#0f172a" stroke-width="2.2"/>
+    <polygon points="58.0,188.59 47.0,194.09 47.0,183.09" fill="#0f172a"/>
+    <line x1="110.17" y1="179.01" x2="364.32" y2="78.31" stroke="#d97706" stroke-width="3.2"/>
+    <polygon points="364.32,78.31 356.4,86.83 352.72,77.53" fill="#d97706"/>
+    <line x1="110.17" y1="198.17" x2="364.32" y2="298.88" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="364.32,298.88 352.72,299.66 356.4,290.36" fill="#475569"/>
+    <path d="M 75.4 164.85 C 42.96 133.13 129.04 133.13 97.21 163.48" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="97.21,163.48 101.13,153.11 107.76,160.05" fill="#475569"/>
+    <line x1="86.0" y1="214.59" x2="86.0" y2="336.0" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="86.0,336.0 81.0,325.5 91.0,325.5" fill="#475569"/>
+    <path d="M 400.95 91.74 C 433.39 123.46 347.31 123.46 379.14 93.11" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="379.14,93.11 375.22,103.48 368.59,96.54" fill="#475569"/>
+    <line x1="414.72" y1="77.05" x2="688.75" y2="178.84" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="688.75,178.84 677.17,179.87 680.65,170.5" fill="#475569"/>
+    <line x1="414.72" y1="300.14" x2="688.75" y2="198.34" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="688.75,198.34 680.65,206.68 677.17,197.31" fill="#475569"/>
+    <path d="M 400.95 332.93 C 433.39 364.65 347.31 364.65 379.14 334.3" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="379.14,334.3 375.22,344.67 368.59,337.73" fill="#475569"/>
+    <path d="M 704.4 164.85 C 671.96 133.13 758.04 133.13 726.21 163.48" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="726.21,163.48 730.13,153.11 736.76,160.05" fill="#475569"/>
+    <line x1="689.0" y1="188.59" x2="114.0" y2="188.59" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="114.0,188.59 124.5,183.59 124.5,193.59" fill="#475569"/>
+    <circle cx="86.0" cy="188.59" r="26.0" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.4"/>
+    <text x="86.0" y="193.14" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q0</text>
+    <circle cx="390.35" cy="68.0" r="32.0" fill="none" stroke="#fcd34d" stroke-width="4"/>
+    <circle cx="390.35" cy="68.0" r="26.0" fill="#fde68a" stroke="#b45309" stroke-width="2.4"/>
+    <text x="390.35" y="72.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q1</text>
+    <circle cx="390.35" cy="309.19" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <text x="390.35" y="313.74" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q2</text>
+    <circle cx="715.0" cy="188.59" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <text x="715.0" y="193.14" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q3</text>
+    <circle cx="86.0" cy="364.0" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <circle cx="86.0" cy="364.0" r="21.0" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="86.0" y="368.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">qf</text>
+    <rect x="194.15" y="103.79" width="74.4" height="20.0" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+    <text x="231.35" y="117.79" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#d97706">0 ; X, R</text>
+    <rect x="205.94" y="223.65" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="243.14" y="237.65" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">1 ; X, R</text>
+    <rect x="48.88" y="114.89" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="86.08" y="128.89" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">X ; X, R</text>
+    <rect x="32.8" y="265.3" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="70.0" y="279.3" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">B ; B, R</text>
+    <rect x="355.87" y="120.9" width="68.8" height="36.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="390.27" y="135.45" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">0 ; 0, R</text>
+    <text x="390.27" y="149.95" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">X ; X, R</text>
+    <rect x="520.11" y="102.95" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="557.31" y="116.95" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">1 ; X, L</text>
+    <rect x="508.96" y="224.24" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="546.16" y="238.24" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">0 ; X, L</text>
+    <rect x="355.87" y="362.09" width="68.8" height="36.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="390.27" y="376.64" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">1 ; 1, R</text>
+    <text x="390.27" y="391.14" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">X ; X, R</text>
+    <rect x="680.68" y="85.24" width="68.8" height="50.5" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="715.08" y="99.79" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">0 ; 0, L</text>
+    <text x="715.08" y="114.29" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">1 ; 1, L</text>
+    <text x="715.08" y="128.79" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">X ; X, L</text>
+    <rect x="364.3" y="162.59" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="401.5" y="176.59" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">B ; B, R</text>
+  </g>
+  <text x="16" y="498.0" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#1e3a8a">Paso 1/1 | Leída: [X] | Restante: [R] | Activos: {q1} | Estado: EN PROGRESO</text>
+</g>
+<g transform="translate(812,16)">
+  <rect width="780" height="510" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="780" height="40" rx="10" fill="#1e293b"/>
+  <text x="16" y="25" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">Ej. 396 — Paso 6 sobre &#x27;1101&#x27; (expansión bilateral en curso)</text>
+  <g transform="translate(0, 44.0)">
+    <line x1="20.0" y1="92.67" x2="58.0" y2="92.67" stroke="#0f172a" stroke-width="2.2"/>
+    <polygon points="58.0,92.67 47.0,98.17 47.0,87.17" fill="#0f172a"/>
+    <path d="M 95.29 68.39 C 94.78 23.02 155.65 83.89 111.68 82.84" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="111.68,82.84 121.79,78.28 121.56,87.88" fill="#475569"/>
+    <line x1="97.63" y1="115.92" x2="209.15" y2="338.96" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="209.15,338.96 199.98,331.8 208.93,327.33" fill="#475569"/>
+    <line x1="232.5" y1="340.36" x2="345.66" y2="93.45" stroke="#d97706" stroke-width="3.2"/>
+    <polygon points="345.66,93.45 345.83,105.08 336.74,100.91" fill="#d97706"/>
+    <line x1="371.11" y1="90.05" x2="527.49" y2="340.26" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="527.49,340.26 517.69,334.01 526.17,328.71" fill="#475569"/>
+    <line x1="559.45" y1="344.43" x2="696.56" y2="187.74" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="696.56,187.74 693.41,198.93 685.88,192.35" fill="#475569"/>
+    <path d="M 531.73 340.26 C 499.29 308.54 585.37 308.54 553.54 338.89" fill="none" stroke="#475569" stroke-width="1.9"/>
+    <polygon points="553.54,338.89 557.46,328.52 564.09,335.46" fill="#475569"/>
+    <circle cx="86.0" cy="92.67" r="26.0" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.4"/>
+    <text x="86.0" y="97.22" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q0</text>
+    <circle cx="221.67" cy="364.0" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <text x="221.67" y="368.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q1</text>
+    <circle cx="357.33" cy="68.0" r="32.0" fill="none" stroke="#fcd34d" stroke-width="4"/>
+    <circle cx="357.33" cy="68.0" r="26.0" fill="#fde68a" stroke="#b45309" stroke-width="2.4"/>
+    <text x="357.33" y="72.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q2</text>
+    <circle cx="542.33" cy="364.0" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <text x="542.33" y="368.55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">q3</text>
+    <circle cx="715.0" cy="166.67" r="26.0" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+    <circle cx="715.0" cy="166.67" r="21.0" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="715.0" y="171.22" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">qf</text>
+    <rect x="101.79" y="24.59" width="68.8" height="36.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="136.19" y="39.14" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">0 ; 0, R</text>
+    <text x="136.19" y="53.64" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">1 ; 1, R</text>
+    <rect x="130.5" y="210.28" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="167.7" y="224.28" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">B ; B, L</text>
+    <rect x="234.23" y="189.53" width="68.8" height="36.0" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+    <text x="268.63" y="204.08" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#d97706">0 ; 0, L</text>
+    <text x="268.63" y="218.58" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#d97706">1 ; 1, L</text>
+    <rect x="439.49" y="174.54" width="68.8" height="50.5" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="473.89" y="189.09" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">0 ; 0, L</text>
+    <text x="473.89" y="203.59" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">1 ; 1, L</text>
+    <text x="473.89" y="218.09" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">B ; 0, L</text>
+    <rect x="576.67" y="233.27" width="68.8" height="36.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="611.07" y="247.82" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">0 ; 1, S</text>
+    <text x="611.07" y="262.32" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#475569">B ; 1, S</text>
+    <rect x="505.21" y="290.3" width="74.4" height="20.0" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="542.41" y="304.3" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#475569">1 ; 0, L</text>
+  </g>
+  <text x="16" y="498.0" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#1e3a8a">Paso 6/6 | Leída: [1] | Restante: [L] | Activos: {q2} | Estado: EN PROGRESO</text>
+</g>
+</svg>

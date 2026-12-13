@@ -36,6 +36,13 @@ try:
         ResultadoSimulacionPila,
         mostrar_simbolo_pda,
     )
+    from turing import (
+        VEREDICTO_ACEPTADA,
+        VEREDICTO_INCONCLUSO,
+        VEREDICTO_RECHAZADA,
+        MaquinaTuring,
+        PasoSimulacionMT,
+    )
 except ImportError:  # pragma: no cover
     from src.automata import AutomataFinito, ResultadoSimulacion
     from src.pda import (
@@ -43,6 +50,13 @@ except ImportError:  # pragma: no cover
         AutomataPila,
         ResultadoSimulacionPila,
         mostrar_simbolo_pda,
+    )
+    from src.turing import (
+        VEREDICTO_ACEPTADA,
+        VEREDICTO_INCONCLUSO,
+        VEREDICTO_RECHAZADA,
+        MaquinaTuring,
+        PasoSimulacionMT,
     )
 
 
@@ -1587,6 +1601,349 @@ def paso_pda_a_estado_visual(
         es_ultimo_paso=es_ultimo,
         aceptada=aceptada_paso,
         veredicto_texto=veredicto,
+        detalle_paso=detalle,
+    )
+
+
+# =============================================================================
+# 6. REUTILIZACIÓN DEL MOTOR DE ESCENAS PARA MÁQUINAS DE TURING (PRÁCTICA 8)
+# =============================================================================
+
+def _mt_a_grafo_auxiliar(mt: MaquinaTuring) -> AutomataFinito:
+    """Proyecta la topología de una MT sobre `AutomataFinito` para reutilizar el layout BFS."""
+    trans_grafo: dict[tuple[str, str], list[str]] = {}
+    for tr in mt.transiciones:
+        dests = trans_grafo.setdefault((tr.origen, tr.lee), [])
+        if tr.destino not in dests:
+            dests.append(tr.destino)
+    alf_g = list(mt.alfabeto_cinta) if mt.alfabeto_cinta else ["B"]
+    return AutomataFinito(
+        alfabeto=alf_g,
+        estados=list(mt.estados),
+        inicial=mt.inicial,
+        aceptacion=list(mt.aceptacion),
+        transiciones=trans_grafo,
+        coordenadas=dict(mt.posiciones_jff),
+    )
+
+
+def calcular_posiciones_iniciales_mt(
+    mt: MaquinaTuring,
+    ancho: float = ANCHO_LIENZO_DEFECTO,
+    alto: float = ALTO_LIENZO_DEFECTO,
+    radio: float = RADIO_ESTADO_DEFECTO,
+) -> dict[str, tuple[float, float]]:
+    """Calcula posiciones iniciales para una Máquina de Turing sobre el lienzo de la Práctica 5."""
+    if mt.posiciones_jff and all(q in mt.posiciones_jff for q in mt.estados):
+        xs = [mt.posiciones_jff[q][0] for q in mt.estados]
+        ys = [mt.posiciones_jff[q][1] for q in mt.estados]
+        min_x, max_x = min(xs), max(xs)
+        min_y, max_y = min(ys), max(ys)
+        span_x = max(1.0, max_x - min_x)
+        span_y = max(1.0, max_y - min_y)
+        marg_izq = max(MARGEN_IZQ_DEFECTO, radio * 2.8)
+        marg_der = max(MARGEN_DER_DEFECTO, radio * 2.5)
+        marg_v = max(MARGEN_VERT_DEFECTO, radio * 2.6)
+        util_w = max(80.0, ancho - marg_izq - marg_der)
+        util_h = max(80.0, alto - 2.0 * marg_v)
+        pos_esc: dict[str, tuple[float, float]] = {}
+        for q in mt.estados:
+            ox, oy = mt.posiciones_jff[q]
+            nx = marg_izq + ((ox - min_x) / span_x) * util_w if max_x > min_x else ancho * 0.5
+            ny = marg_v + ((oy - min_y) / span_y) * util_h if max_y > min_y else alto * 0.5
+            pos_esc[q] = (round(nx, 2), round(ny, 2))
+        return pos_esc
+
+    return calcular_posiciones_iniciales(
+        _mt_a_grafo_auxiliar(mt),
+        ancho=ancho,
+        alto=alto,
+        radio=radio,
+    )
+
+
+def agrupar_transiciones_mt(mt: MaquinaTuring) -> dict[tuple[str, str], list[str]]:
+    """Agrupa etiquetas `lee ; escribe, mov` de una MT por par `(origen, destino)`."""
+    agrupadas: dict[tuple[str, str], list[str]] = {}
+    for tr in mt.transiciones:
+        et = tr.etiqueta(mt.simbolo_blanco)
+        lista = agrupadas.setdefault((tr.origen, tr.destino), [])
+        if et not in lista:
+            lista.append(et)
+    return agrupadas
+
+
+def construir_escena_mt(
+    mt: MaquinaTuring,
+    posiciones: dict[str, tuple[float, float]] | None = None,
+    ancho: float = ANCHO_LIENZO_DEFECTO,
+    alto: float = ALTO_LIENZO_DEFECTO,
+    radio: float = RADIO_ESTADO_DEFECTO,
+) -> EscenaAutomata:
+    """Construye una `EscenaAutomata` para una Máquina de Turing reutilizando el motor P5."""
+    radio_eff = _calcular_radio_adaptativo(len(mt.estados), ancho, alto, radio)
+    pos_base = calcular_posiciones_iniciales_mt(mt, ancho=ancho, alto=alto, radio=radio_eff)
+    if posiciones is None:
+        pos = pos_base
+    else:
+        pos = {q: posiciones.get(q, pos_base[q]) for q in mt.estados}
+
+    nodos: dict[str, PosicionEstado] = {}
+    for q in mt.estados:
+        x, y = pos[q]
+        nodos[q] = PosicionEstado(
+            estado=q,
+            x=round(x, 2),
+            y=round(y, 2),
+            radio=round(radio_eff, 2),
+            es_inicial=(q == mt.inicial),
+            es_aceptacion=(q in mt.aceptacion_set),
+            etiqueta_corta=q if len(q) <= 6 else q[:5] + "…",
+        )
+
+    flecha_ini: FlechaInicial | None = None
+    if mt.inicial in nodos:
+        n_ini = nodos[mt.inicial]
+        fin_x = n_ini.x - n_ini.radio - 2.0
+        fin_y = n_ini.y
+        ini_x = max(12.0, fin_x - 38.0)
+        ini_y = fin_y
+        if fin_x - ini_x < 16.0:
+            ini_x = max(8.0, n_ini.x - n_ini.radio - 14.0)
+            ini_y = max(8.0, n_ini.y - n_ini.radio - 22.0)
+            dx_i = n_ini.x - ini_x
+            dy_i = n_ini.y - ini_y
+            dist_i = max(1.0, math.hypot(dx_i, dy_i))
+            fin_x = n_ini.x - (dx_i / dist_i) * (n_ini.radio + 2.0)
+            fin_y = n_ini.y - (dy_i / dist_i) * (n_ini.radio + 2.0)
+        punta_ini = _triangulo_flecha(fin_x, fin_y, fin_x - ini_x, fin_y - ini_y, largo=11.0, ancho_medio=5.5)
+        flecha_ini = FlechaInicial(
+            inicio=(round(ini_x, 2), round(ini_y, 2)),
+            fin=(round(fin_x, 2), round(fin_y, 2)),
+            punta=punta_ini,
+        )
+
+    agrupadas = agrupar_transiciones_mt(mt)
+    aristas: list[GeometriaArista] = []
+    etiquetas_colocadas: list[tuple[float, float]] = []
+
+    for (u, v), etiquetas_tr in agrupadas.items():
+        etiqueta = "\n".join(etiquetas_tr)
+        nu = nodos[u]
+        nv = nodos[v]
+
+        if u == v:
+            ang = _elegir_angulo_ciclo(u, pos, agrupadas, nu.es_inicial, ancho, alto, nu.radio)
+            ang_sal = ang - 0.42
+            ang_ent = ang + 0.42
+            r = nu.radio
+
+            p0 = (round(nu.x + r * math.cos(ang_sal), 2), round(nu.y + r * math.sin(ang_sal), 2))
+            p3 = (
+                round(nu.x + (r + 1.5) * math.cos(ang_ent), 2),
+                round(nu.y + (r + 1.5) * math.sin(ang_ent), 2),
+            )
+            alcance = r * 2.7
+            p1 = (
+                round(nu.x + alcance * math.cos(ang - 0.66), 2),
+                round(nu.y + alcance * math.sin(ang - 0.66), 2),
+            )
+            p2 = (
+                round(nu.x + alcance * math.cos(ang + 0.66), 2),
+                round(nu.y + alcance * math.sin(ang + 0.66), 2),
+            )
+            punta = _triangulo_flecha(p3[0], p3[1], p3[0] - p2[0], p3[1] - p2[1], largo=10.0, ancho_medio=4.8)
+
+            mx = 0.125 * (p0[0] + 3.0 * p1[0] + 3.0 * p2[0] + p3[0])
+            my = 0.125 * (p0[1] + 3.0 * p1[1] + 3.0 * p2[1] + p3[1])
+            margen_et = 16.0 + max(0, len(etiquetas_tr) - 1) * 7.2
+            lx, ly = _ajustar_etiqueta_sin_colision(
+                mx + margen_et * math.cos(ang),
+                my + margen_et * math.sin(ang),
+                nodos,
+                ancho,
+                alto,
+                etiqueta,
+                etiquetas_colocadas,
+            )
+            etiquetas_colocadas.append((lx, ly))
+            aristas.append(
+                GeometriaArista(
+                    origen=u,
+                    destino=v,
+                    simbolos=tuple(etiquetas_tr),
+                    etiqueta=etiqueta,
+                    tipo="ciclo",
+                    inicio=p0,
+                    fin=p3,
+                    control1=p1,
+                    control2=p2,
+                    punta_flecha=punta,
+                    pos_etiqueta=(lx, ly),
+                    es_bidireccional=False,
+                )
+            )
+            continue
+
+        dx = nv.x - nu.x
+        dy = nv.y - nu.y
+        dist = math.hypot(dx, dy)
+        if dist < 1e-6:
+            ux, uy, dist = 1.0, 0.0, 1.0
+        else:
+            ux, uy = dx / dist, dy / dist
+        nx, ny = -uy, ux
+        es_bidir = (v, u) in agrupadas
+
+        bloqueada = False
+        if not es_bidir:
+            for w, nw in nodos.items():
+                if w == u or w == v:
+                    continue
+                if _distancia_punto_segmento(nw.x, nw.y, nu.x, nu.y, nv.x, nv.y) < nw.radio * 1.45:
+                    bloqueada = True
+                    break
+
+        if es_bidir or bloqueada:
+            despl_curva = max(44.0, min(84.0, dist * 0.28)) if es_bidir else max(46.0, min(86.0, dist * 0.28))
+            mid_x = (nu.x + nv.x) * 0.5
+            mid_y = (nu.y + nv.y) * 0.5
+            cpx = mid_x + nx * despl_curva
+            cpy = mid_y + ny * despl_curva
+
+            s_dx, s_dy = cpx - nu.x, cpy - nu.y
+            s_norm = max(1e-6, math.hypot(s_dx, s_dy))
+            p0 = (round(nu.x + (s_dx / s_norm) * nu.radio, 2), round(nu.y + (s_dy / s_norm) * nu.radio, 2))
+
+            e_dx, e_dy = cpx - nv.x, cpy - nv.y
+            e_norm = max(1e-6, math.hypot(e_dx, e_dy))
+            p2 = (
+                round(nv.x + (e_dx / e_norm) * (nv.radio + 2.0), 2),
+                round(nv.y + (e_dy / e_norm) * (nv.radio + 2.0), 2),
+            )
+            punta = _triangulo_flecha(p2[0], p2[1], p2[0] - cpx, p2[1] - cpy, largo=10.5, ancho_medio=5.0)
+
+            qx = 0.25 * p0[0] + 0.5 * cpx + 0.25 * p2[0]
+            qy = 0.25 * p0[1] + 0.5 * cpy + 0.25 * p2[1]
+            margen_et = 16.0 + max(0, len(etiquetas_tr) - 1) * 6.5
+            lx, ly = _ajustar_etiqueta_sin_colision(
+                qx + nx * margen_et,
+                qy + ny * margen_et,
+                nodos,
+                ancho,
+                alto,
+                etiqueta,
+                etiquetas_colocadas,
+            )
+            etiquetas_colocadas.append((lx, ly))
+            aristas.append(
+                GeometriaArista(
+                    origen=u,
+                    destino=v,
+                    simbolos=tuple(etiquetas_tr),
+                    etiqueta=etiqueta,
+                    tipo="curva",
+                    inicio=p0,
+                    fin=p2,
+                    control1=(round(cpx, 2), round(cpy, 2)),
+                    control2=None,
+                    punta_flecha=punta,
+                    pos_etiqueta=(lx, ly),
+                    es_bidireccional=es_bidir,
+                )
+            )
+        else:
+            p0 = (round(nu.x + ux * nu.radio, 2), round(nu.y + uy * nu.radio, 2))
+            p2 = (round(nv.x - ux * (nv.radio + 2.0), 2), round(nv.y - uy * (nv.radio + 2.0), 2))
+            punta = _triangulo_flecha(p2[0], p2[1], ux, uy, largo=10.5, ancho_medio=5.0)
+            mid_x = (p0[0] + p2[0]) * 0.5
+            mid_y = (p0[1] + p2[1]) * 0.5
+            signo = 1.0 if (ny <= 0.0) else -1.0
+            margen_et = 16.0 + max(0, len(etiquetas_tr) - 1) * 6.5
+            lx, ly = _ajustar_etiqueta_sin_colision(
+                mid_x + nx * margen_et * signo,
+                mid_y + ny * margen_et * signo,
+                nodos,
+                ancho,
+                alto,
+                etiqueta,
+                etiquetas_colocadas,
+            )
+            etiquetas_colocadas.append((lx, ly))
+            aristas.append(
+                GeometriaArista(
+                    origen=u,
+                    destino=v,
+                    simbolos=tuple(etiquetas_tr),
+                    etiqueta=etiqueta,
+                    tipo="recta",
+                    inicio=p0,
+                    fin=p2,
+                    control1=(round(mid_x, 2), round(mid_y, 2)),
+                    control2=None,
+                    punta_flecha=punta,
+                    pos_etiqueta=(lx, ly),
+                    es_bidireccional=False,
+                )
+            )
+
+    return EscenaAutomata(
+        ancho=ancho,
+        alto=alto,
+        radio_estado=round(radio_eff, 2),
+        tipo_automata=mt.tipo,
+        estado_inicial=mt.inicial,
+        estados_aceptacion=tuple(mt.aceptacion),
+        nodos=nodos,
+        aristas=aristas,
+        flecha_inicial=flecha_ini,
+    )
+
+
+def paso_mt_a_estado_visual(
+    mt: MaquinaTuring,
+    paso: PasoSimulacionMT,
+    total_pasos: int | None = None,
+) -> EstadoVisualSimulacion:
+    """Adapta un `PasoSimulacionMT` a `EstadoVisualSimulacion` para resaltar estado y transición en el lienzo P5."""
+    aristas_dir: list[tuple[str, str]] = []
+    triples: list[tuple[str, str, str]] = []
+    origenes: list[str] = [paso.estado]
+    if paso.transicion_aplicada is not None:
+        tr = paso.transicion_aplicada
+        origenes = [tr.origen]
+        aristas_dir.append((tr.origen, tr.destino))
+        triples.append((tr.origen, tr.etiqueta(mt.simbolo_blanco), tr.destino))
+
+    terminado = paso.veredicto_paso in (VEREDICTO_ACEPTADA, VEREDICTO_RECHAZADA, VEREDICTO_INCONCLUSO)
+    aceptada_val: bool | None = None
+    if paso.veredicto_paso == VEREDICTO_ACEPTADA:
+        aceptada_val = True
+    elif paso.veredicto_paso == VEREDICTO_RECHAZADA:
+        aceptada_val = False
+
+    cinta_principal = paso.cintas[0].ventana_texto if paso.cintas else ""
+    detalle = (
+        f"Paso {paso.numero_paso} | Estado: {paso.estado} | {paso.operacion_texto} | "
+        f"ID: {paso.descripcion_instantanea}"
+    )
+
+    return EstadoVisualSimulacion(
+        indice_paso=paso.numero_paso,
+        total_pasos=total_pasos if total_pasos is not None else paso.numero_paso,
+        simbolo_actual=paso.simbolo_leido,
+        cadena_completa=cinta_principal,
+        cadena_leida=paso.simbolo_escrito,
+        cadena_restante=paso.movimiento,
+        estados_origen=origenes,
+        estados_antes_lambda=[paso.estado],
+        estados_activos=[paso.estado],
+        aristas_activas=aristas_dir,
+        aristas_lambda_activas=[],
+        transiciones_resaltadas=triples,
+        es_ultimo_paso=terminado,
+        aceptada=aceptada_val,
+        veredicto_texto=paso.veredicto_paso,
         detalle_paso=detalle,
     )
 

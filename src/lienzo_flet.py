@@ -14,6 +14,7 @@ import flet.canvas as cv
 try:
     from automata import AutomataFinito
     from pda import AutomataPila
+    from turing import MaquinaTuring
     from visualizacion import (
         ALTO_LIENZO_DEFECTO,
         ANCHO_LIENZO_DEFECTO,
@@ -21,8 +22,10 @@ try:
         EscenaAutomata,
         EstadoVisualSimulacion,
         calcular_posiciones_iniciales,
+        calcular_posiciones_iniciales_mt,
         calcular_posiciones_iniciales_pda,
         construir_escena_automata,
+        construir_escena_mt,
         construir_escena_pda,
         encontrar_estado_en_punto,
         mapa_etiquetas_cortas,
@@ -31,6 +34,7 @@ try:
 except ImportError:  # pragma: no cover
     from src.automata import AutomataFinito
     from src.pda import AutomataPila
+    from src.turing import MaquinaTuring
     from src.visualizacion import (
         ALTO_LIENZO_DEFECTO,
         ANCHO_LIENZO_DEFECTO,
@@ -38,8 +42,10 @@ except ImportError:  # pragma: no cover
         EscenaAutomata,
         EstadoVisualSimulacion,
         calcular_posiciones_iniciales,
+        calcular_posiciones_iniciales_mt,
         calcular_posiciones_iniciales_pda,
         construir_escena_automata,
+        construir_escena_mt,
         construir_escena_pda,
         encontrar_estado_en_punto,
         mapa_etiquetas_cortas,
@@ -376,6 +382,7 @@ class LienzoAutomataFlet:
 
         self.automata: AutomataFinito | None = None
         self.pda: AutomataPila | None = None
+        self.mt: MaquinaTuring | None = None
         self.posiciones: dict[str, tuple[float, float]] = {}
         self.paso_visual: EstadoVisualSimulacion | None = None
         self.estado_arrastrado: str | None = None
@@ -481,6 +488,7 @@ class LienzoAutomataFlet:
         )
         self.automata = automata
         self.pda = None
+        self.mt = None
         self.paso_visual = paso_visual
         self.estado_arrastrado = None
         if not mismo_conjunto:
@@ -537,6 +545,7 @@ class LienzoAutomataFlet:
         )
         self.pda = pda
         self.automata = None
+        self.mt = None
         self.paso_visual = paso_visual
         self.estado_arrastrado = None
         if not mismo_conjunto:
@@ -565,6 +574,53 @@ class LienzoAutomataFlet:
                 pass
         return escena
 
+    def cargar_mt(
+        self,
+        mt: MaquinaTuring,
+        titulo: str | None = None,
+        paso_visual: EstadoVisualSimulacion | None = None,
+        conservar_posiciones: bool = False,
+        actualizar_ui: bool = False,
+    ) -> EscenaAutomata:
+        """Carga una Máquina de Turing en el lienzo de la Práctica 5 y dibuja sus transiciones."""
+        if titulo is not None:
+            self.titulo_base = titulo
+        mismo_conjunto = (
+            conservar_posiciones
+            and self.mt is not None
+            and set(self.posiciones.keys()) == set(mt.estados)
+        )
+        self.mt = mt
+        self.automata = None
+        self.pda = None
+        self.paso_visual = paso_visual
+        self.estado_arrastrado = None
+        if not mismo_conjunto:
+            self.posiciones = calcular_posiciones_iniciales_mt(
+                mt,
+                ancho=self.ancho,
+                alto=self.alto,
+                radio=self.radio,
+            )
+        self.txt_titulo.value = self.titulo_base
+        escena = self.redibujar(actualizar_ui=False)
+        f_txt = "{" + ", ".join(mt.aceptacion) + "}" if mt.aceptacion else "∅"
+        self.txt_meta.value = (
+            f"Tipo: {mt.tipo} | |Q|={len(mt.estados)} | q0={mt.inicial} | "
+            f"B={mt.simbolo_blanco} | F={f_txt} — Arrastra para reubicar."
+        )
+        self.txt_aliases.value = ""
+        self.box_aliases.visible = False
+        if actualizar_ui:
+            try:
+                self.canvas.update()
+                self.txt_titulo.update()
+                self.txt_meta.update()
+                self.box_aliases.update()
+            except RuntimeError:
+                pass
+        return escena
+
     def actualizar_paso_visual(
         self,
         paso_visual: EstadoVisualSimulacion | None,
@@ -572,12 +628,21 @@ class LienzoAutomataFlet:
     ) -> EscenaAutomata | None:
         """Actualiza el resaltado del paso de simulación sin perder las posiciones arrastradas."""
         self.paso_visual = paso_visual
-        if self.automata is None and self.pda is None:
+        if self.automata is None and self.pda is None and self.mt is None:
             return None
         return self.redibujar(actualizar_ui=actualizar_ui)
 
     def restablecer_posiciones(self, actualizar_ui: bool = True) -> EscenaAutomata | None:
         """Recalcula las posiciones iniciales con el algoritmo propio y redibuja."""
+        if self.mt is not None:
+            self.posiciones = calcular_posiciones_iniciales_mt(
+                self.mt,
+                ancho=self.ancho,
+                alto=self.alto,
+                radio=self.radio,
+            )
+            self.estado_arrastrado = None
+            return self.redibujar(actualizar_ui=actualizar_ui)
         if self.pda is not None:
             self.posiciones = calcular_posiciones_iniciales_pda(
                 self.pda,
@@ -600,7 +665,15 @@ class LienzoAutomataFlet:
 
     def redibujar(self, actualizar_ui: bool = True) -> EscenaAutomata:
         """Reconstruye las figuras de `flet.canvas.Canvas` desde la escena geométrica."""
-        if self.pda is not None:
+        if self.mt is not None:
+            escena = construir_escena_mt(
+                self.mt,
+                posiciones=self.posiciones,
+                ancho=self.ancho,
+                alto=self.alto,
+                radio=self.radio,
+            )
+        elif self.pda is not None:
             escena = construir_escena_pda(
                 self.pda,
                 posiciones=self.posiciones,
@@ -635,7 +708,7 @@ class LienzoAutomataFlet:
         self.restablecer_posiciones(actualizar_ui=True)
 
     def _on_pan_start(self, e: ft.DragStartEvent) -> None:
-        if (self.automata is None and self.pda is None) or self.escena_actual is None:
+        if (self.automata is None and self.pda is None and self.mt is None) or self.escena_actual is None:
             return
         coords = _extraer_coordenada_evento(e)
         if coords is None:
@@ -654,7 +727,11 @@ class LienzoAutomataFlet:
             self.redibujar(actualizar_ui=True)
 
     def _on_pan_update(self, e: ft.DragUpdateEvent) -> None:
-        if (self.automata is None and self.pda is None) or self.estado_arrastrado is None or self.escena_actual is None:
+        if (
+            (self.automata is None and self.pda is None and self.mt is None)
+            or self.estado_arrastrado is None
+            or self.escena_actual is None
+        ):
             return
         coords = _extraer_coordenada_evento(e)
         if coords is None:
@@ -674,12 +751,17 @@ class LienzoAutomataFlet:
         self.redibujar(actualizar_ui=True)
 
     def _on_pan_end(self, e: ft.DragEndEvent) -> None:
-        if (self.automata is None and self.pda is None) or self.estado_arrastrado is None:
+        if (self.automata is None and self.pda is None and self.mt is None) or self.estado_arrastrado is None:
             return
         movido = self.estado_arrastrado
         nx, ny = self.posiciones.get(movido, (0.0, 0.0))
         self.estado_arrastrado = None
-        if self.pda is not None:
+        if self.mt is not None:
+            self.txt_meta.value = (
+                f"Estado '{movido}' reubicado en ({nx:.0f}, {ny:.0f}) | "
+                f"Tipo: {self.mt.tipo} | |Q|={len(self.mt.estados)}"
+            )
+        elif self.pda is not None:
             self.txt_meta.value = (
                 f"Estado '{movido}' reubicado en ({nx:.0f}, {ny:.0f}) | "
                 f"Tipo: {self.pda.tipo} | |Q|={len(self.pda.estados)}"
