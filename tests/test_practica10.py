@@ -22,7 +22,7 @@ from pathlib import Path
 
 import pytest
 
-from src.practica10_modelos import (
+from practica10_modelos import (
     AFDIdentificadores,
     ObjetoMochila,
     PRUEBAS_M1_ACEPTADAS,
@@ -41,7 +41,7 @@ from src.practica10_modelos import (
     decidir_mochila_fuerza_bruta,
     generar_diagramas_practica10,
 )
-from src.turing import VEREDICTO_ACEPTADA, VEREDICTO_INCONCLUSO, VEREDICTO_RECHAZADA
+from turing import VEREDICTO_ACEPTADA, VEREDICTO_INCONCLUSO, VEREDICTO_RECHAZADA
 
 
 # ---------------------------------------------------------------------------
