@@ -1,4 +1,4 @@
-# Teoría de la Computación — Práctica 9
+# Teoría de la Computación — Práctica 10
 
 **Instituto Politécnico Nacional · Escuela Superior de Cómputo (ESCOM)**
 
@@ -9,26 +9,26 @@
 | **Grupo** | `4CM4` |
 | **Carrera** | Ingeniería en Sistemas Computacionales (Plan 2020) |
 | **Profesor** | M. en C. Gabriel Hurtado Avilés |
-| **Entrega** | Práctica 9 — Etiqueta `practica9` |
+| **Entrega** | Práctica 10 — Etiqueta `practica10` |
 
 ---
 
-## Práctica 9: Emulación de una Máquina de Turing mediante otra en JFLAP e Implementación de una Máquina de Turing Universal
+## Práctica 10: Uso de la herramienta AUTECH para identificar la detención de una máquina de Turing en problemas decidibles y modelado de problemas computacionales con la Teoría de la Computación
 
-Repositorio con el análisis comparativo de universalidad (Ejercicio 1 y Ejercicio teórico 461 de la Lista 8), la **Máquina de Turing Universal (MTU) en JFLAP 7.1** basada en `lyhng/universal-tm` (CS 154) y **extendida con soporte nativo para el movimiento `S = 111`** en `move_head`, el cotejo experimental de la MTU de 4 cintas de Copstein–Melo (diapositiva 225) con sus ajustes, las **3 Máquinas de Turing distintas con 18 simulaciones** (palíndromos, lenguaje regular $0^*1^*$ y suma en binario $x+y$), la ampliación del software interactivo en Python puro y Flet (reutilizando el simulador de la Práctica 8 y el lienzo de la Práctica 5) y la suite automatizada en `pytest` (CI en Python 3.11, 3.12 y 3.13).
+Repositorio con la introducción sobre decidibilidad e indecidibilidad, el análisis formal y simulado en **AUTECH** de **dos Máquinas de Turing decididoras** ($L_1 = \{w \in \{0,1\}^* \mid n_0(w) = n_1(w)\}$ y $L_2 = \{a^n b^n c^n \mid n \ge 0\}$) junto con sus **variantes reconocedoras no decididoras** ($M_1^{\text{loop}}$ y $M_2^{\text{loop}}$, verificando el aviso `Simulación no concluyente` tras 500 pasos) y demostraciones de detención acotada (Ejercicio 1), el **modelado como lenguajes de decisión** del **Problema de la mochila 0/1** (MT, NP-completo) y el **Problema de los jarrones** (grafo de estados / AFD importado y probado en AUTECH + criterio de Bézout en tiempo polinomial) distinguiendo decidibilidad vs. eficiencia (Ejercicio 2), y la **relación entre la Teoría de la Computación y las seis fases de un compilador** —incluyendo el AFD de identificadores probado en AUTECH, gramática no ambigua de expresiones aritméticas y demostración de indecidibilidad vía el Teorema de Rice— (Ejercicio 3), todo respaldado por modelos ejecutables, **12 capturas reales de AUTECH**, **3 diagramas SVG**, **2 archivos `.jff`** y **320 pruebas automatizadas en `pytest`**.
 
-### Documentación y evidencias de la Práctica 9
+### Documentación y evidencias de la Práctica 10
 
 | Recurso | Ubicación | Contenido |
 | :--- | :--- | :--- |
-| **Ejercicio 1 y Teórico (Ej. 461)** | [`docs/practica9/01-analisis-universalidad-y-teorico.md`](docs/practica9/01-analisis-universalidad-y-teorico.md) | Análisis de `DFAtoTuringMachine` y `Turing-Machine-TM-that-simulates-DFA`, respuesta justificada sobre universalidad (NO son MTU) y demostración constructiva de que $L = \{\langle M, x \rangle \mid M \text{ es un AFD y } M \text{ se detiene en } x\}$ es recursivo. |
-| **Ejercicio 2 (MTU en JFLAP y 18 casos)** | [`docs/practica9/02-mtu-jflap-y-simulaciones.md`](docs/practica9/02-mtu-jflap-y-simulaciones.md) | Comparativa `lyhng` vs. Copstein–Melo (diapositiva 225 y ajustes), solución al movimiento `S = 111`, esquema de codificación $\langle M, w \rangle$, explicación de los 10 bloques, tuplas/tablas/codificaciones de `M1`–`M3`, tablas de las 18 simulaciones y capturas reales de JFLAP 7.1. |
-| **Ejercicio 3 (Software, Conclusiones y APA)** | [`docs/practica9/03-software-mtu-y-conclusiones.md`](docs/practica9/03-software-mtu-y-conclusiones.md) | Decodificación con ubicación exacta de errores, motor nativo de `.jff` (bloques y multicinta), capturas del simulador Flet, conclusiones y referencias APA 7.ª ed. |
-| **Archivos `.jff` y 18 codificaciones** | [`automatas/practica9/`](automatas/practica9/) | `mtu_universal_jflap71.jff` (MTU con `S=111`), `m1_palindromos.jff`, `m2_lenguaje_regular_0star1star.jff`, `m3_suma_binaria.jff`, `copstein_melo_jflap71.jff` (4 cintas) y [`codificaciones_18_casos.txt`](automatas/practica9/codificaciones_18_casos.txt). |
-| **Evidencias visuales (8)** | [`evidencias/practica9/`](evidencias/practica9/) | 5 capturas reales renderizadas con JFLAP 7.1 (`AutomatonPane` + `TMConfigurationIcon`), 1 diagrama SVG vectorial del lienzo P5 y 2 capturas reales de la app interactiva Flet. |
-| **Código fuente** | [`src/utm.py`](src/utm.py), [`src/practica9_catalogo.py`](src/practica9_catalogo.py), [`src/utm_ui.py`](src/utm_ui.py) | Lógica pura separada de la interfaz Flet ([`src/app.py`](src/app.py), [`src/turing.py`](src/turing.py), [`src/lienzo_flet.py`](src/lienzo_flet.py)). |
-| **Pruebas y verificación** | [`tests/test_practica9.py`](tests/test_practica9.py) · [`extras/comprobar_practica9.sh`](extras/comprobar_practica9.sh) | 41 pruebas nuevas (**287 pruebas** acumuladas en el repositorio). |
-| **Bibliografía (APA 7.ª ed.)** | [`docs/bibliografia.md`](docs/bibliografia.md) | Referencias completas del curso y de la Práctica 9. |
+| **Introducción** | [`docs/practica10/00-introduccion.md`](docs/practica10/00-introduccion.md) | Problemas de decisión como lenguajes, reconocer vs. decidir, problema de la detención e importancia de demostrar la terminación. |
+| **Ejercicio 1 (MT y detención en AUTECH)** | [`docs/practica10/01-detencion-mt-autech.md`](docs/practica10/01-detencion-mt-autech.md) | Tuplas, tablas $\delta$, simulaciones (≥ 5 aceptadas y ≥ 5 rechazadas con casos límite), 8 capturas reales de AUTECH (Simulación, Grafo y bucles de 500 pasos), argumentos formales de detención $O(n^2)$ y diferencia entre reconocer y decidir. |
+| **Ejercicio 2 (Modelado de problemas)** | [`docs/practica10/02-modelado-problemas-computacionales.md`](docs/practica10/02-modelado-problemas-computacionales.md) | Formulación como problemas de decisión, codificación binaria, modelado, pseudocódigo, 2 capturas de AUTECH + SVG del grafo de jarrones, decidibilidad y contraste **decidible vs. eficiente** para **Mochila 0/1** (MT, NP-completo) y **Jarrones** (grafo/AFD + Euclides/Bézout en P). |
+| **Ejercicio 3 (Compiladores, Conclusiones y APA)** | [`docs/practica10/03-teoria-computacion-y-compiladores.md`](docs/practica10/03-teoria-computacion-y-compiladores.md) | Seis fases del compilador (Aho et al., 2007), sustento teórico (ER/AFD, GIC/ADP, Teorema de Rice), ejemplos concretos (identificadores en AUTECH con 2 capturas, gramática aritmética con derivación/árbol SVG y código muerto indecidible), discusión, conclusiones y referencias APA 7.ª ed. |
+| **Archivos `.jff` (AUTECH / JFLAP)** | [`automatas/practica10/`](automatas/practica10/) | `ej2_afd_jarrones_4_3.jff` (14 estados, 50 transiciones) y `ej3_afd_identificadores.jff` (3 estados, 9 transiciones) importados y validados en AUTECH. |
+| **Evidencias visuales (15)** | [`evidencias/practica10/`](evidencias/practica10/) | **12 capturas reales de AUTECH** (8 de Máquinas de Turing del Ej. 1, 2 del AFD de jarrones del Ej. 2 y 2 del AFD de identificadores del Ej. 3) + **3 diagramas SVG vectoriales**. |
+| **Código de verificación y pruebas** | [`src/practica10_modelos.py`](src/practica10_modelos.py) · [`tests/test_practica10.py`](tests/test_practica10.py) | Modelos ejecutables de los Ejercicios 1, 2 y 3 + 33 pruebas nuevas (**320 pruebas** acumuladas en el repositorio). |
+| **Bibliografía (APA 7.ª ed.)** | [`docs/bibliografia.md`](docs/bibliografia.md) | Referencias completas del curso y de la Práctica 10. |
 
 ---
 
@@ -39,26 +39,15 @@ Repositorio con el análisis comparativo de universalidad (Ejercicio 1 y Ejercic
 ```bash
 docker compose up -d --build          # Levantar el contenedor
 docker compose exec teoria bash       # Entrar al contenedor
-bash extras/comprobar_practica9.sh    # Verificación completa de la Práctica 9 (MTU .jff + 18 casos + Copstein + pytest)
-pytest -q                             # Ejecutar las 287 pruebas (Prácticas 2–9)
+pytest -q                             # Ejecutar las 320 pruebas (Prácticas 2–10)
+python src/practica10_modelos.py      # Regenerar los diagramas SVG de la Práctica 10
 ```
 
 ### Interfaz gráfica Flet
 
 ```bash
-python src/app.py                     # Abre la interfaz interactiva en Flet
+python src/app.py                     # Abre la interfaz interactiva en Flet (AF, GIC, ADP, MT y MTU)
 ```
-
-En la sección superior (**Práctica 9 — Máquina de Turing Universal**):
-
-1. **Decodificar $\langle M, w \rangle$ (3.1):** selecciona cualquiera de los **18 casos del Ejercicio 2**, los ejemplos de las diapositivas (`ab`, `0ⁿ1ⁿ`), las demos de error, o pega cualquier cadena $\langle M, w \rangle$ (`[w] D<reglas> F[<finales>]` con `L=1, R=11, S=111`) y pulsa **`Decodificar ⟨M, w⟩ y dibujar M`**. Se reconstruye $M$, se genera su tabla $\delta$ y se dibuja en el lienzo interactivo de la Práctica 5; si la cadena está mal formada, se reporta el segmento y la posición exacta del error.
-2. **Simular la MTU `.jff` y comparar (3.2):** la aplicación importa directamente [`automatas/practica9/mtu_universal_jflap71.jff`](automatas/practica9/mtu_universal_jflap71.jff) (y permite importar cualquier otro `.jff`, incluso multicinta como `copstein_melo_jflap71.jff`). Usa **`Paso atómico ▶ (Step…)`**, **`Siguiente bloque ⏭ (BuildingBlock)`**, **`◀ Anterior`** o **`▶▶ Ejecutar MTU y comparar con M directa`** para observar el estado/bloque actual, las cintas con la posición de cada cabeza y la congruencia exacta contra el simulador directo de la Práctica 8 (conservando el límite de pasos y `INCONCLUSO`).
-
-### En JFLAP 7.1
-
-1. En *Preferences → Turing Machine Preferences*, desmarcar **«Accept by Halting»** y mantener activas las otras tres opciones.
-2. Abrir [`automatas/practica9/mtu_universal_jflap71.jff`](automatas/practica9/mtu_universal_jflap71.jff) con *File → Open…*.
-3. Usar *Input → Step by BuildingBlock* o *Input → Multiple Run (Transducer)* pegando cualquiera de las 18 cadenas de [`automatas/practica9/codificaciones_18_casos.txt`](automatas/practica9/codificaciones_18_casos.txt) y comprobar la salida **`A`** (acepta) o **`R`** (rechaza) bajo la cabeza.
 
 ---
 
@@ -66,6 +55,7 @@ En la sección superior (**Práctica 9 — Máquina de Turing Universal**):
 
 | Práctica | Etiqueta Git | Documentación | Pruebas |
 | :--- | :---: | :--- | :--- |
+| **Práctica 9** — Emulación MT y MTU en JFLAP | `practica9` | [`docs/practica9/01-analisis-universalidad-y-teorico.md`](docs/practica9/01-analisis-universalidad-y-teorico.md) · [`02-mtu-jflap-y-simulaciones.md`](docs/practica9/02-mtu-jflap-y-simulaciones.md) · [`03-software-mtu-y-conclusiones.md`](docs/practica9/03-software-mtu-y-conclusiones.md) | [`tests/test_practica9.py`](tests/test_practica9.py) |
 | **Práctica 8** — Máquinas de Turing y simulador | `practica8` | [`docs/practica8/01-maquinas-turing-jflap.md`](docs/practica8/01-maquinas-turing-jflap.md) · [`02-simulador-turing.md`](docs/practica8/02-simulador-turing.md) | [`tests/test_practica8.py`](tests/test_practica8.py) |
 | **Práctica 7** — Equivalencia GIC ↔ ADP | `practica7` | [`docs/practica7/01-equivalencia-jflap.md`](docs/practica7/01-equivalencia-jflap.md) · [`02-software-equivalencia.md`](docs/practica7/02-software-equivalencia.md) | [`tests/test_practica7.py`](tests/test_practica7.py) |
 | **Práctica 6** — Autómatas de pila | `practica6` | [`docs/practica6/01-automatas-pila-jflap.md`](docs/practica6/01-automatas-pila-jflap.md) · [`02-simulador-pda.md`](docs/practica6/02-simulador-pda.md) | [`tests/test_practica6.py`](tests/test_practica6.py) |

@@ -42,9 +42,13 @@ Hopcroft, J. E. (1971). An $n \log n$ algorithm for minimizing states in a finit
 
 Hopcroft, J. E., Motwani, R., & Ullman, J. D. (2007). *Introducción a la teoría de autómatas, lenguajes y computación* (3.ª ed., ISBN 978-84-7829-088-8). Pearson Educación.
 
+Hurtado Avilés, G. (2025). *AUTECH* [Aplicación móvil para Android]. Google Play. https://play.google.com/store/apps/details?id=ovh.gabrielhuav.autech
+
 Instituto Federal de Telecomunicaciones. (2018). *Acuerdo mediante el cual el Pleno del Instituto Federal de Telecomunicaciones aprueba y emite el Plan Técnico Fundamental de Numeración* [Norma técnica oficial]. Diario Oficial de la Federación (11 de mayo de 2018). https://www.dof.gob.mx/nota_detalle.php?codigo=5522368&fecha=11/05/2018
 
 International Organization for Standardization. (2019). *Date and time — Representations for information interchange — Part 1: Basic rules* (Norma ISO 8601-1:2019). ISO. https://www.iso.org/standard/70907.html
+
+Karp, R. M. (1972). Reducibility among combinatorial problems. En R. E. Miller & J. W. Thatcher (Eds.), *Complexity of computer computations* (pp. 85–103). Plenum Press. https://doi.org/10.1007/978-1-4684-2001-2_9
 
 Kelley, D. (1995). *Teoría de autómatas y lenguajes formales* (ISBN 978-0-13-497777-5). Prentice Hall.
 
@@ -71,6 +75,8 @@ Python Software Foundation. (2025b). *`re` — Regular expression operations (Py
 Rabin, M. O., & Scott, D. (1959). Finite automata and their decision problems. *IBM Journal of Research and Development*, *3*(2), 114–125. https://doi.org/10.1147/rd.32.0114
 
 Resnick, P. (Ed.). (2008). *Internet Message Format* (RFC 5322). Internet Engineering Task Force (IETF). https://doi.org/10.17487/RFC5322
+
+Rice, H. G. (1953). Classes of recursively enumerable sets and their decision problems. *Transactions of the American Mathematical Society*, *74*(2), 358–366. https://doi.org/10.1090/S0002-9947-1953-0053041-6
 
 Rodger, S. H., & Finley, T. W. (2006). *JFLAP: An interactive formal languages and automata package* (ISBN 978-0-7637-3834-1). Jones & Bartlett Publishers.
 
